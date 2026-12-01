@@ -3,80 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Fruco - Prueba - Edinson Polo</title>
+<title>Portafolio Unilever 2026 - Edinson Polo</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f2f2f2}
-header{background:#C40000;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{font-size:20px} header p{font-size:13px}
+header{background:#0077b6;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:19px} header p{font-size:12px}
+.search{padding:10px;background:#fff;position:sticky;top:58px;z-index:9}
+.search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:25px;font-size:15px;outline:none}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;padding-bottom:110px}
-.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer;text-align:center}
-.card img{width:100%;height:170px;object-fit:cover;background:#eee}
-.card b{font-size:13px;display:block;padding:8px;min-height:38px}
-.card span{font-size:11px;color:#666}
-.card button{margin:0 10px 10px;width:calc(100% - 20px);background:#C40000;color:#fff;border:none;padding:9px;border-radius:20px;font-weight:bold}
-.cart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer}
+.card img{width:100%;height:190px;object-fit:cover;display:block;background:#eee}
+.card-body{padding:10px;text-align:center}
+.card-body b{font-size:13px;display:block}
+.card-body button{margin-top:8px;width:100%;background:#0077b6;color:#fff;border:none;padding:9px;border-radius:20px;font-weight:bold}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:20}
 .cart button{background:#25D366;color:#fff;border:none;padding:11px 16px;border-radius:25px;font-weight:bold}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.modal-box{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px}
-.modal-box img{width:100%;height:260px;object-fit:cover;border-radius:12px;background:#f8f8f8}
+.modal-box{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px;max-height:93vh;overflow:auto}
+.modal-box img{width:100%;max-height:320px;object-fit:contain;background:#f8f8f8;border-radius:12px}
 .modal-box h2{font-size:18px;margin:10px 0 4px}
 .modal-box p{font-size:13px;color:#666}
-.qty{display:flex;align-items:center;justify-content:center;gap:20px;margin:18px 0}
-.qty button{width:50px;height:50px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2;font-size:26px}
-.qty b{font-size:28px}
-.add{width:100%;background:#C40000;color:#fff;border:none;padding:14px;border-radius:25px;font-size:16px;font-weight:bold}
+.modal-box label{font-size:13px;font-weight:bold;display:block;margin-top:14px}
+.modal-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:6px;font-size:15px}
+.qty{display:flex;align-items:center;justify-content:center;gap:20px;margin:16px 0}
+.qty button{width:48px;height:48px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2;font-size:24px}
+.qty b{font-size:26px}
+.add{width:100%;background:#0077b6;color:#fff;border:none;padding:14px;border-radius:25px;font-size:16px;font-weight:bold}
 .close{float:right;background:#eee;border:none;width:32px;height:32px;border-radius:50%}
 </style>
 </head>
 <body>
-<header><h1>FRUCO</h1><p>Edinson Polo - Ventas Sur | Toca el producto para elegir cantidad</p></header>
+<header><h1>PORTAFOLIO UNILEVER 2026</h1><p>Edinson Polo - Ventas Sur | Toca la página para pedir</p></header>
+<div class="search"><input id="buscador" placeholder="🔍 Buscar... Ej: Fruco, Dove, Sedal" oninput="filtrar()"></div>
 <div class="grid" id="grid"></div>
 <div class="cart"><span id="cartText">🛒 0 productos</span><button onclick="enviar()">Enviar por WhatsApp</button></div>
 
 <div class="modal" id="modal" onclick="if(event.target==this) cerrar()"><div class="modal-box">
 <button class="close" onclick="cerrar()">✕</button>
-<img id="mImg"><h2 id="mNombre"></h2><p id="mDesc"></p>
+<img id="mImg"><h2 id="mNombre"></h2>
+<p>Mira la imagen y escribe abajo qué referencia quieres de esta página.</p>
+<label>¿Qué referencia quieres? Ej: Fruco Tomate 1000g</label>
+<input id="mRef" placeholder="Escribe aquí la referencia...">
+<label>Cantidad</label>
 <div class="qty"><button onclick="cambiar(-1)">−</button><b id="mQty">1</b><button onclick="cambiar(1)">+</button></div>
 <button class="add" onclick="agregar()">Agregar al pedido</button>
 </div></div>
 
 <script>
-let productos=[
-{nombre:"Fruco Salsa de Tomate 1000g", desc:"Salsa de tomate Fruco, presentación familiar 1000g. Revisa la imagen del catálogo."},
-{nombre:"Fruco Salsa de Tomate 400g", desc:"Salsa de tomate Fruco, presentación 400g."},
-{nombre:"Fruco Mayonesa 500g", desc:"Mayonesa Fruco cremosa, presentación 500g."},
-{nombre:"Fruco Mayonesa 1000g", desc:"Mayonesa Fruco cremosa, presentación familiar 1000g."},
-{nombre:"Fruco Mostaza 400g", desc:"Mostaza Fruco, presentación 400g."},
-{nombre:"Fruco Salsa BBQ 400g", desc:"Salsa BBQ Fruco, presentación 400g."}
-];
-let carrito={}; let actual=0; let qty=1;
-// Usamos la foto de la Página 3 que ya tienes subida, probando los nombres posibles
-function ponerImagen(imgEl){
-  let intentos=["Página 3.jpg","Página3.jpg","Pagina 3.jpg","Pagina3.jpg","Página 3.JPG","Página 3.png"];
-  let k=0; function probar(){ if(k>=intentos.length){ imgEl.src="https://via.placeholder.com/400x400?text=Fruco"; return; } imgEl.onerror=()=>{k++;probar();}; imgEl.src=encodeURI(intentos[k]); } probar();
+let paginas=[];
+for(let i=1;i<=89;i++){ paginas.push({num:i, nombre: i==1?"Portada - Portafolio 2026": i==89?"Contraportada":"Página "+i+" - Catálogo"}); }
+let carrito=[]; let actual=1; let qty=1;
+function ponerImagen(imgEl, num){
+  let intentos=[
+    "Página "+num+".jpg","Página"+num+".jpg","Pagina "+num+".jpg","Pagina"+num+".jpg",
+    "Página "+num+".JPG","Página"+num+".JPG","Página "+num+".png","Página"+num+".png",
+    "Página "+num+".jpeg","Página "+num+".webp","Página"+num+".jpeg"
+  ];
+  let k=0;
+  imgEl.onerror=null;
+  function probar(){
+    if(k>=intentos.length){ imgEl.src="https://via.placeholder.com/400x400?text=Sin+imagen+-+Pagina+"+num; return; }
+    imgEl.onerror=()=>{ k++; probar(); };
+    imgEl.src=encodeURI(intentos[k]);
+  }
+  probar();
 }
-function mostrar(){
+function crearCard(p){
+  let div=document.createElement('div'); div.className='card'; div.onclick=()=>abrir(p.num);
+  let img=document.createElement('img'); ponerImagen(img,p.num);
+  let body=document.createElement('div'); body.className='card-body';
+  body.innerHTML=`<b>${p.nombre}</b><button>Ver página</button>`;
+  div.appendChild(img); div.appendChild(body); return div;
+}
+function mostrar(lista){
   let g=document.getElementById('grid'); g.innerHTML="";
-  productos.forEach((p,i)=>{
-    let div=document.createElement('div'); div.className='card'; div.onclick=()=>abrir(i);
-    let img=document.createElement('img'); ponerImagen(img);
-    div.appendChild(img);
-    div.innerHTML+=`<b>${p.nombre}</b><span>Toca para elegir cantidad</span><br><button>Elegir cantidad</button>`;
-    // volvemos a poner la imagen al inicio porque innerHTML la borra
-    let b=div.querySelector('b'); div.insertBefore(img,b); 
-    // en realidad la imagen ya está, quitamos duplicado:
-    g.appendChild(div);
-  });
-  // Corrección: cada card debe tener solo 1 imagen, la de arriba ya está
+  lista.forEach(p=>{ g.appendChild(crearCard(p)); });
 }
-function abrir(i){ actual=i; qty=1; document.getElementById('mQty').innerText=qty; ponerImagen(document.getElementById('mImg')); document.getElementById('mNombre').innerText=productos[i].nombre; document.getElementById('mDesc').innerText=productos[i].desc; document.getElementById('modal').classList.add('open'); }
+function filtrar(){ let t=document.getElementById('buscador').value.toLowerCase(); mostrar(paginas.filter(p=>p.nombre.toLowerCase().includes(t))); }
+function abrir(num){ actual=num; qty=1; document.getElementById('mQty').innerText=qty; document.getElementById('mRef').value=""; ponerImagen(document.getElementById('mImg'),num); document.getElementById('mNombre').innerText= paginas.find(p=>p.num==num).nombre; document.getElementById('modal').classList.add('open'); }
 function cerrar(){ document.getElementById('modal').classList.remove('open'); }
 function cambiar(d){ qty=Math.max(1,qty+d); document.getElementById('mQty').innerText=qty; }
-function agregar(){ let n=productos[actual].nombre; carrito[n]=(carrito[n]||0)+qty; let total=Object.values(carrito).reduce((a,b)=>a+b,0); document.getElementById('cartText').innerText="🛒 "+total+" unidades | "+Object.keys(carrito).length+" referencias"; cerrar(); }
-function enviar(){ if(Object.keys(carrito).length==0){alert("Primero agrega un producto");return;} let msg="Hola Edinson, quiero pedir FRUCO:%0A"; for(let k in carrito) msg+="• "+k+" - Cant: "+carrito[k]+"%0A"; window.open("https://wa.me/573001234567?text="+msg,"_blank"); }
-mostrar();
+function agregar(){ let ref=document.getElementById('mRef').value.trim(); if(!ref){ alert("Escribe la referencia, Ej: Fruco Tomate 1000g"); return; } carrito.push({pagina:actual, ref:ref, qty:qty}); let total=carrito.reduce((a,b)=>a+b.qty,0); document.getElementById('cartText').innerText="🛒 "+total+" unidades | "+carrito.length+" referencias"; cerrar(); }
+function enviar(){ if(carrito.length==0){alert("Primero agrega un producto");return;} let msg="Hola Edinson, quiero pedir:%0A"; carrito.forEach(c=>{ msg+="• Pag "+c.pagina+" - "+c.ref+" - Cant: "+c.qty+"%0A"; }); window.open("https://wa.me/573001234567?text="+msg,"_blank"); }
+mostrar(paginas);
 </script>
 </body>
 </html>
