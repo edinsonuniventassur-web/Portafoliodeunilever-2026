@@ -22,84 +22,75 @@ header h1{font-size:19px} header p{font-size:12px}
 .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
 .modal-box{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px;max-height:93vh;overflow:auto}
-.modal-box img{width:100%;max-height:320px;object-fit:contain;background:#f8f8f8;border-radius:12px}
+.modal-box img{width:100%;max-height:280px;object-fit:contain;background:#f8f8f8;border-radius:12px}
 .modal-box h2{font-size:18px;margin:10px 0 4px}
 .modal-box p{font-size:13px;color:#666}
-.modal-box label{font-size:13px;font-weight:bold;display:block;margin-top:14px}
-.modal-box input,.modal-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:6px;font-size:15px}
-.qty{display:flex;align-items:center;justify-content:center;gap:20px;margin:16px 0}
-.qty button{width:48px;height:48px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2;font-size:24px}
-.qty b{font-size:26px}
-.add{width:100%;background:#0077b6;color:#fff;border:none;padding:14px;border-radius:25px;font-size:16px;font-weight:bold}
 .close{float:right;background:#eee;border:none;width:32px;height:32px;border-radius:50%}
+.prod{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.prod b{font-size:14px} .prod small{color:#666}
+.qty2{display:flex;align-items:center;gap:8px}
+.qty2 button{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2;font-size:18px}
+.qty2 b{font-size:16px;min-width:20px;text-align:center}
+.add2{background:#0077b6;color:#fff;border:none;padding:9px 12px;border-radius:20px;font-weight:bold}
 .item{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px}
-.item b{font-size:14px} .item small{color:#666}
 .item-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .item-row button{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2}
 .del{background:#ffeeee!important;color:#c00!important;border:1px solid #ffcccc!important;width:auto!important;height:auto!important;border-radius:20px!important;padding:6px 10px}
 </style>
 </head>
 <body>
-<header><h1>PORTAFOLIO UNILEVER 2026</h1><p>Edinson Polo - Ventas Sur | Toca la página para pedir</p></header>
-<div class="search"><input id="buscador" placeholder="🔍 Buscar... Ej: Fruco, Dove, Sedal" oninput="filtrar()"></div>
+<header><h1>PORTAFOLIO UNILEVER 2026</h1><p>Edinson Polo - Ventas Sur | Toca la página para ver sus productos</p></header>
+<div class="search"><input id="buscador" placeholder="🔍 Buscar... Ej: Fruco, Tomate, Maizena" oninput="filtrar()"></div>
 <div class="grid" id="grid"></div>
 <div class="cart"><span id="cartText">🛒 0 productos</span><button onclick="verPedido()">Ver mi pedido</button></div>
 
-<!-- MODAL PEDIR -->
 <div class="modal" id="modal" onclick="if(event.target==this) cerrar()"><div class="modal-box">
 <button class="close" onclick="cerrar()">✕</button>
-<img id="mImg"><h2 id="mNombre"></h2>
-<p>Escoge la referencia de esta página y la cantidad.</p>
-<label>Escoge la referencia:</label>
-<select id="mRef" onchange="mostrarOtra()"></select>
-<input id="mOtra" placeholder="Escribe la referencia si es Otra..." style="display:none">
-<label>Cantidad</label>
-<div class="qty"><button onclick="cambiar(-1)">−</button><b id="mQty">1</b><button onclick="cambiar(1)">+</button></div>
-<button class="add" onclick="agregar()">Agregar al pedido</button>
+<img id="mImg"><h2 id="mNombre"></h2><p>Escoge la cantidad de cada producto y dale Agregar:</p>
+<div id="listaProd"></div>
 </div></div>
 
-<!-- MODAL VERIFICAR -->
 <div class="modal" id="modalPedido" onclick="if(event.target==this) cerrarPedido()"><div class="modal-box">
 <button class="close" onclick="cerrarPedido()">✕</button>
 <h2>🧾 Verificar mi pedido</h2><p>Revisa antes de enviar. Puedes cambiar cantidad o borrar.</p>
 <div id="listaPedido"></div>
 <p id="totalPedido" style="font-weight:bold;margin-top:12px"></p>
-<button class="add" style="background:#25D366" onclick="enviar()">✅ Confirmar y enviar por WhatsApp</button>
-<button class="add" style="background:#eee;color:#111;margin-top:8px" onclick="cerrarPedido()">Seguir agregando</button>
+<button style="width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:25px;font-size:16px;font-weight:bold" onclick="enviar()">✅ Confirmar y enviar por WhatsApp</button>
+<button style="width:100%;background:#eee;color:#111;border:none;padding:12px;border-radius:25px;margin-top:8px" onclick="cerrarPedido()">Seguir agregando</button>
 </div></div>
 
 <script>
 let sinPagina=[79,85,86,87,88];
 let paginas=[];
-for(let i=1;i<=89;i++){ if(sinPagina.includes(i)) continue; paginas.push({num:i, nombre: i==1?"Portada - Portafolio 2026": i==89?"Contraportada":"Página "+i+" - Catálogo"}); }
+for(let i=1;i<=89;i++){ if(sinPagina.includes(i)) continue; paginas.push({num:i, nombre:"Página "+i}); }
 
-// Opciones por página, como teníamos antes
-let opcionesPorPagina={
-1:["Portafolio completo 2026"],
-2:["Ver catálogo - Opción 1","Ver catálogo - Opción 2"],
-3:["Fruco Salsa Tomate 1000g","Fruco Salsa Tomate 400g","Fruco Mayonesa 500g","Fruco Mayonesa 1000g","Fruco Mostaza 400g","Fruco Salsa BBQ 400g"],
-4:["Fruco Salsa Tomate 200g","Fruco Salsa Rosada 400g","Fruco Mayonesa 200g","Fruco Salsa Tártara 400g"],
+let productosPorPagina={
+1:["Portafolio de Venta 2026 - Ver portada"],
+2:["Maizena Ristra Surtida 18 sobres x 28g","Maizena Display 18 sobres x 28g","Maizena Colada Fresa - Display 18x28g","Maizena Colada Vainilla - Display 18x28g","Maizena Colada Arequipe - Display 18x28g"],
+3:["Fruco Salsa Tomate 1000g - Pague 800g Lleve 1000g","Fruco Salsa Tomate 400g","Fruco Salsa Tomate 190g","Fruco Mayonesa 1000g - Pague 800g Lleve 1000g","Fruco Mayonesa 380g","Fruco Mayonesa 190g"],
+4:["Fruco Salsa Tomate 120g","Fruco Mayonesa 120g","Fruco Salsa BBQ Picante 120g","Fruco Salsa BBQ Ahumada 120g"],
+5:["Fruco Salsa Tomate - Caja 12 und x 80g","Fruco Mayonesa - Caja 12 und x 80g","Fruco Salsa con Mostaza - Caja 12 und x 80g","Fruco Salsa BBQ Ahumada Nueva - Caja 12 und x 80g","Fruco Salsa Rosada - Caja 12 und x 80g","Fruco Salsa BBQ Picante - Caja 12 und x 80g"],
+6:["Fruco Mayonesa Suprema Vidrio 440g","Fruco Salsa Tomate Vidrio 400g","Fruco Mayoajo Plástico 340g","Fruco Mayo Parrilla Plástico 330g","Fruco Salsa de Mayonesa Plástico 330g","Fruco Salsa de Tomate Plástico 330g","Fruco Salsa con Mostaza Plástico 331g"],
+7:["Fruco Salsa con Mostaza 200g","Fruco Mayoajo 190g","Fruco Salsa Rosada 180g","Fruco Mayo Parrilla 200g","Fruco Pasta de Tomate Lyte 180g","Fruco Salsa BBQ Artesanal 180g","Fruco Mayonesa Lyte 380g","Fruco Mayonesa Suprema Artesanal 140g"],
+8:["Del Huerto Salsa Tomate Pack del Ahorro 1kg","Del Huerto Mayonesa Pack del Ahorro 1000g","Del Huerto Salsa Tomate Súper Precio 380g","Del Huerto Mayonesa Súper Precio 380g"],
+9:["Fruco Salsa China 165ml","Fruco Salsa Carnes 165ml","Fruco Salsa Ají 165ml","Fruco Salsa Soya 165ml","Fruco Salsa Carnes 265ml","Fruco Salsa Negra 165ml"],
+10:["Maizena Colada Vainilla 180g Nueva","Maizena Fécula Pura 720g","Maizena Fécula 450g Nueva - Pague 380g Lleve 450g","Maizena Fécula 90g"],
 };
-function opcionesPara(pag){
-  if(opcionesPorPagina[pag]) return opcionesPorPagina[pag];
-  // Para las demás páginas, generamos 6 opciones genéricas de esa página para que el cliente solo escoja
-  return ["Producto 1 de la Página "+pag+" (ver imagen)","Producto 2 de la Página "+pag+" (ver imagen)","Producto 3 de la Página "+pag+" (ver imagen)","Producto 4 de la Página "+pag+" (ver imagen)","Producto 5 de la Página "+pag+" (ver imagen)","Producto 6 de la Página "+pag+" (ver imagen)"];
+function productosDe(pag){ if(productosPorPagina[pag]) return productosPorPagina[pag]; return ["Producto de Página "+pag+" - Pendiente extraer"]; }
+let carrito=[]; let actual=1;
+function ponerImagen(imgEl,num){
+  let intentos=["Página "+num+".jpg","Página"+num+".jpg","Pagina "+num+".jpg","Pagina"+num+".jpg","Página "+num+".JPG","Página"+num+".JPG","Página "+num+".png","Página"+num+".png"];
+  let k=0; function probar(){ if(k>=intentos.length){ imgEl.src="https://via.placeholder.com/400x400?text=Pagina+"+num; return; } imgEl.onerror=()=>{k++;probar();}; imgEl.src=encodeURI(intentos[k]); } probar();
 }
-let carrito=[]; let actual=1; let qty=1;
-function ponerImagen(imgEl, num){
-  let intentos=["Página "+num+".jpg","Página"+num+".jpg","Pagina "+num+".jpg","Pagina"+num+".jpg","Página "+num+".JPG","Página"+num+".JPG","Página "+num+".png","Página"+num+".png","Página "+num+".jpeg","Página "+num+".webp"];
-  let k=0; function probar(){ if(k>=intentos.length){ imgEl.src="https://via.placeholder.com/400x400?text=Sin+imagen+-+Pagina+"+num; return; } imgEl.onerror=()=>{k++;probar();}; imgEl.src=encodeURI(intentos[k]); } probar();
-}
-function crearCard(p){ let div=document.createElement('div'); div.className='card'; div.onclick=()=>abrir(p.num); let img=document.createElement('img'); ponerImagen(img,p.num); let body=document.createElement('div'); body.className='card-body'; body.innerHTML=`<b>${p.nombre}</b><button>Ver página</button>`; div.appendChild(img); div.appendChild(body); return div; }
+function crearCard(p){ let div=document.createElement('div'); div.className='card'; div.onclick=()=>abrir(p.num); let img=document.createElement('img'); ponerImagen(img,p.num); let body=document.createElement('div'); body.className='card-body'; body.innerHTML=`<b>Página ${p.num}</b><button>Ver productos</button>`; div.appendChild(img); div.appendChild(body); return div; }
 function mostrar(lista){ let g=document.getElementById('grid'); g.innerHTML=""; lista.forEach(p=>{ g.appendChild(crearCard(p)); }); }
-function filtrar(){ let t=document.getElementById('buscador').value.toLowerCase(); mostrar(paginas.filter(p=>p.nombre.toLowerCase().includes(t))); }
-function abrir(num){ actual=num; qty=1; document.getElementById('mQty').innerText=qty; document.getElementById('mOtra').style.display='none'; document.getElementById('mOtra').value=""; let sel=document.getElementById('mRef'); sel.innerHTML=""; opcionesPara(num).forEach(o=>{ let op=document.createElement('option'); op.value=o; op.text=o; sel.appendChild(op); }); let otra=document.createElement('option'); otra.value='__otra'; otra.text='Otra - Escribir mi referencia...'; sel.appendChild(otra); ponerImagen(document.getElementById('mImg'),num); document.getElementById('mNombre').innerText=paginas.find(p=>p.num==num).nombre; document.getElementById('modal').classList.add('open'); }
-function mostrarOtra(){ let sel=document.getElementById('mRef'); document.getElementById('mOtra').style.display = sel.value=='__otra' ? 'block':'none'; }
-function cerrar(){ document.getElementById('modal').classList.remove('open'); }
-function cambiar(d){ qty=Math.max(1,qty+d); document.getElementById('mQty').innerText=qty; }
-function agregar(){ let sel=document.getElementById('mRef'); let ref = sel.value=='__otra' ? document.getElementById('mOtra').value.trim() : sel.value; if(!ref){ alert("Escoge o escribe la referencia"); return; } carrito.push({pagina:actual, ref:ref, qty:qty}); actualizarCart(); cerrar(); }
+function filtrar(){ let t=document.getElementById('buscador').value.toLowerCase(); mostrar(paginas.filter(p=>("pagina "+p.num).includes(t) || productosDe(p.num).join(" ").toLowerCase().includes(t))); }
+function abrir(num){ actual=num; ponerImagen(document.getElementById('mImg'),num); document.getElementById('mNombre').innerText="Página "+num; let cont=document.getElementById('listaProd'); cont.innerHTML=""; productosDe(num).forEach((nombre,idx)=>{ let d=document.createElement('div'); d.className='prod'; d.innerHTML=`<div><b>${nombre}</b><br><small>Página ${num}</small></div><div class="qty2"><button onclick="cambiarProd(${idx},-1)">−</button><b id="q-${idx}">1</b><button onclick="cambiarProd(${idx},1)">+</button><button class="add2" onclick="agregarProd(${idx})">Agregar</button></div>`; cont.appendChild(d); }); document.getElementById('modal').classList.add('open'); }
+function cambiarProd(idx,d){ let el=document.getElementById('q-'+idx); let v=parseInt(el.innerText)+d; if(v<1) v=1; el.innerText=v; }
+function agregarProd(idx){ let nombre=productosDe(actual)[idx]; let qty=parseInt(document.getElementById('q-'+idx).innerText); carrito.push({pagina:actual, ref:nombre, qty:qty}); actualizarCart(); }
 function actualizarCart(){ let total=carrito.reduce((a,b)=>a+b.qty,0); document.getElementById('cartText').innerText="🛒 "+total+" unidades | "+carrito.length+" referencias"; }
-function verPedido(){ if(carrito.length==0){ alert("Primero agrega un producto"); return; } renderPedido(); document.getElementById('modalPedido').classList.add('open'); }
+function cerrar(){ document.getElementById('modal').classList.remove('open'); }
+function verPedido(){ if(carrito.length==0){alert("Primero agrega un producto");return;} renderPedido(); document.getElementById('modalPedido').classList.add('open'); }
 function cerrarPedido(){ document.getElementById('modalPedido').classList.remove('open'); }
 function renderPedido(){ let c=document.getElementById('listaPedido'); c.innerHTML=""; carrito.forEach((item,idx)=>{ let d=document.createElement('div'); d.className='item'; d.innerHTML=`<b>${item.ref}</b><br><small>Página ${item.pagina}</small><div class="item-row"><div><button onclick="cambiarItem(${idx},-1)">−</button> <b>${item.qty}</b> <button onclick="cambiarItem(${idx},1)">+</button></div><button class="del" onclick="borrarItem(${idx})">🗑 Borrar</button></div>`; c.appendChild(d); }); let total=carrito.reduce((a,b)=>a+b.qty,0); document.getElementById('totalPedido').innerText="Total: "+total+" unidades - "+carrito.length+" referencias"; }
 function cambiarItem(idx,d){ carrito[idx].qty=Math.max(1,carrito[idx].qty+d); renderPedido(); actualizarCart(); }
