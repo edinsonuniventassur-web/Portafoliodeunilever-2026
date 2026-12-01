@@ -26,67 +26,85 @@ header h1{font-size:19px} header p{font-size:12px}
 .modal-box h2{font-size:18px;margin:10px 0 4px}
 .modal-box p{font-size:13px;color:#666}
 .modal-box label{font-size:13px;font-weight:bold;display:block;margin-top:14px}
-.modal-box input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:6px;font-size:15px}
+.modal-box input,.modal-box select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin-top:6px;font-size:15px}
 .qty{display:flex;align-items:center;justify-content:center;gap:20px;margin:16px 0}
 .qty button{width:48px;height:48px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2;font-size:24px}
 .qty b{font-size:26px}
 .add{width:100%;background:#0077b6;color:#fff;border:none;padding:14px;border-radius:25px;font-size:16px;font-weight:bold}
 .close{float:right;background:#eee;border:none;width:32px;height:32px;border-radius:50%}
+.item{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px}
+.item b{font-size:14px} .item small{color:#666}
+.item-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.item-row button{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2}
+.del{background:#ffeeee!important;color:#c00!important;border:1px solid #ffcccc!important;width:auto!important;height:auto!important;border-radius:20px!important;padding:6px 10px}
 </style>
 </head>
 <body>
 <header><h1>PORTAFOLIO UNILEVER 2026</h1><p>Edinson Polo - Ventas Sur | Toca la página para pedir</p></header>
 <div class="search"><input id="buscador" placeholder="🔍 Buscar... Ej: Fruco, Dove, Sedal" oninput="filtrar()"></div>
 <div class="grid" id="grid"></div>
-<div class="cart"><span id="cartText">🛒 0 productos</span><button onclick="enviar()">Enviar por WhatsApp</button></div>
+<div class="cart"><span id="cartText">🛒 0 productos</span><button onclick="verPedido()">Ver mi pedido</button></div>
 
+<!-- MODAL PEDIR -->
 <div class="modal" id="modal" onclick="if(event.target==this) cerrar()"><div class="modal-box">
 <button class="close" onclick="cerrar()">✕</button>
 <img id="mImg"><h2 id="mNombre"></h2>
-<p>Mira la imagen y escribe abajo qué referencia quieres de esta página.</p>
-<label>¿Qué referencia quieres? Ej: Fruco Tomate 1000g</label>
-<input id="mRef" placeholder="Escribe aquí la referencia...">
+<p>Escoge la referencia de esta página y la cantidad.</p>
+<label>Escoge la referencia:</label>
+<select id="mRef" onchange="mostrarOtra()"></select>
+<input id="mOtra" placeholder="Escribe la referencia si es Otra..." style="display:none">
 <label>Cantidad</label>
 <div class="qty"><button onclick="cambiar(-1)">−</button><b id="mQty">1</b><button onclick="cambiar(1)">+</button></div>
 <button class="add" onclick="agregar()">Agregar al pedido</button>
 </div></div>
 
+<!-- MODAL VERIFICAR -->
+<div class="modal" id="modalPedido" onclick="if(event.target==this) cerrarPedido()"><div class="modal-box">
+<button class="close" onclick="cerrarPedido()">✕</button>
+<h2>🧾 Verificar mi pedido</h2><p>Revisa antes de enviar. Puedes cambiar cantidad o borrar.</p>
+<div id="listaPedido"></div>
+<p id="totalPedido" style="font-weight:bold;margin-top:12px"></p>
+<button class="add" style="background:#25D366" onclick="enviar()">✅ Confirmar y enviar por WhatsApp</button>
+<button class="add" style="background:#eee;color:#111;margin-top:8px" onclick="cerrarPedido()">Seguir agregando</button>
+</div></div>
+
 <script>
+let sinPagina=[79,85,86,87,88];
 let paginas=[];
-for(let i=1;i<=89;i++){ paginas.push({num:i, nombre: i==1?"Portada - Portafolio 2026": i==89?"Contraportada":"Página "+i+" - Catálogo"}); }
+for(let i=1;i<=89;i++){ if(sinPagina.includes(i)) continue; paginas.push({num:i, nombre: i==1?"Portada - Portafolio 2026": i==89?"Contraportada":"Página "+i+" - Catálogo"}); }
+
+// Opciones por página, como teníamos antes
+let opcionesPorPagina={
+1:["Portafolio completo 2026"],
+2:["Ver catálogo - Opción 1","Ver catálogo - Opción 2"],
+3:["Fruco Salsa Tomate 1000g","Fruco Salsa Tomate 400g","Fruco Mayonesa 500g","Fruco Mayonesa 1000g","Fruco Mostaza 400g","Fruco Salsa BBQ 400g"],
+4:["Fruco Salsa Tomate 200g","Fruco Salsa Rosada 400g","Fruco Mayonesa 200g","Fruco Salsa Tártara 400g"],
+};
+function opcionesPara(pag){
+  if(opcionesPorPagina[pag]) return opcionesPorPagina[pag];
+  // Para las demás páginas, generamos 6 opciones genéricas de esa página para que el cliente solo escoja
+  return ["Producto 1 de la Página "+pag+" (ver imagen)","Producto 2 de la Página "+pag+" (ver imagen)","Producto 3 de la Página "+pag+" (ver imagen)","Producto 4 de la Página "+pag+" (ver imagen)","Producto 5 de la Página "+pag+" (ver imagen)","Producto 6 de la Página "+pag+" (ver imagen)"];
+}
 let carrito=[]; let actual=1; let qty=1;
 function ponerImagen(imgEl, num){
-  let intentos=[
-    "Página "+num+".jpg","Página"+num+".jpg","Pagina "+num+".jpg","Pagina"+num+".jpg",
-    "Página "+num+".JPG","Página"+num+".JPG","Página "+num+".png","Página"+num+".png",
-    "Página "+num+".jpeg","Página "+num+".webp","Página"+num+".jpeg"
-  ];
-  let k=0;
-  imgEl.onerror=null;
-  function probar(){
-    if(k>=intentos.length){ imgEl.src="https://via.placeholder.com/400x400?text=Sin+imagen+-+Pagina+"+num; return; }
-    imgEl.onerror=()=>{ k++; probar(); };
-    imgEl.src=encodeURI(intentos[k]);
-  }
-  probar();
+  let intentos=["Página "+num+".jpg","Página"+num+".jpg","Pagina "+num+".jpg","Pagina"+num+".jpg","Página "+num+".JPG","Página"+num+".JPG","Página "+num+".png","Página"+num+".png","Página "+num+".jpeg","Página "+num+".webp"];
+  let k=0; function probar(){ if(k>=intentos.length){ imgEl.src="https://via.placeholder.com/400x400?text=Sin+imagen+-+Pagina+"+num; return; } imgEl.onerror=()=>{k++;probar();}; imgEl.src=encodeURI(intentos[k]); } probar();
 }
-function crearCard(p){
-  let div=document.createElement('div'); div.className='card'; div.onclick=()=>abrir(p.num);
-  let img=document.createElement('img'); ponerImagen(img,p.num);
-  let body=document.createElement('div'); body.className='card-body';
-  body.innerHTML=`<b>${p.nombre}</b><button>Ver página</button>`;
-  div.appendChild(img); div.appendChild(body); return div;
-}
-function mostrar(lista){
-  let g=document.getElementById('grid'); g.innerHTML="";
-  lista.forEach(p=>{ g.appendChild(crearCard(p)); });
-}
+function crearCard(p){ let div=document.createElement('div'); div.className='card'; div.onclick=()=>abrir(p.num); let img=document.createElement('img'); ponerImagen(img,p.num); let body=document.createElement('div'); body.className='card-body'; body.innerHTML=`<b>${p.nombre}</b><button>Ver página</button>`; div.appendChild(img); div.appendChild(body); return div; }
+function mostrar(lista){ let g=document.getElementById('grid'); g.innerHTML=""; lista.forEach(p=>{ g.appendChild(crearCard(p)); }); }
 function filtrar(){ let t=document.getElementById('buscador').value.toLowerCase(); mostrar(paginas.filter(p=>p.nombre.toLowerCase().includes(t))); }
-function abrir(num){ actual=num; qty=1; document.getElementById('mQty').innerText=qty; document.getElementById('mRef').value=""; ponerImagen(document.getElementById('mImg'),num); document.getElementById('mNombre').innerText= paginas.find(p=>p.num==num).nombre; document.getElementById('modal').classList.add('open'); }
+function abrir(num){ actual=num; qty=1; document.getElementById('mQty').innerText=qty; document.getElementById('mOtra').style.display='none'; document.getElementById('mOtra').value=""; let sel=document.getElementById('mRef'); sel.innerHTML=""; opcionesPara(num).forEach(o=>{ let op=document.createElement('option'); op.value=o; op.text=o; sel.appendChild(op); }); let otra=document.createElement('option'); otra.value='__otra'; otra.text='Otra - Escribir mi referencia...'; sel.appendChild(otra); ponerImagen(document.getElementById('mImg'),num); document.getElementById('mNombre').innerText=paginas.find(p=>p.num==num).nombre; document.getElementById('modal').classList.add('open'); }
+function mostrarOtra(){ let sel=document.getElementById('mRef'); document.getElementById('mOtra').style.display = sel.value=='__otra' ? 'block':'none'; }
 function cerrar(){ document.getElementById('modal').classList.remove('open'); }
 function cambiar(d){ qty=Math.max(1,qty+d); document.getElementById('mQty').innerText=qty; }
-function agregar(){ let ref=document.getElementById('mRef').value.trim(); if(!ref){ alert("Escribe la referencia, Ej: Fruco Tomate 1000g"); return; } carrito.push({pagina:actual, ref:ref, qty:qty}); let total=carrito.reduce((a,b)=>a+b.qty,0); document.getElementById('cartText').innerText="🛒 "+total+" unidades | "+carrito.length+" referencias"; cerrar(); }
-function enviar(){ if(carrito.length==0){alert("Primero agrega un producto");return;} let msg="Hola Edinson, quiero pedir:%0A"; carrito.forEach(c=>{ msg+="• Pag "+c.pagina+" - "+c.ref+" - Cant: "+c.qty+"%0A"; }); window.open("https://wa.me/573001234567?text="+msg,"_blank"); }
+function agregar(){ let sel=document.getElementById('mRef'); let ref = sel.value=='__otra' ? document.getElementById('mOtra').value.trim() : sel.value; if(!ref){ alert("Escoge o escribe la referencia"); return; } carrito.push({pagina:actual, ref:ref, qty:qty}); actualizarCart(); cerrar(); }
+function actualizarCart(){ let total=carrito.reduce((a,b)=>a+b.qty,0); document.getElementById('cartText').innerText="🛒 "+total+" unidades | "+carrito.length+" referencias"; }
+function verPedido(){ if(carrito.length==0){ alert("Primero agrega un producto"); return; } renderPedido(); document.getElementById('modalPedido').classList.add('open'); }
+function cerrarPedido(){ document.getElementById('modalPedido').classList.remove('open'); }
+function renderPedido(){ let c=document.getElementById('listaPedido'); c.innerHTML=""; carrito.forEach((item,idx)=>{ let d=document.createElement('div'); d.className='item'; d.innerHTML=`<b>${item.ref}</b><br><small>Página ${item.pagina}</small><div class="item-row"><div><button onclick="cambiarItem(${idx},-1)">−</button> <b>${item.qty}</b> <button onclick="cambiarItem(${idx},1)">+</button></div><button class="del" onclick="borrarItem(${idx})">🗑 Borrar</button></div>`; c.appendChild(d); }); let total=carrito.reduce((a,b)=>a+b.qty,0); document.getElementById('totalPedido').innerText="Total: "+total+" unidades - "+carrito.length+" referencias"; }
+function cambiarItem(idx,d){ carrito[idx].qty=Math.max(1,carrito[idx].qty+d); renderPedido(); actualizarCart(); }
+function borrarItem(idx){ carrito.splice(idx,1); if(carrito.length==0){ cerrarPedido(); actualizarCart(); return; } renderPedido(); actualizarCart(); }
+function enviar(){ if(carrito.length==0){alert("Primero agrega un producto");return;} let msg="Hola Edinson, quiero pedir:%0A"; carrito.forEach(c=>{ msg+="• Pag "+c.pagina+" - "+c.ref+" - Cant: "+c.qty+"%0A"; }); window.open("https://wa.me/573228103836?text="+msg,"_blank"); }
 mostrar(paginas);
 </script>
 </body>
