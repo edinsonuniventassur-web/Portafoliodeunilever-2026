@@ -3,158 +3,160 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portafolio Unilever 2026 - Univentas del Caquetá</title>
+<title>Portafolio Unilever 2026 - Edinson Polo</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial,sans-serif;margin:0;background:#f2f2f2;padding-bottom:95px}
-header{background:#003cb3;color:#fff;text-align:center;padding:14px 10px;position:sticky;top:0;z-index:20}
-.u{width:46px;height:46px;background:#fff;color:#003cb3;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:30px;font-weight:900}
-header h1{margin:6px 0 2px;font-size:20px} header h2{margin:0;font-size:13px;color:#ffdf00} header p{margin:4px 0 0;font-size:12px}
-.seccion{background:#003cb3;color:#fff;text-align:center;padding:14px;margin:14px 12px 0;border-radius:14px}
-.seccion h2{margin:0;font-size:17px} .seccion p{margin:4px 0 0;font-size:12px;color:#ffdf00}
-.pagina{background:#fff;margin:12px;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-.pag-head{padding:12px;color:#fff} .pag-head h3{margin:0;font-size:15px} .pag-head p{margin:2px 0 0;font-size:12px;opacity:.9}
-.foto{width:100%;display:block}
-.prods{padding:10px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{border:1px solid #eee;border-radius:12px;padding:8px;text-align:center}
-.card b{font-size:13px;display:block;line-height:1.2;min-height:32px} .card small{color:#777;font-size:11px}
-.qty{display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px}
-.qty button{width:34px;height:34px;border-radius:8px;border:0;font-size:18px;background:#e5e5e5}
-.qty button.plus{background:#003cb3;color:#fff} .qty span{width:28px;font-weight:bold}
-.add{width:100%;margin-top:6px;background:#25d366;color:#fff;border:0;padding:9px;border-radius:10px;font-weight:bold}
-#barra{position:fixed;left:10px;right:10px;bottom:10px;background:#000;color:#fff;border-radius:16px;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:30}
-#barra button{background:#25d366;color:#fff;border:0;padding:10px 12px;border-radius:10px;font-weight:bold}
-#ver{background:#fff!important;color:#000!important}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:50;align-items:flex-end}
-#box{background:#fff;width:100%;max-height:92%;border-radius:20px 20px 0 0;padding:16px;overflow:auto}
-input{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;margin:6px 0;font-size:15px}
-.item{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
-.item button{background:#ff3b30;color:#fff;border:0;border-radius:8px;padding:6px 10px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#f2f2f2}
+header{background:#0077b6;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:19px} header p{font-size:12px;opacity:.9}
+.search{padding:10px;background:#fff;position:sticky;top:58px;z-index:9;box-shadow:0 2px 5px rgba(0,0,0,.1)}
+.search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:25px;font-size:15px;outline:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;padding-bottom:110px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer}
+.card img{width:100%;height:180px;object-fit:cover;display:block;background:#eee}
+.card-body{padding:10px;text-align:center}
+.card-body b{font-size:13px;display:block;color:#222;min-height:32px}
+.card-body span{font-size:11px;color:#666}
+.card-body button{margin-top:8px;width:100%;background:#0077b6;color:#fff;border:none;padding:9px;border-radius:20px;font-weight:bold}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+.cart button{background:#25D366;color:#fff;border:none;padding:11px 18px;border-radius:25px;font-weight:bold}
+/* MODAL - ESTE ES EL CAMBIO QUE PEDISTE */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:flex-end;justify-content:center}
+.modal.open{display:flex}
+.modal-box{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:16px;padding-bottom:25px;max-height:92vh;overflow:auto}
+.modal-box img{width:100%;height:280px;object-fit:contain;background:#f8f8f8;border-radius:12px}
+.modal-box h2{font-size:18px;margin:12px 0 4px}
+.modal-box p{font-size:13px;color:#666;line-height:1.4}
+.qty{display:flex;align-items:center;justify-content:center;gap:20px;margin:18px 0}
+.qty button{width:48px;height:48px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2;font-size:24px}
+.qty b{font-size:26px}
+.add{width:100%;background:#0077b6;color:#fff;border:none;padding:14px;border-radius:25px;font-size:16px;font-weight:bold}
+.close{float:right;background:#eee;border:none;width:32px;height:32px;border-radius:50%;font-size:18px}
 </style>
 </head>
 <body>
-<header>
-<div><span class="u">U</span> <span style="font-size:22px;font-weight:900">Unilever</span></div>
-<h1>PORTAFOLIO UNILEVER 2026</h1>
-<h2>UNIVENTAS DEL CAQUETÁ - ZONA SUR</h2>
-<p>ASESOR: EDINSON POLO | Productos Originales</p>
-</header>
-<div id="paginas"></div>
-<div id="barra"><span id="txtCarrito">Carrito: 0</span><button id="ver" onclick="verPedido()">Ver pedido 👀</button><button onclick="enviar()">Enviar a WhatsApp</button></div>
-<div id="modal" onclick="if(event.target.id=='modal')cerrar()"><div id="box">
-<h2 style="margin:0">✅ Valida tu pedido</h2><div id="lista"></div>
-<h3>Datos del cliente</h3>
-<input id="nombre" placeholder="* Nombre completo">
-<input id="poblacion" placeholder="* Población / Municipio Ej: Florencia">
-<input id="telefono" placeholder="* Teléfono Ej: 3101234567">
-<input id="nota" placeholder="Nota opcional: Tienda, barrio">
-<p id="total" style="font-weight:bold"></p>
-<button onclick="enviar()" style="width:100%;background:#25d366;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:bold;font-size:16px">📲 Enviar pedido a WhatsApp de Edinson</button>
-<button onclick="cerrar()" style="width:100%;margin-top:8px;background:#eee;border:0;padding:12px;border-radius:12px">Seguir comprando</button>
+<header><h1>PORTAFOLIO UNILEVER 2026</h1><p>Edinson Polo - Ventas Sur | Toca el producto para pedir</p></header>
+<div class="search"><input id="buscador" placeholder="🔍 Buscar producto... Ej: Dove, Sedal, Rexona" oninput="filtrar()"></div>
+<div class="grid" id="grid"></div>
+
+<div class="cart"><span id="cartText">🛒 0 productos</span><button onclick="enviar()">Enviar pedido por WhatsApp</button></div>
+
+<div class="modal" id="modal" onclick="if(event.target==this) cerrar()"><div class="modal-box">
+<button class="close" onclick="cerrar()">✕</button>
+<img id="mImg"><h2 id="mNombre"></h2>
+<p id="mDesc"></p>
+<div class="qty"><button onclick="cambiar(-1)">−</button><b id="mQty">1</b><button onclick="cambiar(1)">+</button></div>
+<button class="add" onclick="agregar()">Agregar al pedido</button>
 </div></div>
+
 <script>
-function nombreFoto(n){ if(n===1) return "Página1.jpg"; if(n===2) return "Página2.jpg"; return "Página "+n+".jpg"; }
-const PAGINAS=[
-{t:"PORTADA - PORTAFOLIO DE VENTA 2026",sub:"Unilever - Todos los productos",color:"#003cb3",cat:"Portada",img:1,prods:["Ver Portafolio Completo"]},
-{t:"PÁGINA 2 - FRUCO CAJA 12x80g",sub:"Tomate / Mayonesa / Mostaza / Rosada / BBQ",color:"#c1272d",cat:"Fruco",img:2,prods:["Fruco Caja 12x80g Tomate","Fruco Caja 12x80g Mayonesa","Fruco Caja 12x80g Mostaza","Fruco Caja 12x80g Rosada","Fruco Caja 12x80g BBQ Ahumada","Fruco Caja 12x80g BBQ Picante"]},
-{t:"PÁGINA 3 - FRUCO 120g",sub:"Tomate / Mayonesa / BBQ 120g",color:"#c1272d",cat:"Fruco",img:3,prods:["Fruco Tomate 120g","Fruco Mayonesa 120g","Fruco BBQ Picante 120g","Fruco BBQ Ahumada 120g"]},
-{t:"PÁGINA 4 - FRUCO TOMATE / MAYONESA",sub:"1000g / 400g / 190g / 380g",color:"#c1272d",cat:"Fruco",img:4,prods:["Fruco Tomate 1000g Pague 800 Lleve 1000","Fruco Tomate 400g","Fruco Tomate 190g","Fruco Mayonesa 1000g Pague 800 Lleve 1000","Fruco Mayonesa 380g","Fruco Mayonesa 190g"]},
-{t:"PÁGINA 5 - FRUCO DOYPACK ESPECIALES",sub:"Mostaza / Mayoajo / Rosada / Parrilla / Lyte / Suprema",color:"#c1272d",cat:"Fruco",img:5,prods:["Fruco Salsa con Mostaza 200g","Fruco Mayoajo 190g","Fruco Salsa Rosada 180g","Fruco Mayo Parrilla 200g","Fruco Pasta de Tomate Lyte 180g","Fruco Salsa BBQ Artesanal 180g","Fruco Mayonesa Lyte 380g","Fruco Mayonesa Suprema Artesanal 140g"]},
-{t:"PÁGINA 6 - FRUCO VIDRIO Y PLÁSTICO",sub:"Suprema 440g / Tomate 400g / Squeeze 330g",color:"#c1272d",cat:"Fruco",img:6,prods:["Fruco Mayonesa Suprema Vidrio 440g","Fruco Tomate Vidrio 400g","Fruco Mayoajo Squeeze 340g","Fruco Mayo Parrilla Squeeze 330g","Fruco Mayonesa Squeeze 330g","Fruco Tomate Squeeze 330g","Fruco Mostaza Squeeze 331g"]},
-{t:"PÁGINA 7 - FRUCO DEL HUERTO",sub:"Línea Económica - Pack Ahorro / Súper Precio",color:"#c1272d",cat:"Fruco",img:7,prods:["Del Huerto Tomate Pack Ahorro 1kg","Del Huerto Mayonesa Pack Ahorro 1000g","Del Huerto Tomate Súper Precio 380g","Del Huerto Mayonesa Súper Precio 380g"]},
-{t:"PÁGINA 8 - FRUCO SAZONADORAS",sub:"China / Carnes / Ají / Soya / Negra",color:"#c1272d",cat:"Fruco",img:8,prods:["Fruco Salsa China 165ml","Fruco Salsa Carnes 165ml","Fruco Salsa Ají 165ml","Fruco Salsa Soya 165ml","Fruco Salsa Carnes 265ml","Fruco Salsa Negra 165ml"]},
-{t:"PÁGINA 9 - MAIZENA",sub:"Colada 180g + Féculas",color:"#f5a800",cat:"Maizena",img:9,prods:["Maizena Colada Vainilla 180g","Maizena Fécula 720g","Maizena Fécula 450g Pague 380 Lleve 450","Maizena Fécula 90g"]},
-{t:"PÁGINA 10 - MAIZENA COLADAS 28g",sub:"Ristra Surtida + Display 18x28g",color:"#f5a800",cat:"Maizena",img:10,prods:["Maizena Ristra Surtida 18x28g","Maizena Display 18x28g Surtida","Maizena Colada Fresa Display 18x28g","Maizena Colada Vainilla Display 18x28g","Maizena Colada Arequipe Display 18x28g"]},
-{t:"PÁGINA 11 - MAIZENA NATILLA NAVIDEÑA",sub:"Natilla 300g - Milo 2026",color:"#f5a800",cat:"Maizena",img:11,prods:["Maizena Natilla Coco 300g","Maizena Natilla Arequipe 300g","Maizena Buñuelos 300g","Maizena Natilla Milo 300g - 10 Porciones","Maizena Natilla Tres Leches 300g","Maizena Natilla Tradicional 300g","Maizena Natilla Maracuyá 300g"]},
-{t:"PÁGINA 12 - REXONA EFFICIENT TALCO",sub:"Talco desodorante para pies 48h",color:"#003cb3",cat:"Rexona",img:12,prods:["Rexona Efficient Individual 55g","Rexona Efficient Oferta 180g + 55g","Rexona Efficient Súper Oferta 300g + 85g"]},
-{t:"PÁGINA 13 - REXONA CLINICAL TUBO + SOBRE",sub:"Men Clean + Dama Classic",color:"#003cb3",cat:"Rexona",img:13,prods:["Rexona Men Clinical Clean 60g","Rexona Rolón V8 30ml","Rexona Men Clinical Clean 30g","Rexona Men Clinical Clean Sachet 8.5g","Rexona Dama Clinical Classic 60g","Rexona Bamboo Rolón 30ml","Rexona Dama Clinical Classic 30g","Rexona Dama Clinical Classic Sachet 8.5g"]},
-{t:"PÁGINA 14 - REXONA CLINICAL x48g + SECA",sub:"3x Protección + Línea Seca",color:"#003cb3",cat:"Rexona",img:14,prods:["Rexona Clinical Extra Dry 48g","Rexona Clinical Classic 48g","Rexona Clinical Stress Control 48g","Rexona Clinical Clean Scent 48g","Rexona Cotton Dry 50g","Rexona Clinical Classic 48g","Rexona Powder Dry 72h","Rexona Bamboo & Aloe Vera 72h"]},
-{t:"PÁGINA 15 - REXONA AEROSOLES",sub:"Dama + Caballero - 72h / 96H",color:"#003cb3",cat:"Rexona",img:15,prods:["Rexona Dama Tono Perfecto 72h","Rexona Bamboo & Aloe Vera 72h 2x Precio Especial","Rexona Clinical Expert Classic 3x 96H","Rexona Men Clinical Expert Clean 3x","Rexona Men V8 72h 2x Precio Especial","Rexona Xtracool 72h","Rexona Antibacterial + Invisible 72h"]},
-{t:"PÁGINA 16 - REXONA MEN 96H",sub:"Clinical 48g + Gel 113g + Seca",color:"#003cb3",cat:"Rexona",img:16,prods:["Rexona Men Clinical Clean 48g","Rexona Men Gel Xtracool 113g 48h","Rexona Men Clinical Sport Strength 48g","Rexona Xtracool Seca 72h","Rexona V8 Seca 48h","Rexona Antibacterial + Invisible 72h"]},
-{t:"PÁGINA 17 - REXONA ROLÓN 50ml",sub:"Dama y Caballero",color:"#003cb3",cat:"Rexona",img:17,prods:["Rexona Men Clinical Expert 3x Rolón 50ml","Rexona Men Xtracool 48h Rolón 50ml","Rexona Men V8 48h Rolón 50ml","Rexona Dama Powder Dry 48h Rolón 50ml","Rexona Dama Bamboo Fresh 72h Rolón 50ml","Rexona Dama Clinical Expert 3x Rolón 50ml"]},
-{t:"PÁGINA 18 - DOVE MINI + CAJA",sub:"Mini 30ml + Dermoa aclarant",color:"#003cb3",cat:"Dove",img:18,prods:["Dove Mini Original 30ml","Dove Men Mini Clean Comfort 30ml","Dove Dermoa aclarant Caja Dispensadora 10x8.5g","Dove Dermoa aclarant Sachet 8.5g"]},
-{t:"PÁGINA 19 - DOVE ROLÓN + BARRA",sub:"Tono Uniforme / Original / Invisible Dry / Clinical",color:"#003cb3",cat:"Dove",img:19,prods:["Dove Rolón Caléndula 50ml","Dove Rolón Orquídea 50ml","Dove Rolón Original 50ml","Dove Rolón Coco 50ml","Dove Rolón Invisible Dry 50ml","Dove Barra Original 45g","Dove Barra Tono Uniforme Orquídea 45g","Dove Barra Tono Uniforme Caléndula 45g","Dove Men Barra Invisible Dry 45g","Dove Clinical 96H Barra"]},
-{t:"PÁGINA 20 - DOVE DAMA AEROSOL X2",sub:"Súper Precio / Súper Descuento X2 - 2x150ml",color:"#003cb3",cat:"Dove",img:20,prods:["Dove Aerosol Invisible Dry X2 Súper Descuento","Dove Aerosol Original X2 Súper Precio","Dove Aerosol Tono Uniforme Orquídea X2 Súper Precio","Dove Aerosol Tono Uniforme Coco & Lotus","Dove Aerosol Tono Uniforme Caléndula X2 Súper Descuento"]},
-{t:"PÁGINA 21 - DOVE NUEVAS PRESENTACIONES AEROSOL",sub:"Fresh Care / Original 145g / Tono Uniforme",color:"#003cb3",cat:"Dove",img:21,prods:["Dove Aerosol Fresh Care Granada & Verbena 150ml 72h","Dove Aerosol Original Tamaño Económico 145g 250ml 72h","Dove Aerosol Fresh Care Pepino & Té Verde 150ml 72h","Dove Aerosol Tono Uniforme Rosas & Aloe Vera 150ml 72h"]},
-{t:"PÁGINA 22 - DOVE MEN + CARE AEROSOL",sub:"Clean Comfort X2 / Invisible Dry X2 / Cuidado Total",color:"#003cb3",cat:"Dove",img:22,prods:["Dove Men Aerosol Clean Comfort X2 Súper Oferta","Dove Men Aerosol Invisible Dry X2 Súper Precio","Dove Men Aerosol Invisible Dry 72h","Dove Men Aerosol Cuidado Total 48h"]},
-{t:"PÁGINA 23 - AXE ANTITRANSPIRANTE",sub:"72h Protección - 10x Fragancia - Frescura Extrema",color:"#111",cat:"AXE",img:23,prods:["AXE Ice Chill 42h Fragancia + Frescura","AXE Epic Fresh 72h Antitranspirante","AXE Dark Temptation 72h Antitranspirante","AXE Ice Chill X2 Súper Oferta","AXE Epic Fresh X2 Súper Oferta","AXE Dark Temptation X2 Súper Oferta"]},
-{t:"PÁGINA 24 - AXE FINE FRAGRANCE COLLECTION",sub:"Fragancia Corporal - Huele de Lujo como un Perfume",color:"#111",cat:"AXE",img:24,prods:["AXE Fine Fragrance Green Geranium","AXE Fine Fragrance Blue Lavender","AXE Fine Fragrance Aqua Citrus","AXE Fine Fragrance Peach Infusion 150ml","AXE Fine Fragrance Cherry Spritz 150ml"]},
-{t:"PÁGINA 25 - DOVE SOBRES SHAMPOO / ACOND",sub:"Reconstrucción / Hidratación / Anticaspa / Tratamiento",color:"#003cb3",cat:"Dove",img:25,prods:["Dove Sobre Shampoo Reconstrucción + Aminoácido 18ml","Dove Sobre Acondicionador Reconstrucción + Aminoácido 18ml","Dove Sobre Shampoo Hidratación + Hialuron-VIT 18ml","Dove Sobre Acondicionador Hidratación + Hialuron-VIT 18ml","Dove Anticaspa Shampoo 2 en 1 15ml","Dove Tratamiento Hidratación + Hialurónico 22ml"]},
-{t:"PÁGINA 26 - DOVE RECONSTRUCCIÓN AMINOÁCIDO 190ml",sub:"Nueva Presentación 190ml - Bio-Protein",color:"#003cb3",cat:"Dove",img:26,prods:["Dove Shampoo Reconstrucción + Aminoácido 190ml"]},
-{t:"PÁGINA 27 - DOVE LÍNEA SHAMPOOS 370ml",sub:"Dermacare / Coco / Hialuron / Reconstrucción / Tri-Óleos / Bond",color:"#003cb3",cat:"Dove",img:27,prods:["Dove Shampoo Dermacare Scalp Anticaspa 2 en 1 370ml","Dove Shampoo Humectación + Coco Antioxi 370ml","Dove Shampoo Hidratación + Hialuron-VIT 370ml","Dove Shampoo Reconstrucción + Aminoácido 370ml","Dove Shampoo Nutrición + Tri-Óleos 370ml","Dove Shampoo Bond Repair Péptido 350ml"]},
-{t:"PÁGINA 28 - SEDAL LUMINOUS UV + KERATINA",sub:"5x Iluminado 100h + Repara y Controla Frizz",color:"#7b1fa2",cat:"Sedal",img:28,prods:["Sedal Shampoo Luminous UV Glycol + Vita C","Sedal Acondicionador Luminous UV","Sedal Serum Luminous UV 6% Glycol + Vita C","Sedal Crema Peinar Luminous UV","Sedal Tratamiento Luminous UV 6%","Sedal Shampoo Keratina con Antifrizz","Sedal Acondicionador Keratina con Antifrizz","Sedal Crema Peinar Keratina con Antifrizz"]},
-{t:"PÁGINA 29 - SEDAL OFERTAS ESPECIALES",sub:"Precio Especial + Súper Oferta + Pague 2 Lleve 3",color:"#7b1fa2",cat:"Sedal",img:29,prods:["Sedal Luminous UV Precio Especial + Tratamiento 300g","Sedal Ceramidas Precio Especial Shampoo + Acond","Sedal Keratina 2 Productos Súper Oferta Shampoo + Acond","Sedal Rizos Definidos Pague 2 Lleve 3 Crema Peinar"]},
-{t:"PÁGINA 30 - SAVITAL DOYPACK + SOBRES + TRATAMIENTO",sub:"Doypack 350ml / 20x25ml / 12x33ml",color:"#00a651",cat:"Savital",img:30,prods:["Savital Shampoo Doypack 350ml Complejo Hialurónico y Sábila","Savital Shampoo Doypack 350ml Serum Aminoácidos y Sábila","Savital Shampoo 20x25ml Multivitaminas y Sábila","Savital Acondicionador 20x25ml","Savital Crema Peinar 20x25ml","Savital Tratamiento Capilar 12x33ml Crecimiento Abundante Romero Biotina","Savital Tratamiento Capilar 12x33ml Nutrición Avanzada Multivitaminas","Savital Tratamiento Capilar 12x33ml Hidratación Intensa Hialurónico","Savital Tratamiento Capilar 12x33ml Restauración Profunda Aminoácidos"]},
-{t:"PÁGINA 31 - SAVITAL 100ml / 95ml",sub:"Shampoo 100ml / Crema 95ml / Acond 100ml",color:"#00a651",cat:"Savital",img:31,prods:["Savital Shampoo 100ml Jojoba Argán y Sábila","Savital Shampoo 100ml Serum Aminoácidos","Savital Shampoo 100ml Multivitaminas","Savital Shampoo 100ml Elixir Romero Biotina","Savital Shampoo 100ml Complejo Hialurónico","Savital Shampoo 100ml Fusión Herbal Niacinamida","Savital Crema Peinar 95ml Jojoba Argán","Savital Crema Peinar 95ml Aminoácidos","Savital Crema Peinar 95ml Multivitaminas","Savital Crema Peinar 95ml Romero Biotina","Savital Acondicionador 100ml Jojoba Argán","Savital Acondicionador 100ml Aminoácidos","Savital Acondicionador 100ml Multivitaminas","Savital Acondicionador 100ml Romero Biotina","Savital Acondicionador 100ml Fusión Herbal Niacinamida"]},
-{t:"PÁGINA 32 - NUEVO SAVITAL FUSIÓN HERBAL",sub:"Niacinamida + Sábila - Equilibrio Capilar",color:"#00a651",cat:"Savital",img:32,prods:["Savital Shampoo Fusión Herbal Niacinamida 510ml","Savital Crema Peinar Fusión Herbal Niacinamida 275ml","Savital Tratamiento Sin Enjuague Fusión Herbal 270ml Hidratación Intensiva","Savital Acondicionador Fusión Herbal Niacinamida 490ml"]},
-{t:"PÁGINA 33 - SAVITAL MULTIVITAMINAS + ROMERO",sub:"Multivitaminas 530ml / Romero Crecimiento Abundante",color:"#00a651",cat:"Savital",img:33,prods:["Savital Shampoo Multivitaminas 530ml","Savital Acondicionador Multivitaminas 490ml","Savital Crema Peinar Multivitaminas 275ml","Savital Tratamiento Capilar Multivitaminas 300ml Nutrición Avanzada","Savital Shampoo Elixir Romero Biotina Crecimiento Abundante","Savital Acondicionador Elixir Romero 490ml","Savital Tratamiento Capilar Romero Crecimiento Abundante","Savital Tratamiento Capilar Romero","Savital Crema Peinar Elixir Romero 275ml"]},
-{t:"PÁGINA 34 - SAVITAL AMINOÁCIDOS + HIALURÓNICO",sub:"Restaura / Hidrata",color:"#00a651",cat:"Savital",img:34,prods:["Savital Shampoo Aminoácidos 530ml Restauración Profunda","Savital Acondicionador Aminoácidos 490ml","Savital Tratamiento Capilar Aminoácidos 300ml","Savital Crema Peinar Aminoácidos 275ml","Savital Shampoo Hialurónico 510ml Hidratación","Savital Acondicionador Hialurónico 490ml","Savital Tratamiento Capilar Hialurónico 300ml","Savital Crema Peinar Hialurónico 270ml"]},
-{t:"PÁGINA 35 - SAVITAL JOJOBA ARGÁN + PROTEÍNAS",sub:"Brillo y Nutrición / Fuerza Extraordinaria",color:"#00a651",cat:"Savital",img:35,prods:["Savital Shampoo Jojoba Argán 510ml Brillo y Nutrición","Savital Acondicionador Jojoba Argán 460ml","Savital Tratamiento Sin Enjuague Jojoba Argán 270ml","Savital Crema Peinar Rizos Jojoba Argán 275ml","Savital Shampoo Fusión Proteínas 700ml Fuerza Extraordinaria","Savital Acondicionador Fusión Proteínas 700ml","Savital Crema Peinar Fusión Proteínas 300ml"]},
-{t:"PÁGINA 36 - SAVITAL MULTIÓLEOS + ANTICASPA",sub:"Reparación Perfecta + Hasta 100% Libre de Caspa",color:"#00a651",cat:"Savital",img:36,prods:["Savital Shampoo Multióleos 510ml Repara Puntas","Savital Acondicionador Multióleos 490ml Hidratación y Brillo","Savital Crema Peinar Rizos Multióleos 275ml Define Rizos","Savital Shampoo Anticaspa Suavidad Increíble 510ml Té Verde + Seda Líquida + Sábila","Savital Shampoo Anticaspa Limpieza Refrescante 510ml Menta + Eucalipto + Sábila"]},
-{t:"PÁGINA 37 - SAVITAL ANTICASPA X2 7% DCTO",sub:"Shampoo + Shampoo - Precio Especial X2",color:"#00a651",cat:"Savital",img:37,prods:["Savital Shampoo Anticaspa Menta y Eucalipto 510ml X2 Precio Especial 7% Dcto","Savital Shampoo Anticaspa Té Verde y Seda Líquida 510ml X2 Precio Especial 7% Dcto"]},
-{t:"PÁGINA 38 - SAVITAL TRIO ROMERO 19% DCTO",sub:"Trio Completo Romero - Oferta Especial",color:"#00a651",cat:"Savital",img:38,prods:["Savital Trio Completo Elixir Romero Shampoo + Acond + Tratamiento 19% Dcto","Savital Combo Multivitaminas Shampoo 530ml + Tratamiento 425ml Precio Especial","Savital Combo Elixir Romero Shampoo 530ml + Tratamiento 425ml Precio Especial","Savital Combo Hialurónico Shampoo 510ml + Tratamiento 425ml Precio Especial","Savital Combo Aminoácidos Shampoo 530ml + Tratamiento 425ml Precio Especial"]},
-{t:"PÁGINA 39 - SAVITAL SHAMPOO + ACOND 8% DCTO",sub:"Precio Especial X2 - 8% Descuento",color:"#00a651",cat:"Savital",img:39,prods:["Savital Shampoo + Acond Anticaspa X2 Precio Especial","Savital Shampoo + Acond Sérum Aminoácidos X2 Precio Especial","Savital Shampoo + Acond Fuerza Multivitaminas X2 Precio Especial","Savital Shampoo + Acond Multivitaminas X2 Precio Especial","Savital Shampoo + Acond Romero y Biotina X2 Precio Especial","Savital Shampoo + Acond Complejo Fortificante X2 Precio Especial"]},
-{t:"PÁGINA 40 - EGO EXTREME MAX + ATTRACTION",sub:"Líder en Moldeadores - Fijación Extrema",color:"#111",cat:"eGo",img:40,prods:["eGo Gel Extreme Max Pote 110ml","eGo Gel Extreme Max Pote 240ml","eGo Gel Extreme Max Pote 500ml","eGo Gel Extreme Max Tubo 250ml","eGo Gel Attraction Pote","eGo Gel Attraction Tubo","eGo Gel Extreme Max Sachet 15 x 25ml","eGo Gel Attraction Sachet 15 x 25ml"]},
-{t:"PÁGINA 41 - EGO SUPERETES CERA + CREMA + SHAMPOO",sub:"Look Definido - Fijación Duradera",color:"#111",cat:"eGo",img:41,prods:["eGo Cera Moldeadora Look Definido Pote 60ml","eGo Cera Moldeadora Look Definido Pote 160ml","eGo Cera Moldeadora Súper Oferta 2x160ml","eGo Cera Moldeadora Ristra 10 x 19ml","eGo Crema Para Peinar Sachet 24 x 18ml","eGo Crema Moldeadora Pote 265ml","eGo Shampoo Black Limpieza Profunda 230ml","eGo Shampoo Fusion 2 en 1 230ml"]},
-{t:"PÁGINA 42 - EGO ULTRA INTENSE + VITAMIN CARE",sub:"Fuerza Máxima - Nutrición Avanzada",color:"#111",cat:"eGo",img:42,prods:["eGo Gel Ultra Intense Pote 110ml","eGo Gel Ultra Intense Pote 240ml","eGo Gel Ultra Intense Pote 500ml","eGo Gel Ultra Intense Súper Precio 2 X 240ml","eGo Gel Vitamin Care Pote 110ml","eGo Gel Vitamin Care Pote 240ml","eGo Gel Vitamin Care Pote 500ml","eGo Gel Ultra Intense Sachet 15 x 25ml","eGo Gel Vitamin Care Sachet 15 x 25ml"]},
-{t:"PÁGINA 43 - POND'S DISPLAY + TARRO",sub:"Tradicional Cuidado Facial Mujeres Colombianas",color:"#e91e63",cat:"Pond's",img:43,prods:["Pond's Crema Facial Display Rejuveness 10 x 8.5g","Pond's Crema Facial Display Clarant B3 10 x 8.5g","Pond's Crema Facial Display Crema S 10 x 8.5g","Pond's Crema Facial Tarro Clarant B3 Pague 100g Lleve 150g","Pond's Crema Facial Tarro Rejuveness Pague 100g Lleve 150g"]},
-{t:"PÁGINA 44 - POND'S TUBO + BÁSICA",sub:"FPS 30 Sensación Ultraligera + Básica 50g / 100g",color:"#e91e63",cat:"Pond's",img:44,prods:["Pond's Crema Facial Tubo Clarant B3 100g FPS 30","Pond's Crema Facial Tubo Clarant B3 45g FPS 30","Pond's Crema Facial Tubo Rejuveness 45g FPS 30","Pond's Crema Facial Tubo Rejuveness 100g FPS 30","Pond's Crema Facial Tubo Crema S 100g FPS 30","Pond's Crema Facial Tubo Age Miracle Bright Miracle 100g","Pond's Crema Facial Básica Rejuveness 50g","Pond's Crema Facial Básica Biohidratante 50g","Pond's Crema Facial Básica Crema S 50g","Pond's Crema Facial Básica Pepino 50g","Pond's Crema Facial Básica Clarant B3 Seca 100g","Pond's Crema Facial Básica Clarant B3 Grasa 100g"]},
-{t:"PÁGINA 45 - POND'S HYDRA ACTIVE",sub:"Ácido Hialurónico + Vitamina B3 - 24h Hidratación",color:"#2196f3",cat:"Pond's",img:45,prods:["Pond's Hydra Active Limpiador Facial 200ml Ácido Hialurónico + Vit B3","Pond's Hydra Active Serum Ácido Hialurónico + Vit B3","Pond's Hydra Active Gel Hidratante 24 Horas Ácido Hialurónico + Vit B3"]},
-{t:"PÁGINA 46 - POND'S UV MIRACLE FPS 50",sub:"Oil Control + Bright - Niasorcinol - Uso Diario",color:"#d4af37",cat:"Pond's",img:46,prods:["Pond's UV Miracle Oil Control FPS 50 40g Piel Mixta a Grasa","Pond's UV Miracle Bright FPS 50 40g Ilumina Reduce Manchas"]},
-{t:"PÁGINA 47 - POND'S AGE MIRACLE HEXYL-RETINOL",sub:"Ultimate Youth - Anti-Edad - Resultados desde 7 Días",color:"#c1272d",cat:"Pond's",img:47,prods:["Pond's Serum Facial Anti-Edad 50x Hexyl-Retinol","Pond's Serum Pure Concentrate Hialurónico + Colágeno + Vitamina C 50x","Pond's Crema Facial Noche 50g Hexyl-Retinol","Pond's Crema Facial Día 50g Hexyl-Retinol","Pond's Limpiador Facial 100g Hexyl-Retinol + Retinol + Niacinamida","Pond's Crema Para Ojos 15ml Hexyl-Retinol Anti-Edad"]},
-{t:"PÁGINA 48 - POND'S BRIGHT MIRACLE NIASORCINOL",sub:"Anti-Manchas Ultimate Clarity - Piel Radiante",color:"#e91e63",cat:"Pond's",img:48,prods:["Pond's Agua Micelar Bright Miracle 300ml Niasorcinol","Pond's Loción Dual Desmaquillante 200ml Niasorcinol","Pond's Limpiador Facial 100g Niacinamida + Resorcinol","Pond's Serum Facial Anti-Manchas 30ml 50x Niasorcinol","Pond's Crema Facial Día FPS30 50g Niasorcinol Anti-Manchas","Pond's Crema Facial Noche 50g Niasorcinol Anti-Manchas"]},
-{t:"PÁGINA 49 - POND'S ULTIMATE YOUTH NUEVAS FÓRMULAS",sub:"Dipéptido + Retinol / Hialurónico + Retinol-C",color:"#e91e63",cat:"Pond's",img:49,prods:["Pond's Crema Facial Reafirmante 50g Dipéptido + Retinol Anti-Edad","Pond's Crema Facial Primeros Signos 50g Hialurónico + Retinol-C Anti-Edad"]},
-{t:"PÁGINA 50 - POND'S JUICE COLLECTION VITAMINA C",sub:"Vs Manchas - 10x Vitamina C - Ilumina Unifica Tono",color:"#f5a800",cat:"Pond's",img:50,prods:["Pond's Agua Micelar Juice Collection Vs Manchas Vitamina C 300ml","Pond's Serum Booster Juice Collection Vs Manchas Vitamina C","Pond's Gel Limpiador Facial 2en1 Juice Collection Vs Manchas Vitamina C","Pond's Gel Hidratante Juice Collection Vs Manchas Vitamina C 110g"]},
-{t:"PÁGINA 51 - FORTIDENT 4 CUATRACCIÓN",sub:"Blanqueadora / Limpieza Profunda / Total Protect",color:"#003cb3",cat:"Fortident",img:51,prods:["Fortident Crema Dental Tubo Blanqueadora Bicarbonato 76g","Fortident Crema Dental Tubo Limpieza Profunda 76g","Fortident Crema Dental Tubo Total Protect 76g","Fortident Crema Dental Pague 2 Lleve 3 Limpieza Profunda 3x85g","Fortident Crema Dental Econopack x3 Blanqueadora","Fortident Crema Dental Econopack x3 Total Protect"]},
-{t:"PÁGINA 52 - VASENOL + DOVE HAND & BODY",sub:"Tu Piel Siempre Increíble - Cuidado Completo",color:"#d4af37",cat:"Vasenol / Dove",img:52,prods:["Vasenol Crema Corporal Recuperación Avanzada Botella 1L","Vasenol Crema Corporal Recuperación Esencial Botella 1L","Vasenol Crema Corporal Hidratación Profunda Botella 400ml","Dove Body Love Crema Corporal Nutrición Intensiva Botella 400ml","Dove Body Love Crema Corporal Nutrición Esencial Botella 200ml"]},
-{t:"PÁGINA 53 - REXONA JABÓN ANTIBACTERIAL",sub:"10 Veces Más Protección Contra Bacterias",color:"#003cb3",cat:"Rexona",img:53,prods:["Rexona Jabón Antibacterial Barra Fresh 3x110g","Rexona Jabón Antibacterial Barra Limpieza Profunda 3x110g","Rexona Jabón Antibacterial Barra Avena Nutrición y Suavidad 3x110g","Rexona Jabón Antibacterial Barra Bamboo & Aloe 3x110g","Rexona Jabón Antibacterial Barra Mix 6x110g","Rexona Jabón Antibacterial Barra Limpieza Profunda 110g"]},
-{t:"PÁGINA 54 - DOVE JABÓN HUMECTANTE",sub:"Crema Humectante + pH Neutro",color:"#003cb3",cat:"Dove",img:54,prods:["Dove Jabón Humectante Barra Original 3x90g","Dove Jabón Humectante Barra Revitalizante 3x90g","Dove Jabón Antibacterial Barra Cuida & Protege 3x90g","Dove Jabón Humectante Barra Coco y Jazmín 3x90g","Dove Jabón Humectante Barra Original 90g","Dove Jabón Humectante Barra Cuidado Indulgente Coco y Jazmín 90g","Dove Jabón Humectante Barra Mix 4x90g"]},
-{t:"PÁGINA 55 - JABÓN MENOS DERMA / JABÓN DE LUJO",sub:"Dove Men / Rexona / Savital / Menos Derma",color:"#003cb3",cat:"Jabones",img:55,prods:["Dove Men +Care Jabón Original 3x100g","Rexona Jabón Fresh 3x100g","Savital Jabón 3x100g","Menos Derma Jabón Original 3x100g","Menos Derma Jabón Avena 3x100g","Menos Derma Jabón 100g Individual"]},
-{t:"PÁGINA 56 - JABÓN DE LUJO + DOVE LÍQUIDO",sub:"Jabón de Lujo 3x100g / Dove Líquido 400ml",color:"#003cb3",cat:"Jabones",img:56,prods:["Dove Jabón Líquido Original 400ml","Dove Jabón Líquido Men +Care 400ml","Dove Jabón Líquido Coco y Jazmín 400ml","Jabón de Lujo Original 3x100g","Jabón de Lujo Avena 3x100g"]},
-{t:"PÁGINA 57 - DETERGENTE + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:57,prods:["Detergente en Polvo 1kg - Ver foto Pág 57","Detergente en Polvo 2kg - Ver foto Pág 57","Detergente en Polvo 3kg - Ver foto Pág 57","Jabón de Barra 3x300g - Ver foto Pág 57","Jabón de Barra 2x300g - Ver foto Pág 57","Jabón de Barra 1x300g - Ver foto Pág 57","Detergente en Polvo 500g - Ver foto Pág 57","Detergente en Polvo 250g - Ver foto Pág 57"]},
-{t:"PÁGINA 58 - DETERGENTE LÍQUIDO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:58,prods:["Detergente Líquido 1L - Ver foto Pág 58","Detergente Líquido 2L - Ver foto Pág 58","Detergente Líquido 3L - Ver foto Pág 58","Jabón de Barra 3x300g - Ver foto Pág 58","Jabón de Barra 2x300g - Ver foto Pág 58","Detergente en Polvo 500g - Ver foto Pág 58"]},
-{t:"PÁGINA 59 - DETERGENTE LÍQUIDO + POLVO - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:59,prods:["Detergente Líquido 1L - Ver foto Pág 59","Detergente Líquido 2L - Ver foto Pág 59","Detergente en Polvo 1kg - Ver foto Pág 59","Detergente en Polvo 2kg - Ver foto Pág 59","Detergente en Polvo 3kg - Ver foto Pág 59"]},
-{t:"PÁGINA 60 - DETERGENTE POLVO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:60,prods:["Detergente en Polvo 1kg - Ver foto Pág 60","Detergente en Polvo 2kg - Ver foto Pág 60","Detergente en Polvo 3kg - Ver foto Pág 60","Jabón de Barra 3x300g - Ver foto Pág 60","Jabón de Barra 2x300g - Ver foto Pág 60"]},
-{t:"PÁGINA 61 - DETERGENTE LÍQUIDO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:61,prods:["Detergente Líquido 1L - Ver foto Pág 61","Detergente Líquido 2L - Ver foto Pág 61","Detergente Líquido 3L - Ver foto Pág 61","Jabón de Barra 3x300g - Ver foto Pág 61","Jabón de Barra 2x300g - Ver foto Pág 61"]},
-{t:"PÁGINA 62 - DETERGENTE POLVO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:62,prods:["Detergente en Polvo 1kg - Ver foto Pág 62","Detergente en Polvo 2kg - Ver foto Pág 62","Detergente en Polvo 3kg - Ver foto Pág 62","Jabón de Barra 3x300g - Ver foto Pág 62","Jabón de Barra 2x300g - Ver foto Pág 62"]},
-{t:"PÁGINA 63 - DETERGENTE LÍQUIDO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:63,prods:["Detergente Líquido 1L - Ver foto Pág 63","Detergente Líquido 2L - Ver foto Pág 63","Detergente Líquido 3L - Ver foto Pág 63","Jabón de Barra 3x300g - Ver foto Pág 63","Jabón de Barra 2x300g - Ver foto Pág 63"]},
-{t:"PÁGINA 64 - DETERGENTE POLVO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:64,prods:["Detergente en Polvo 1kg - Ver foto Pág 64","Detergente en Polvo 2kg - Ver foto Pág 64","Detergente en Polvo 3kg - Ver foto Pág 64","Jabón de Barra 3x300g - Ver foto Pág 64","Jabón de Barra 2x300g - Ver foto Pág 64"]},
-{t:"PÁGINA 65 - DETERGENTE LÍQUIDO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:65,prods:["Detergente Líquido 1L - Ver foto Pág 65","Detergente Líquido 2L - Ver foto Pág 65","Detergente Líquido 3L - Ver foto Pág 65","Jabón de Barra 3x300g - Ver foto Pág 65","Jabón de Barra 2x300g - Ver foto Pág 65"]},
-{t:"PÁGINA 66 - DETERGENTE POLVO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:66,prods:["Detergente en Polvo 1kg - Ver foto Pág 66","Detergente en Polvo 2kg - Ver foto Pág 66","Detergente en Polvo 3kg - Ver foto Pág 66","Jabón de Barra 3x300g - Ver foto Pág 66","Jabón de Barra 2x300g - Ver foto Pág 66"]},
-{t:"PÁGINA 67 - DETERGENTE LÍQUIDO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:67,prods:["Detergente Líquido 1L - Ver foto Pág 67","Detergente Líquido 2L - Ver foto Pág 67","Detergente Líquido 3L - Ver foto Pág 67","Jabón de Barra 3x300g - Ver foto Pág 67","Jabón de Barra 2x300g - Ver foto Pág 67"]},
-{t:"PÁGINA 68 - DETERGENTE POLVO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:68,prods:["Detergente en Polvo 1kg - Ver foto Pág 68","Detergente en Polvo 2kg - Ver foto Pág 68","Detergente en Polvo 3kg - Ver foto Pág 68","Jabón de Barra 3x300g - Ver foto Pág 68","Jabón de Barra 2x300g - Ver foto Pág 68"]},
-{t:"PÁGINA 69 - DETERGENTE LÍQUIDO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:69,prods:["Detergente Líquido 1L - Ver foto Pág 69","Detergente Líquido 2L - Ver foto Pág 69","Detergente Líquido 3L - Ver foto Pág 69","Jabón de Barra 3x300g - Ver foto Pág 69","Jabón de Barra 2x300g - Ver foto Pág 69"]},
-{t:"PÁGINA 70 - DETERGENTE POLVO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:70,prods:["Detergente en Polvo 1kg - Ver foto Pág 70","Detergente en Polvo 2kg - Ver foto Pág 70","Detergente en Polvo 3kg - Ver foto Pág 70","Jabón de Barra 3x300g - Ver foto Pág 70","Jabón de Barra 2x300g - Ver foto Pág 70"]},
-{t:"PÁGINA 71 - DETERGENTE LÍQUIDO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:71,prods:["Detergente Líquido 1L - Ver foto Pág 71","Detergente Líquido 2L - Ver foto Pág 71","Detergente Líquido 3L - Ver foto Pág 71","Jabón de Barra 3x300g - Ver foto Pág 71","Jabón de Barra 2x300g - Ver foto Pág 71"]},
-{t:"PÁGINA 72 - DETERGENTE POLVO + JABÓN BARRA - VER FOTO",sub:"Mira la foto y pide por nombre",color:"#00a651",cat:"Detergentes",img:72,prods:["Detergente en Polvo 1kg - Ver foto Pág 72","Detergente en Polvo 2kg - Ver foto Pág 72","Detergente en Polvo 3kg - Ver foto Pág 72","Jabón de Barra 3x300g - Ver foto Pág 72","Jabón de Barra 2x300g - Ver foto Pág 72"]},
-{t:"PÁGINA 73 - BABY DOVE HIPOALERGÉNICO",sub:"Humectación Enriquecida / Sensible - pH Neutro",color:"#003cb3",cat:"Baby Dove",img:73,prods:["Baby Dove Jabón Barra Humectación Enriquecida 3x75g 16 und/caja","Baby Dove Jabón Barra Humectación Sensible 3x75g 16 und/caja","Baby Dove Jabón Líquido Hipoalergénico 1x200ml 12 und/caja"]},
-{t:"PÁGINA 74 - VEL ROSITA",sub:"Limpia & Suavizante - PH Balanceado",color:"#e91e63",cat:"Vel Rosita",img:74,prods:["Vel Rosita Jabón para Lavar Barra 180g 25 und/paca","Vel Rosita Jabón para Lavar Barra 3x180g 24 und/paca Precio Especial","Vel Rosita Detergente Líquido Doypack 300ml 12 und/paca","Vel Rosita Detergente Líquido Doypack 900ml 12 und/paca","Vel Rosita Detergente Líquido Doypack 1.8L 8 und/paca","Vel Rosita Detergente Líquido Botella 3L 3 und/paca"]},
-{t:"PÁGINA 75 - COCO VARELA EL ORIGINAL",sub:"Especialista en Prendas Delicadas",color:"#8d6e63",cat:"Coco Varela",img:75,prods:["Coco Varela Jabón para Lavar Barra 180g 25 und/paca","Coco Varela Jabón para Lavar Barra 3x300g Precio Especial 10 und/paca","Coco Varela Detergente Líquido Doypack 300ml 12 und/paca","Coco Varela Detergente Líquido Doypack 900ml 12 und/paca","Coco Varela Detergente Líquido Doypack 1.8L 8 und/paca","Coco Varela Detergente Líquido Botella 3L 6 und/paca"]},
-{t:"PÁGINA 76 - PURO JABÓN PARA LAVAR",sub:"Bicarbonato / Fuerza Azul - Elimina 99,9% Bacterias",color:"#1565c0",cat:"Puro",img:76,prods:["Puro Jabón Hortensias y Flores Blancas con Bicarbonato 360g Barra 25 und/caja","Puro Jabón Fuerza Azul 320g Barra 25 und/caja","Puro Jabón Hortensias y Flores Blancas con Bicarbonato 180g Barra 25 und/caja","Puro Jabón Fuerza Azul Súper Precio 3x215g Barra 24 und/caja"]},
-{t:"PÁGINA 77 - BARRIGÓN TRADICIONAL",sub:"Rinde y Despercude - Aroma Cítricos",color:"#1565c0",cat:"Barrigón",img:77,prods:["Barrigón Jabón para Lavar Barra 2x400g 12 und/caja"]},
-{t:"PÁGINA 78 - FAB MULTIUSOS ULTRA FLASH",sub:"Loza / Cocina / Ropa - Arrancagrasa / Ultra Limpieza",color:"#d32f2f",cat:"Fab",img:78,prods:["Fab Multiusos Ultra Flash Arrancagrasa Limón Barra 200g 48 und/caja","Fab Multiusos Ultra Flash Ultra Limpieza Floral Barra 300g 48 und/caja","Fab Multiusos Ultra Flash Arrancagrasa Limón Barra 300g 48 und/caja"]},
-{t:"PÁGINA 79 - FAB ULTRA FLASH DETERGENTE POLVO",sub:"Flash-Tec - Limpieza Profunda",color:"#0d47a1",cat:"Fab",img:79,prods:["Fab Ultra Flash Detergente Polvo Lleve 5kg Precio Especial Bolsa 3 und/caja 5kg","Fab Ultra Flash Detergente Polvo Bolsa 4 und/caja 4kg","Fab Ultra Flash Detergente Polvo Bolsa 6 und/caja 3kg","Fab Ultra Flash Detergente Polvo Bolsa 8 und/caja 2kg","Fab Ultra Flash Detergente Polvo Bolsa 18 und/caja 1kg","Fab Ultra Flash Detergente Polvo Bolsa 18 und/caja 700g","Fab Ultra Flash Detergente Polvo Bolsa 30 und/caja 450g","Fab Ultra Flash Detergente Polvo Bolsa 64 und/caja 225g","Fab Ultra Flash Detergente Polvo Bolsa 112 und/caja 100g"]},
-{t:"PÁGINA 80 - FAB ULTRA FLASH DETERGENTE LÍQUIDO",sub:"El que Más Eligen en Colombia",color:"#0d47a1",cat:"Fab",img:80,prods:["Fab Ultra Flash Detergente Líquido Doypack 300ml 12 und/caja","Fab Ultra Flash Detergente Líquido Doypack 900ml 12 und/caja","Fab Ultra Flash Detergente Líquido Doypack 1.3L Súper Precio 5 und/caja","Fab Ultra Flash Detergente Líquido Doypack 1.8L Mega Pack 5 und/caja","Fab Ultra Flash Detergente Líquido Vibra Color 1.8L","Fab Ultra Flash Detergente Líquido Concentrado 2L/330ml","Fab Ultra Flash Detergente Líquido Botella 3L","Fab Ultra Flash Detergente Líquido Vibra Color Botella 5L"]},
-{t:"PÁGINA 81 - AROMATEL SUAVIZANTE FLORAL",sub:"Aroma hasta 100 Días - Micro Cápsulas",color:"#e91e63",cat:"Aromatel",img:81,prods:["Aromatel Suavizante para Ropa Fragancia Floral Doypack 900ml Ahorra Pack","Aromatel Suavizante para Ropa Fragancia Floral Doypack 1,3L Ahorra Pack"]},
-{t:"PÁGINA 82 - AROMATEL SÚPER PACK 900ml",sub:"Nueva Presentación 900ml - Aroma hasta 100 Días",color:"#e91e63",cat:"Aromatel",img:82,prods:["Aromatel Suavizante Súper Pack Floral 900ml","Aromatel Suavizante Súper Pack Frambuesa y Flor de Cerezo 900ml","Aromatel Suavizante Súper Pack Manzana y Gardenia 900ml"]},
-{t:"PÁGINA 83 - AROMATEL LÍQUIDO FLORAL 1,8L / 4L",sub:"Nueva Fórmula 10X - Suavidad que se siente",color:"#e91e63",cat:"Aromatel",img:83,prods:["Aromatel Líquido Floral Ahorra Pack 1,8L","Aromatel Líquido Floral Súper Ahorro 4L"]},
-{t:"PÁGINA 84 - AROMATEL NUEVA 2500ml",sub:"Aromas que enamoran - 2500ml",color:"#e91e63",cat:"Aromatel",img:84,prods:["Aromatel Suavizante Floral 2500ml","Aromatel Suavizante Mandarina y Flor de Loto 2500ml","Aromatel Suavizante Manzana y Gardenia 2500ml"]},
-{t:"PÁGINA 85 - LAVOMATIC BY FAB",sub:"Solución de Lavado - Fórmula Mejorada",color:"#003cb3",cat:"Lavomatic",img:85,prods:["Lavomatic Detergente Líquido Doypack 1,8L 8 und/caja","Lavomatic Detergente Líquido Doypack 1,3L Tamaño Ahorrador 12 und/caja","Lavomatic Detergente Líquido Doypack 1,8L 8 und/caja","Lavomatic Detergente Líquido Botella 3L"]},
-{t:"PÁGINA 86 - 3D MANZANA BOMBA DE LIMPIEZA",sub:"Desmancha / Despercude / Desengrasa - Bicarbonato + Aloe",color:"#00a651",cat:"3D",img:86,prods:["3D Manzana Detergente Polvo Bolsa 3kg 4 und/caja","3D Manzana Detergente Polvo Bolsa 2kg 6 und/caja","3D Manzana Detergente Polvo Bolsa 1kg 12 und/caja","3D Manzana Detergente Polvo Bolsa 500g 22 und/caja","3D Manzana Detergente Líquido Doypack 240ml 12 und/caja","3D Manzana Detergente Líquido Doypack 1,8L 6 und/caja","3D Manzana Detergente Líquido Botella 1L 12 und/caja","3D Manzana Detergente Líquido Botella 2L 12 und/caja","3D Manzana Detergente Líquido Botella 4L 4 und/caja"]},
-{t:"PÁGINA 87 - 3D LAVANDA BOMBA DE LIMPIEZA",sub:"Lavanda y Flores - Bicarbonato",color:"#7b1fa2",cat:"3D",img:87,prods:["3D Lavanda Detergente Polvo Bolsa 3kg 4 und/caja","3D Lavanda Detergente Polvo Bolsa 2kg 8 und/caja","3D Lavanda Detergente Polvo Bolsa 1kg 12 und/caja","3D Lavanda Detergente Polvo Bolsa 500g 22 und/caja","3D Lavanda Detergente Polvo Bolsa 250g 24 und/caja","3D Lavanda Detergente Polvo Bolsa 125g 98 und/caja"]},
-{t:"PÁGINA 88 - 3D EXPLOSIÓN CÍTRICA + FUSIÓN FLORAL",sub:"Fórmula Avanzada - Máxima Limpieza y Frescura",color:"#00bcd4",cat:"3D",img:88,prods:["3D Explosión Cítrica Detergente Polvo Fusión Floral 5kg","3D Explosión Cítrica Detergente Polvo Bolsa 3kg","3D Explosión Cítrica Detergente Polvo Bolsa 2kg","3D Explosión Cítrica Detergente Polvo Bolsa 1kg","3D Explosión Cítrica Detergente Polvo Bolsa 500g","3D Explosión Cítrica Detergente Polvo Bolsa 250g","3D Explosión Cítrica Detergente Polvo Bolsa 125g"]},
-{t:"PÁGINA 89 - GRACIAS POR TU COMPRA",sub:"Unilever + Univentas Caquetá - Calidad de Servicio",color:"#003cb3",cat:"Cierre",img:89,prods:["Gracias por tu Compra - Ver Catálogo Completo"]},
+// NOMBRES EXACTOS COMO LOS SUBISTE A GITHUB - NO LOS CAMBIES
+let paginas=[
+{img:"Página1.jpg",nombre:"Portada - Portafolio 2026"},
+{img:"Página2.jpg",nombre:"Página 2 - Catálogo"},
+{img:"Página 3.jpg",nombre:"Página 3 - Catálogo"},
+{img:"Página 4.jpg",nombre:"Página 4 - Catálogo"},
+{img:"Página 5.jpg",nombre:"Página 5 - Catálogo"},
+{img:"Página 6.jpg",nombre:"Página 6 - Catálogo"},
+{img:"Página 7.jpg",nombre:"Página 7 - Catálogo"},
+{img:"Página 8.jpg",nombre:"Página 8 - Catálogo"},
+{img:"Página 9.jpg",nombre:"Página 9 - Catálogo"},
+{img:"Página 10.jpg",nombre:"Página 10 - Catálogo"},
+{img:"Página 11.jpg",nombre:"Página 11 - Catálogo"},
+{img:"Página 12.jpg",nombre:"Página 12 - Catálogo"},
+{img:"Página 13.jpg",nombre:"Página 13 - Catálogo"},
+{img:"Página 14.jpg",nombre:"Página 14 - Catálogo"},
+{img:"Página 15.jpg",nombre:"Página 15 - Catálogo"},
+{img:"Página 16.jpg",nombre:"Página 16 - Catálogo"},
+{img:"Página 17.jpg",nombre:"Página 17 - Catálogo"},
+{img:"Página 18.jpg",nombre:"Página 18 - Catálogo"},
+{img:"Página 19.jpg",nombre:"Página 19 - Catálogo"},
+{img:"Página 20.jpg",nombre:"Página 20 - Catálogo"},
+{img:"Página 21.jpg",nombre:"Página 21 - Catálogo"},
+{img:"Página 22.jpg",nombre:"Página 22 - Catálogo"},
+{img:"Página 23.jpg",nombre:"Página 23 - Catálogo"},
+{img:"Página 24.jpg",nombre:"Página 24 - Catálogo"},
+{img:"Página 25.jpg",nombre:"Página 25 - Catálogo"},
+{img:"Página 26.jpg",nombre:"Página 26 - Catálogo"},
+{img:"Página 27.jpg",nombre:"Página 27 - Catálogo"},
+{img:"Página 28.jpg",nombre:"Página 28 - Catálogo"},
+{img:"Página 29.jpg",nombre:"Página 29 - Catálogo"},
+{img:"Página 30.jpg",nombre:"Página 30 - Catálogo"},
+{img:"Página 31.jpg",nombre:"Página 31 - Catálogo"},
+{img:"Página 32.jpg",nombre:"Página 32 - Catálogo"},
+{img:"Página 33.jpg",nombre:"Página 33 - Catálogo"},
+{img:"Página 34.jpg",nombre:"Página 34 - Catálogo"},
+{img:"Página 35.jpg",nombre:"Página 35 - Catálogo"},
+{img:"Página 36.jpg",nombre:"Página 36 - Catálogo"},
+{img:"Página 37.jpg",nombre:"Página 37 - Catálogo"},
+{img:"Página 38.jpg",nombre:"Página 38 - Catálogo"},
+{img:"Página 39.jpg",nombre:"Página 39 - Catálogo"},
+{img:"Página 40.jpg",nombre:"Página 40 - Catálogo"},
+{img:"Página 41.jpg",nombre:"Página 41 - Catálogo"},
+{img:"Página 42.jpg",nombre:"Página 42 - Catálogo"},
+{img:"Página 43.jpg",nombre:"Página 43 - Catálogo"},
+{img:"Página 44.jpg",nombre:"Página 44 - Catálogo"},
+{img:"Página 45.jpg",nombre:"Página 45 - Catálogo"},
+{img:"Página 46.jpg",nombre:"Página 46 - Catálogo"},
+{img:"Página 47.jpg",nombre:"Página 47 - Catálogo"},
+{img:"Página 48.jpg",nombre:"Página 48 - Catálogo"},
+{img:"Página 49.jpg",nombre:"Página 49 - Catálogo"},
+{img:"Página 50.jpg",nombre:"Página 50 - Catálogo"},
+{img:"Página 51.jpg",nombre:"Página 51 - Catálogo"},
+{img:"Página 52.jpg",nombre:"Página 52 - Catálogo"},
+{img:"Página 53.jpg",nombre:"Página 53 - Catálogo"},
+{img:"Página 54.jpg",nombre:"Página 54 - Catálogo"},
+{img:"Página 55.jpg",nombre:"Página 55 - Catálogo"},
+{img:"Página 56.jpg",nombre:"Página 56 - Catálogo"},
+{img:"Página 57.jpg",nombre:"Página 57 - Catálogo"},
+{img:"Página 58.jpg",nombre:"Página 58 - Catálogo"},
+{img:"Página 59.jpg",nombre:"Página 59 - Catálogo"},
+{img:"Página 60.jpg",nombre:"Página 60 - Catálogo"},
+{img:"Página 61.jpg",nombre:"Página 61 - Catálogo"},
+{img:"Página 62.jpg",nombre:"Página 62 - Catálogo"},
+{img:"Página 63.jpg",nombre:"Página 63 - Catálogo"},
+{img:"Página 64.jpg",nombre:"Página 64 - Catálogo"},
+{img:"Página 65.jpg",nombre:"Página 65 - Catálogo"},
+{img:"Página 66.jpg",nombre:"Página 66 - Catálogo"},
+{img:"Página 67.jpg",nombre:"Página 67 - Catálogo"},
+{img:"Página 68.jpg",nombre:"Página 68 - Catálogo"},
+{img:"Página 69.jpg",nombre:"Página 69 - Catálogo"},
+{img:"Página 70.jpg",nombre:"Página 70 - Catálogo"},
+{img:"Página 71.jpg",nombre:"Página 71 - Catálogo"},
+{img:"Página 72.jpg",nombre:"Página 72 - Catálogo"},
+{img:"Página 73.jpg",nombre:"Página 73 - Catálogo"},
+{img:"Página 74.jpg",nombre:"Página 74 - Catálogo"},
+{img:"Página 75.jpg",nombre:"Página 75 - Catálogo"},
+{img:"Página 76.jpg",nombre:"Página 76 - Catálogo"},
+{img:"Página 77.jpg",nombre:"Página 77 - Catálogo"},
+{img:"Página 78.jpg",nombre:"Página 78 - Catálogo"},
+{img:"Página 79.jpg",nombre:"Página 79 - Catálogo"},
+{img:"Página 80.jpg",nombre:"Página 80 - Catálogo"},
+{img:"Página 81.jpg",nombre:"Página 81 - Catálogo"},
+{img:"Página 82.jpg",nombre:"Página 82 - Catálogo"},
+{img:"Página 83.jpg",nombre:"Página 83 - Catálogo"},
+{img:"Página 84.jpg",nombre:"Página 84 - Catálogo"},
+{img:"Página 85.jpg",nombre:"Página 85 - Catálogo"},
+{img:"Página 86.jpg",nombre:"Página 86 - Catálogo"},
+{img:"Página 87.jpg",nombre:"Página 87 - Catálogo"},
+{img:"Página 88.jpg",nombre:"Página 88 - Catálogo"},
+{img:"Página 89.jpg",nombre:"Página 89 - Contraportada"},
 ];
-let cant={}; let carrito={}; let idC=1; let TODOS=[];
-PAGINAS.forEach(p=>{ p.prods.forEach(n=>{ TODOS.push({id:idC++, pagina:p.t, cat:p.cat, n:n}); }); });
-function renderPaginas(){ let cont=document.getElementById("paginas"); cont.innerHTML=""; let lastSec=""; PAGINAS.forEach(p=>{ let sec = p.img<=1 ? "PORTADA" : p.img<=11 ? "PRIMER SEGMENTO - FRUCO / MAIZENA" : "SEGUNDO SEGMENTO - CUIDADO PERSONAL Y HOGAR"; if(sec!==lastSec){ lastSec=sec; let s=document.createElement("div"); s.className="seccion"; s.innerHTML=`<h2>${sec}</h2><p>UNIVENTAS DEL CAQUETÁ - ZONA SUR - EDINSON POLO</p>`; cont.appendChild(s);} let div=document.createElement("div"); div.className="pagina"; div.innerHTML=`<div class="pag-head" style="background:${p.color}"><h3>${p.t}</h3><p>${p.sub}</p></div><img class="foto" src="${encodeURI(nombreFoto(p.img))}" onerror="this.style.display='none'"><div style="padding:10px 10px 0;font-size:13px;font-weight:bold">👇 Pincha el producto y elige cantidad:</div><div class="prods"></div>`; cont.appendChild(div); let grid=div.querySelector(".prods"); p.prods.forEach(nombre=>{ let prod=TODOS.find(x=>x.n===nombre && x.pagina===p.t); let q=cant[prod.id]||1; let card=document.createElement("div"); card.className="card"; card.innerHTML=`<b>${nombre}</b><small>${p.cat} - Original</small><div class="qty"><button onclick="cambiar(${prod.id},-1)">-</button><span id="q${prod.id}">${q}</span><button class="plus" onclick="cambiar(${prod.id},1)">+</button></div><button class="add" onclick="agregar(${prod.id})">+ Agregar</button>`; grid.appendChild(card); }); }); }
-function cambiar(id,d){ cant[id]=Math.max(1,(cant[id]||1)+d); document.getElementById("q"+id).textContent=cant[id]; }
-function agregar(id){ carrito[id]=(carrito[id]||0)+(cant[id]||1); act(); alert("Agregado ✅"); }
-function act(){ document.getElementById("txtCarrito").textContent=`Carrito: ${Object.values(carrito).reduce((a,b)=>a+b,0)} productos`; }
-function verPedido(){ let lista=document.getElementById("lista"); lista.innerHTML=""; if(Object.keys(carrito).length===0) lista.innerHTML="<p>No has agregado nada.</p>"; else for(let id in carrito){ let p=TODOS.find(x=>x.id==id); let d=document.createElement("div"); d.className="item"; d.innerHTML=`<span>${carrito[id]} x ${p.n}</span><button onclick="quitar(${id})">Quitar</button>`; lista.appendChild(d);} document.getElementById("total").textContent="Total productos: "+Object.values(carrito).reduce((a,b)=>a+b,0); document.getElementById("modal").style.display="flex"; }
-function quitar(id){ delete carrito[id]; act(); verPedido(); }
-function cerrar(){ document.getElementById("modal").style.display="none"; }
-function enviar(){ if(Object.keys(carrito).length===0){alert("Agrega al menos un producto");return;} let nom=document.getElementById("nombre").value.trim(); let pob=document.getElementById("poblacion").value.trim(); let tel=document.getElementById("telefono").value.trim(); if(!nom||!pob||!tel){ verPedido(); alert("Llena Nombre, Población y Teléfono"); return; } let nota=document.getElementById("nota").value.trim(); let msg=`*NUEVO PEDIDO - UNIVENTAS DEL CAQUETÁ*%0A*Zona Sur - Asesor: Edinson Polo*%0A%0A*DATOS*%0A👤 ${nom}%0A📍 ${pob}%0A📞 ${tel}%0A📝 ${nota||"Sin nota"}%0A%0A*PEDIDO:*%0A`; for(let id in carrito){ let p=TODOS.find(x=>x.id==id); msg+=`- ${carrito[id]} x ${p.n}%0A`; } msg+=`%0ATotal: ${Object.values(carrito).reduce((a,b)=>a+b,0)} productos`; window.open("https://wa.me/573228103836?text="+msg,"_blank"); }
-renderPaginas();
+let carrito={}; let actual=null; let qty=1;
+function mostrar(lista){
+  document.getElementById('grid').innerHTML=lista.map((p,i)=>{
+    let idx=paginas.indexOf(p);
+    return `<div class="card" onclick="abrir(${idx})"><img src="${encodeURI(p.img)}" onerror="this.src='https://via.placeholder.com/400x400?text=Sin+imagen'"><div class="card-body"><b>${p.nombre}</b><span>Toca para elegir cantidad</span><button>Ver producto</button></div></div>`
+  }).join('');
+}
+function filtrar(){ let t=document.getElementById('buscador').value.toLowerCase(); mostrar(paginas.filter(p=>p.nombre.toLowerCase().includes(t))); }
+function abrir(i){ actual=i; qty=1; document.getElementById('mQty').innerText=qty; document.getElementById('mImg').src=encodeURI(paginas[i].img); document.getElementById('mNombre').innerText=paginas[i].nombre; document.getElementById('mDesc').innerText="Revisa la presentación y referencia en la imagen. Elige la cantidad que necesitas y agrégala a tu pedido. Tu asesor Edinson Polo te confirmará precio y disponibilidad."; document.getElementById('modal').classList.add('open'); }
+function cerrar(){ document.getElementById('modal').classList.remove('open'); }
+function cambiar(d){ qty=Math.max(1,qty+d); document.getElementById('mQty').innerText=qty; }
+function agregar(){ let n=paginas[actual].nombre; carrito[n]=(carrito[n]||0)+qty; actualizar(); cerrar(); }
+function actualizar(){ let total=Object.values(carrito).reduce((a,b)=>a+b,0); document.getElementById('cartText').innerText="🛒 "+total+" productos | "+Object.keys(carrito).length+" referencias"; }
+function enviar(){ if(Object.keys(carrito).length==0){alert("Primero toca un producto y agrega cantidad");return;} let msg="Hola Edinson, quiero pedir:%0A"; for(let k in carrito) msg+="• "+k+" - Cant: "+carrito[k]+"%0A"; window.open("https://wa.me/573001234567?text="+msg,"_blank"); }
+mostrar(paginas);
 </script>
 </body>
 </html>
