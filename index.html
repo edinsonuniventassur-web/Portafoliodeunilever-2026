@@ -5,98 +5,57 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Portafolio Unilever 2026 - Edinson Polo</title>
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f2f2f2}
-header{background:#0077b6;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{font-size:19px} header p{font-size:12px}
-.search{padding:10px;background:#fff;position:sticky;top:58px;z-index:9}
-.search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:25px;font-size:15px;outline:none}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;padding-bottom:110px}
-.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer}
-.card img{width:100%;height:190px;object-fit:cover;display:block;background:#eee}
-.card-body{padding:10px;text-align:center}
-.card-body b{font-size:13px;display:block}
-.card-body button{margin-top:8px;width:100%;background:#0077b6;color:#fff;border:none;padding:9px;border-radius:20px;font-weight:bold}
-.cart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:20}
-.cart button{background:#25D366;color:#fff;border:none;padding:11px 16px;border-radius:25px;font-weight:bold}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;align-items:flex-end;justify-content:center}
-.modal.open{display:flex}
-.modal-box{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px;max-height:93vh;overflow:auto}
-.modal-box img{width:100%;max-height:280px;object-fit:contain;background:#f8f8f8;border-radius:12px}
-.modal-box h2{font-size:18px;margin:10px 0 4px}
-.modal-box p{font-size:13px;color:#666}
-.close{float:right;background:#eee;border:none;width:32px;height:32px;border-radius:50%}
-.prod{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.prod b{font-size:14px} .prod small{color:#666}
-.qty2{display:flex;align-items:center;gap:8px}
-.qty2 button{width:34px;height:34px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2;font-size:18px}
-.qty2 b{font-size:16px;min-width:20px;text-align:center}
-.add2{background:#0077b6;color:#fff;border:none;padding:9px 12px;border-radius:20px;font-weight:bold}
-.item{border:1px solid #eee;border-radius:12px;padding:10px;margin-top:10px}
-.item-row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.item-row button{width:32px;height:32px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2}
-.del{background:#ffeeee!important;color:#c00!important;border:1px solid #ffcccc!important;width:auto!important;height:auto!important;border-radius:20px!important;padding:6px 10px}
+*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5}
+header{background:#0b2e6b;color:#fff;padding:16px 12px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:22px} header p{margin:4px 0 0;font-size:13px}
+.top{padding:12px;max-width:1100px;margin:auto}
+.search{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding:0 12px 100px;max-width:1100px;margin:auto}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.card img{width:100%;display:block;min-height:380px;background:#eee;object-fit:cover}
+.info{padding:12px} .info h3{margin:0 0 4px;font-size:16px} .info span{font-size:12px;color:#0b2e6b;font-weight:bold}
+.controls{display:flex;align-items:center;gap:8px;margin-top:10px}
+.controls button{width:38px;height:38px;border-radius:50%;border:1px solid #ddd;background:#f7f7f7;font-size:20px}
+.qty{font-size:18px;font-weight:bold;min-width:28px;text-align:center}
+.add{flex:1;background:#25D366;border:0;color:#fff;padding:11px;border-radius:10px;font-weight:bold}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px;display:flex;gap:8px}
+.bar button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:bold;font-size:15px}
+.view{background:#0b2e6b;color:#fff} .send{background:#25D366;color:#fff}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:30}
+.box{background:#fff;width:100%;max-width:600px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
+.line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
+.close{width:100%;padding:12px;margin-top:12px;background:#eee;border:0;border-radius:10px;font-weight:bold}
 </style>
 </head>
 <body>
-<header><h1>PORTAFOLIO UNILEVER 2026</h1><p>Edinson Polo - Ventas Sur | Toca la página para ver sus productos</p></header>
-<div class="search"><input id="buscador" placeholder="🔍 Buscar... Ej: Fruco, Tomate, Maizena" oninput="filtrar()"></div>
+<header><h1>PORTAFOLIO UNILEVER 2026</h1><p>Edinson Polo • Ventas Sur • WhatsApp 322 810 3836 • 81 páginas</p></header>
+<div class="top"><input id="buscador" class="search" placeholder="🔍 Buscar: Fruco, Maizena, Knorr, Dove, Rexona, FAB..."></div>
 <div class="grid" id="grid"></div>
-<div class="cart"><span id="cartText">🛒 0 productos</span><button onclick="verPedido()">Ver mi pedido</button></div>
-
-<div class="modal" id="modal" onclick="if(event.target==this) cerrar()"><div class="modal-box">
-<button class="close" onclick="cerrar()">✕</button>
-<img id="mImg"><h2 id="mNombre"></h2><p>Escoge la cantidad de cada producto y dale Agregar:</p>
-<div id="listaProd"></div>
-</div></div>
-
-<div class="modal" id="modalPedido" onclick="if(event.target==this) cerrarPedido()"><div class="modal-box">
-<button class="close" onclick="cerrarPedido()">✕</button>
-<h2>🧾 Verificar mi pedido</h2><p>Revisa antes de enviar. Puedes cambiar cantidad o borrar.</p>
-<div id="listaPedido"></div>
-<p id="totalPedido" style="font-weight:bold;margin-top:12px"></p>
-<button style="width:100%;background:#25D366;color:#fff;border:none;padding:14px;border-radius:25px;font-size:16px;font-weight:bold" onclick="enviar()">✅ Confirmar y enviar por WhatsApp</button>
-<button style="width:100%;background:#eee;color:#111;border:none;padding:12px;border-radius:25px;margin-top:8px" onclick="cerrarPedido()">Seguir agregando</button>
-</div></div>
-
+<div class="bar"><button class="view" onclick="verPedido()">🛒 Ver mi pedido (<span id="total">0</span>)</button><button class="send" onclick="enviar()">Enviar a WhatsApp</button></div>
+<div class="modal" id="modal"><div class="box"><h2>🛒 Mi pedido</h2><div id="detalle"></div><button class="close" onclick="cerrar()">Cerrar</button><button class="close" style="background:#25D366;color:#fff" onclick="enviar()">Enviar a WhatsApp</button></div></div>
 <script>
-let sinPagina=[79,85,86,87,88];
-let paginas=[];
-for(let i=1;i<=89;i++){ if(sinPagina.includes(i)) continue; paginas.push({num:i, nombre:"Página "+i}); }
-
-let productosPorPagina={
-1:["Portafolio de Venta 2026 - Ver portada"],
-2:["Maizena Ristra Surtida 18 sobres x 28g","Maizena Display 18 sobres x 28g","Maizena Colada Fresa - Display 18x28g","Maizena Colada Vainilla - Display 18x28g","Maizena Colada Arequipe - Display 18x28g"],
-3:["Fruco Salsa Tomate 1000g - Pague 800g Lleve 1000g","Fruco Salsa Tomate 400g","Fruco Salsa Tomate 190g","Fruco Mayonesa 1000g - Pague 800g Lleve 1000g","Fruco Mayonesa 380g","Fruco Mayonesa 190g"],
-4:["Fruco Salsa Tomate 120g","Fruco Mayonesa 120g","Fruco Salsa BBQ Picante 120g","Fruco Salsa BBQ Ahumada 120g"],
-5:["Fruco Salsa Tomate - Caja 12 und x 80g","Fruco Mayonesa - Caja 12 und x 80g","Fruco Salsa con Mostaza - Caja 12 und x 80g","Fruco Salsa BBQ Ahumada Nueva - Caja 12 und x 80g","Fruco Salsa Rosada - Caja 12 und x 80g","Fruco Salsa BBQ Picante - Caja 12 und x 80g"],
-6:["Fruco Mayonesa Suprema Vidrio 440g","Fruco Salsa Tomate Vidrio 400g","Fruco Mayoajo Plástico 340g","Fruco Mayo Parrilla Plástico 330g","Fruco Salsa de Mayonesa Plástico 330g","Fruco Salsa de Tomate Plástico 330g","Fruco Salsa con Mostaza Plástico 331g"],
-7:["Fruco Salsa con Mostaza 200g","Fruco Mayoajo 190g","Fruco Salsa Rosada 180g","Fruco Mayo Parrilla 200g","Fruco Pasta de Tomate Lyte 180g","Fruco Salsa BBQ Artesanal 180g","Fruco Mayonesa Lyte 380g","Fruco Mayonesa Suprema Artesanal 140g"],
-8:["Del Huerto Salsa Tomate Pack del Ahorro 1kg","Del Huerto Mayonesa Pack del Ahorro 1000g","Del Huerto Salsa Tomate Súper Precio 380g","Del Huerto Mayonesa Súper Precio 380g"],
-9:["Fruco Salsa China 165ml","Fruco Salsa Carnes 165ml","Fruco Salsa Ají 165ml","Fruco Salsa Soya 165ml","Fruco Salsa Carnes 265ml","Fruco Salsa Negra 165ml"],
-10:["Maizena Colada Vainilla 180g Nueva","Maizena Fécula Pura 720g","Maizena Fécula 450g Nueva - Pague 380g Lleve 450g","Maizena Fécula 90g"],
-};
-function productosDe(pag){ if(productosPorPagina[pag]) return productosPorPagina[pag]; return ["Producto de Página "+pag+" - Pendiente extraer"]; }
-let carrito=[]; let actual=1;
-function ponerImagen(imgEl,num){
-  let intentos=["Página "+num+".jpg","Página"+num+".jpg","Pagina "+num+".jpg","Pagina"+num+".jpg","Página "+num+".JPG","Página"+num+".JPG","Página "+num+".png","Página"+num+".png"];
-  let k=0; function probar(){ if(k>=intentos.length){ imgEl.src="https://via.placeholder.com/400x400?text=Pagina+"+num; return; } imgEl.onerror=()=>{k++;probar();}; imgEl.src=encodeURI(intentos[k]); } probar();
+const BASE = "https://edinsonuniventassur-web.github.io/Portafoliodeunilever-2026/";
+const TITULOS = {1:"Portada - Portafolio Unilever 2026",2:"Fruco - Salsa Tomate y Mayonesa",3:"Fruco - 120g y BBQ",4:"Fruco - Cajas 12 und x 80g",5:"Fruco - Vidrio y Plástico",6:"Fruco - Salsas 180g-380g",7:"Fruco del Huerto - Línea Económica",8:"Fruco - Sazonadoras",9:"Maizena - Colada 180g + Féculas",10:"Maizena - Coladas 28g + Ristra",11:"Maizena - Coladas y Féculas",12:"Knorr - Caldos y Sopas",13:"Knorr - Sopas y Cremas",14:"Knorr - Sazonadores",15:"Hellmann's - Mayonesas",16:"Hellmann's - Salsas",17:"Dove - Cuidado Personal",18:"Dove - Jabones y Cremas",19:"Dove - Desodorantes",20:"Rexona - Hombre",21:"Rexona - Mujer",22:"Rexona - Clinical",23:"Axe - Desodorantes",24:"Axe - Cuidado Masculino",25:"Pond's - Cuidado Facial",26:"Pond's - Cremas",27:"Savital - Shampoo",28:"Savital - Tratamientos",29:"Sedal - Shampoo",30:"Sedal - Tratamientos",31:"FAB - Detergente Polvo",32:"FAB - Detergente Líquido",33:"FAB - Ultra Flash",34:"3D - Detergente",35:"3D - Suavizante",36:"Vel Rosita - Jabón",37:"Vel Rosita - Hogar",38:"Aromatel - Suavizantes",39:"Aromatel - Hogar",40:"Coco - Jabón",41:"Puro - Limpieza",42:"Lavo Matic - Detergente",43:"Ego - Cuidado Masculino",44:"Ego - Shampoo y Gel",45:"Vaseline - Corporal",46:"TRESemmé - Capilar",47:"Suave - Capilar",48:"Fruco - Completo",49:"Maizena - Completo",50:"Knorr - Completo",51:"Hellmann's - Completo",52:"Dove - Completo",53:"Rexona - Completo",54:"Axe - Completo",55:"Pond's - Completo",56:"Savital - Completo",57:"Sedal - Completo",58:"FAB - Completo",59:"Hogar - Completo",60:"Combos y Promos",61:"Combos - Hogar",62:"Combos - Personal",63:"Combos - Alimentos",64:"Novedades 2026",65:"Lanzamientos",66:"Ofertas - Fruco",67:"Ofertas - Maizena",68:"Ofertas - Hogar",69:"Ofertas - Personal",70:"Portafolio - Alimentos",71:"Portafolio - Belleza",72:"Portafolio - Hogar",73:"Catálogo - Pág. 73",74:"Catálogo - Pág. 74",75:"Catálogo - Pág. 75",76:"Catálogo - Pág. 76",77:"Catálogo - Pág. 77",78:"Catálogo - Pág. 78",79:"Catálogo - Pág. 79",80:"Catálogo - Pág. 80",81:"Contraportada - Pedidos"};
+let pedido={}, cantidades={}; const grid=document.getElementById('grid');
+function candidatos(n){ return [`Página ${n}.jpg`,`Pagina ${n}.jpg`,`Página ${n}.JPG`,`Pagina ${n}.JPG`,`Página ${n}.png`,`Pagina ${n}.png`,`${n}.jpg`,`${n}.png`]; }
+for(let n=1;n<=81;n++){
+  const card=document.createElement('div'); card.className='card'; card.dataset.titulo=(TITULOS[n]||'').toLowerCase();
+  const img=document.createElement('img'); img.alt='Página '+n; img.loading='lazy';
+  const lista=candidatos(n); let idx=0;
+  img.onerror=()=>{ idx++; if(idx<lista.length) img.src=BASE+lista[idx]; else img.src='https://via.placeholder.com/600x800?text=Revisar+P%C3%A1gina+'+n; };
+  img.src=BASE+lista[0];
+  img.onclick=()=>{ window.open(img.src,'_blank'); };
+  cantidades[n]=0;
+  card.innerHTML=`<div class="info"><span>PÁGINA ${n} / 81</span><h3>${TITULOS[n]}</h3><div class="controls"><button onclick="cambiar(${n},-1)">-</button><div class="qty" id="q${n}">0</div><button onclick="cambiar(${n},1)">+</button><button class="add" onclick="agregar(${n})">Agregar</button></div></div>`;
+  card.prepend(img); grid.appendChild(card);
 }
-function crearCard(p){ let div=document.createElement('div'); div.className='card'; div.onclick=()=>abrir(p.num); let img=document.createElement('img'); ponerImagen(img,p.num); let body=document.createElement('div'); body.className='card-body'; body.innerHTML=`<b>Página ${p.num}</b><button>Ver productos</button>`; div.appendChild(img); div.appendChild(body); return div; }
-function mostrar(lista){ let g=document.getElementById('grid'); g.innerHTML=""; lista.forEach(p=>{ g.appendChild(crearCard(p)); }); }
-function filtrar(){ let t=document.getElementById('buscador').value.toLowerCase(); mostrar(paginas.filter(p=>("pagina "+p.num).includes(t) || productosDe(p.num).join(" ").toLowerCase().includes(t))); }
-function abrir(num){ actual=num; ponerImagen(document.getElementById('mImg'),num); document.getElementById('mNombre').innerText="Página "+num; let cont=document.getElementById('listaProd'); cont.innerHTML=""; productosDe(num).forEach((nombre,idx)=>{ let d=document.createElement('div'); d.className='prod'; d.innerHTML=`<div><b>${nombre}</b><br><small>Página ${num}</small></div><div class="qty2"><button onclick="cambiarProd(${idx},-1)">−</button><b id="q-${idx}">1</b><button onclick="cambiarProd(${idx},1)">+</button><button class="add2" onclick="agregarProd(${idx})">Agregar</button></div>`; cont.appendChild(d); }); document.getElementById('modal').classList.add('open'); }
-function cambiarProd(idx,d){ let el=document.getElementById('q-'+idx); let v=parseInt(el.innerText)+d; if(v<1) v=1; el.innerText=v; }
-function agregarProd(idx){ let nombre=productosDe(actual)[idx]; let qty=parseInt(document.getElementById('q-'+idx).innerText); carrito.push({pagina:actual, ref:nombre, qty:qty}); actualizarCart(); }
-function actualizarCart(){ let total=carrito.reduce((a,b)=>a+b.qty,0); document.getElementById('cartText').innerText="🛒 "+total+" unidades | "+carrito.length+" referencias"; }
-function cerrar(){ document.getElementById('modal').classList.remove('open'); }
-function verPedido(){ if(carrito.length==0){alert("Primero agrega un producto");return;} renderPedido(); document.getElementById('modalPedido').classList.add('open'); }
-function cerrarPedido(){ document.getElementById('modalPedido').classList.remove('open'); }
-function renderPedido(){ let c=document.getElementById('listaPedido'); c.innerHTML=""; carrito.forEach((item,idx)=>{ let d=document.createElement('div'); d.className='item'; d.innerHTML=`<b>${item.ref}</b><br><small>Página ${item.pagina}</small><div class="item-row"><div><button onclick="cambiarItem(${idx},-1)">−</button> <b>${item.qty}</b> <button onclick="cambiarItem(${idx},1)">+</button></div><button class="del" onclick="borrarItem(${idx})">🗑 Borrar</button></div>`; c.appendChild(d); }); let total=carrito.reduce((a,b)=>a+b.qty,0); document.getElementById('totalPedido').innerText="Total: "+total+" unidades - "+carrito.length+" referencias"; }
-function cambiarItem(idx,d){ carrito[idx].qty=Math.max(1,carrito[idx].qty+d); renderPedido(); actualizarCart(); }
-function borrarItem(idx){ carrito.splice(idx,1); if(carrito.length==0){ cerrarPedido(); actualizarCart(); return; } renderPedido(); actualizarCart(); }
-function enviar(){ if(carrito.length==0){alert("Primero agrega un producto");return;} let msg="Hola Edinson, quiero pedir:%0A"; carrito.forEach(c=>{ msg+="• Pag "+c.pagina+" - "+c.ref+" - Cant: "+c.qty+"%0A"; }); window.open("https://wa.me/573228103836?text="+msg,"_blank"); }
-mostrar(paginas);
+function cambiar(n,d){ cantidades[n]=Math.max(0,(cantidades[n]||0)+d); document.getElementById('q'+n).innerText=cantidades[n]; }
+function agregar(n){ if(cantidades[n]<=0){ cantidades[n]=1; document.getElementById('q'+n).innerText=1; } pedido[n]=(pedido[n]||0)+cantidades[n]; actualizar(); alert('✅ Agregado: '+(TITULOS[n])+' x '+cantidades[n]); }
+function actualizar(){ let t=0; for(let k in pedido) t+=pedido[k]; document.getElementById('total').innerText=t; }
+function verPedido(){ let html=''; if(Object.keys(pedido).length===0) html='<p>Aún no has agregado nada.</p>'; for(let k in pedido) html+=`<div class="line"><span>Pág. ${k} - ${TITULOS[k]}</span><b>x ${pedido[k]}</b></div>`; document.getElementById('detalle').innerHTML=html; document.getElementById('modal').style.display='flex'; }
+function cerrar(){ document.getElementById('modal').style.display='none'; }
+function enviar(){ if(Object.keys(pedido).length===0){ alert('Primero agrega productos'); return; } let msg='Hola Edinson, quiero hacer este pedido del Portafolio Unilever 2026:%0A%0A'; for(let k in pedido) msg+=`- Pág. ${k} - ${encodeURIComponent(TITULOS[k])} x ${pedido[k]}%0A`; msg+='%0A¿Me confirmas disponibilidad? Gracias.'; window.open('https://wa.me/573228103836?text='+msg,'_blank'); }
+document.getElementById('buscador').addEventListener('input',e=>{ const q=e.target.value.toLowerCase(); document.querySelectorAll('.card').forEach(c=>{ c.style.display = c.dataset.titulo.includes(q) || q==='' ? 'block':'none'; }); });
 </script>
 </body>
 </html>
