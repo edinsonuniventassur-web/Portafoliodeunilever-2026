@@ -3,62 +3,127 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portafolio Unilever 2026 - Edinson Polo | Univentas Sur</title>
+<title>Portafolio Unilever 2026 - Edinson Polo</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f4f6f8;color:#111}
-header{background:#0057B8;color:white;padding:28px 18px;text-align:center}
-header h1{font-size:28px;line-height:1.1}
-header p{margin-top:8px;opacity:.95}
-.badge{background:#FFC72C;color:#111;display:inline-block;padding:6px 14px;border-radius:20px;font-weight:bold;margin-top:12px;font-size:13px}
-.wrap{max-width:900px;margin:auto;padding:16px}
-.card{background:white;border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
-.card h2{color:#0057B8;margin-bottom:8px;font-size:20px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.item{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:14px}
-.item b{color:#0057B8}
-.price{color:#0a7a42;font-weight:bold;margin-top:6px}
-.btn{display:block;background:#25D366;color:white;text-align:center;padding:16px;border-radius:12px;font-weight:bold;text-decoration:none;font-size:18px;margin:14px 0}
-.btn2{background:#0057B8}
-footer{text-align:center;padding:20px;color:#666;font-size:13px}
-@media(max-width:600px){.grid{grid-template-columns:1fr} header h1{font-size:24px}}
+body{font-family:Arial,sans-serif;margin:0;background:#f5f5f5;padding-bottom:130px}
+header{background:#003cb3;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:19px} header p{margin:4px 0 0;font-size:13px;color:#ffdf00}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;position:sticky;top:78px;z-index:9}
+.cats button{border:1px solid #003cb3;background:#fff;color:#003cb3;padding:8px 14px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.cats button.active{background:#003cb3;color:#fff}
+.grid{padding:12px;display:grid;gap:14px}
+.card{background:#fff;border-radius:16px;padding:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.foto{height:90px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:bold;color:#fff;background:#003cb3}
+.card h3{margin:10px 0 4px;font-size:16px} .card p{margin:0;color:#666;font-size:13px}
+.qty{display:flex;align-items:center;gap:8px;margin-top:12px}
+.qty button{width:38px;height:38px;border-radius:10px;border:0;font-size:20px;cursor:pointer;background:#e5e5e5}
+.qty button.plus{background:#003cb3;color:#fff}
+.qty span{width:36px;text-align:center;font-weight:bold;font-size:17px}
+.add{flex:1;background:#25d366;color:#fff;border:0;padding:11px;border-radius:12px;font-weight:bold;cursor:pointer}
+#cart{position:fixed;left:12px;right:12px;bottom:12px;background:#000;color:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:20}
+#cart button{background:#25d366;color:#fff;border:0;padding:10px 14px;border-radius:10px;font-weight:bold}
 </style>
 </head>
 <body>
-<header>
-<h1>PORTAFOLIO UNILEVER 2026</h1>
-<p>Univentas Sur - Edinson Andrés Polo</p>
-<div class="badge">VENTA AL POR MAYOR Y AL DETAL • BOGOTÁ Y ALREDEDORES</div>
-</header>
-<div class="wrap">
-<div class="card"><h2>Bienvenido</h2><p>Somos distribuidores de productos Unilever originales. Cuidado personal, cuidado del hogar y alimentos. Precios especiales para tiendas, minimercados, droguerías y emprendedores.</p>
-<a class="btn" href="https://wa.me/573000000000?text=Hola%20Edinson,%20quiero%20cotizar%20productos%20Unilever">📲 PEDIR POR WHATSAPP</a>
-<p style="font-size:13px;text-align:center;color:#666">Reemplaza el número con tu WhatsApp real para que te escriban directo.</p></div>
-
-<div class="card"><h2>🧴 Cuidado Personal</h2><div class="grid">
-<div class="item"><b>Dove Jabón / Shampoo</b><p>Jabón, shampoo y acondicionador.</p><div class="price">Cotizar</div></div>
-<div class="item"><b>Rexona Desodorante</b><p>Barra, spray y roll-on. Hombre y mujer.</p><div class="price">Cotizar</div></div>
-<div class="item"><b>Sedal Shampoo</b><p>Todas las presentaciones.</p><div class="price">Cotizar</div></div>
-<div class="item"><b>Pond's Crema</b><p>Crema facial y corporal.</p><div class="price">Cotizar</div></div>
-</div></div>
-
-<div class="card"><h2>🏠 Cuidado del Hogar</h2><div class="grid">
-<div class="item"><b>OMO / Fab Detergente</b><p>Polvo y líquido. Bolsa y caja.</p><div class="price">Cotizar</div></div>
-<div class="item"><b>Suavitel Suavizante</b><p>Todos los aromas.</p><div class="price">Cotizar</div></div>
-<div class="item"><b>Axion Lavaplatos</b><p>Crema y barra.</p><div class="price">Cotizar</div></div>
-<div class="item"><b>Cif Limpiador</b><p>Multiusos y cocina.</p><div class="price">Cotizar</div></div>
-</div></div>
-
-<div class="card"><h2>🍲 Alimentos</h2><div class="grid">
-<div class="item"><b>Knorr Caldos y Sopas</b><p>Cubos, sobres y sopas.</p><div class="price">Cotizar</div></div>
-<div class="item"><b>Hellmann's Mayonesa</b><p>Doypack y frasco.</p><div class="price">Cotizar</div></div>
-<div class="item"><b>Maizena / Fruco</b><p>Fécula y salsas.</p><div class="price">Cotizar</div></div>
-<div class="item"><b>Lipton Té</b><p>Té negro y aromáticas.</p><div class="price">Cotizar</div></div>
-</div></div>
-
-<div class="card"><h2>¿Por qué comprar con nosotros?</h2><p>✅ Productos 100% originales<br>✅ Precios para negocio<br>✅ Entrega rápida en Bogotá<br>✅ Pedido mínimo flexible</p>
-<a class="btn btn2" href="https://wa.me/573000000000?text=Hola,%20quiero%20ver%20el%20catálogo%20completo">VER CATÁLOGO COMPLETO</a></div>
-</div>
-<footer>© 2026 Univentas Sur - Edinson Andrés Polo • Portafolio Unilever 2026<br>Hecho para clientes y negocios en Colombia</footer>
+<header><h1>PORTAFOLIO DE VENTA UNILEVER 2026</h1><p>Edinson Polo - Productos originales - Sin precios, pregunta por WhatsApp</p></header>
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+<div id="cart"><span id="cartText">Carrito: 0 productos</span><button onclick="enviar()">Enviar a WhatsApp</button></div>
+<script>
+const productos=[
+{id:1,cat:"Fruco",nombre:"Fruco Tomate 1000g"},
+{id:2,cat:"Fruco",nombre:"Fruco Tomate 400g"},
+{id:3,cat:"Fruco",nombre:"Fruco Tomate 190g"},
+{id:4,cat:"Fruco",nombre:"Fruco Mayonesa 1000g"},
+{id:5,cat:"Fruco",nombre:"Fruco Mayonesa 380g"},
+{id:6,cat:"Fruco",nombre:"Fruco Mayonesa 190g"},
+{id:7,cat:"Fruco",nombre:"Fruco Tomate 120g"},
+{id:8,cat:"Fruco",nombre:"Fruco Mayonesa 120g"},
+{id:9,cat:"Fruco",nombre:"Fruco BBQ Picante 120g"},
+{id:10,cat:"Fruco",nombre:"Fruco BBQ Ahumada 120g"},
+{id:11,cat:"Fruco",nombre:"Fruco Caja 12x80g Tomate"},
+{id:12,cat:"Fruco",nombre:"Fruco Caja 12x80g Mayonesa"},
+{id:13,cat:"Fruco",nombre:"Fruco Caja 12x80g Mostaza"},
+{id:14,cat:"Fruco",nombre:"Fruco Caja 12x80g Rosada"},
+{id:15,cat:"Fruco",nombre:"Fruco Caja 12x80g BBQ Ahumada"},
+{id:16,cat:"Fruco",nombre:"Fruco Caja 12x80g BBQ Picante"},
+{id:17,cat:"Fruco",nombre:"Fruco Salsa Rosada 120g"},
+{id:18,cat:"Fruco",nombre:"Fruco Mostaza 120g"},
+{id:19,cat:"Maizena",nombre:"Maizena Natilla Milo"},
+{id:20,cat:"Maizena",nombre:"Maizena Natilla Tradicional"},
+{id:21,cat:"Maizena",nombre:"Maizena Natilla Coco"},
+{id:22,cat:"Maizena",nombre:"Maizena Natilla Arequipe"},
+{id:23,cat:"Maizena",nombre:"Maizena Fecula de Maiz"},
+{id:24,cat:"Maizena",nombre:"Maizena Avena"},
+{id:25,cat:"Dove",nombre:"Dove Dama Original 400ml"},
+{id:26,cat:"Dove",nombre:"Dove Dama Original 200ml"},
+{id:27,cat:"Dove",nombre:"Dove Dama Nutricion 400ml"},
+{id:28,cat:"Dove",nombre:"Dove Hombre Cuidado Total"},
+{id:29,cat:"Dove",nombre:"Dove Hombre Limpieza Profunda"},
+{id:30,cat:"Dove",nombre:"Dove Jabon Original"},
+{id:31,cat:"Dove",nombre:"Dove Jabon Nutricion"},
+{id:32,cat:"Dove",nombre:"Dove Desodorante Mujer"},
+{id:33,cat:"Rexona",nombre:"Rexona Mujer 150ml"},
+{id:34,cat:"Rexona",nombre:"Rexona Mujer 90ml"},
+{id:35,cat:"Rexona",nombre:"Rexona Hombre 150ml"},
+{id:36,cat:"Rexona",nombre:"Rexona Hombre 90ml"},
+{id:37,cat:"Rexona",nombre:"Rexona Clinical Mujer"},
+{id:38,cat:"Rexona",nombre:"Rexona Clinical Hombre"},
+{id:39,cat:"Savital",nombre:"Savital Shampoo 100ml"},
+{id:40,cat:"Savital",nombre:"Savital Shampoo 350ml Doypack"},
+{id:41,cat:"Savital",nombre:"Savital Crema para Peinar 95ml"},
+{id:42,cat:"Savital",nombre:"Savital Acondicionador 100ml"},
+{id:43,cat:"Savital",nombre:"Savital Sachet Shampoo"},
+{id:44,cat:"Savital",nombre:"Savital Tratamiento"},
+{id:45,cat:"FAB",nombre:"FAB Ultra Flash 5kg"},
+{id:46,cat:"FAB",nombre:"FAB Ultra Flash 4kg"},
+{id:47,cat:"FAB",nombre:"FAB Ultra Flash 3kg"},
+{id:48,cat:"FAB",nombre:"FAB Ultra Flash 2kg"},
+{id:49,cat:"FAB",nombre:"FAB Ultra Flash 1kg"},
+{id:50,cat:"FAB",nombre:"FAB Ultra Flash 700g"},
+{id:51,cat:"FAB",nombre:"FAB Ultra Flash 450g"},
+{id:52,cat:"FAB",nombre:"FAB Ultra Flash 225g"},
+{id:53,cat:"FAB",nombre:"FAB Ultra Flash 100g"},
+{id:54,cat:"FAB",nombre:"FAB Liquido"},
+{id:55,cat:"Pond's",nombre:"Pond's Crema Facial"},
+{id:56,cat:"Pond's",nombre:"Pond's Limpiadora Facial"},
+{id:57,cat:"Pond's",nombre:"Pond's Desmaquillante"},
+{id:58,cat:"Sedal",nombre:"Sedal Shampoo"},
+{id:59,cat:"Sedal",nombre:"Sedal Acondicionador"},
+{id:60,cat:"Sedal",nombre:"Sedal Crema para Peinar"},
+{id:61,cat:"Sedal",nombre:"Sedal Tratamiento"},
+{id:62,cat:"AXE",nombre:"AXE Desodorante Spray"},
+{id:63,cat:"AXE",nombre:"AXE Desodorante Barra"},
+{id:64,cat:"AXE",nombre:"AXE Gel"},
+{id:65,cat:"Vel Rosita",nombre:"Vel Rosita Barra"},
+{id:66,cat:"Vel Rosita",nombre:"Vel Rosita Liquido"},
+{id:67,cat:"Vel Rosita",nombre:"Vel Rosita Polvo"},
+{id:68,cat:"3D",nombre:"3D Detergente en Polvo"},
+{id:69,cat:"3D",nombre:"3D Detergente Liquido"},
+{id:70,cat:"Fruco",nombre:"Fruco Tomate Doypack 400g"},
+{id:71,cat:"Fruco",nombre:"Fruco Mayonesa Doypack 400g"},
+{id:72,cat:"Dove",nombre:"Dove Dama Acondicionador 400ml"},
+{id:73,cat:"Dove",nombre:"Dove Dama Shampoo 400ml"},
+{id:74,cat:"Rexona",nombre:"Rexona Mujer Barra"},
+{id:75,cat:"Rexona",nombre:"Rexona Hombre Barra"},
+{id:76,cat:"Savital",nombre:"Savital Shampoo 550ml"},
+{id:77,cat:"Savital",nombre:"Savital Acondicionador 350ml"},
+{id:78,cat:"FAB",nombre:"FAB Ultra Flash 800g"},
+{id:79,cat:"Pond's",nombre:"Pond's Crema Noche"},
+{id:80,cat:"Sedal",nombre:"Sedal Shampoo 350ml"},
+{id:81,cat:"AXE",nombre:"AXE Black Spray"},
+{id:82,cat:"Maizena",nombre:"Maizena Natilla Vainilla"},
+];
+let cats=["Todos",...new Set(productos.map(p=>p.cat))];
+let filtro="Todos"; let cantidades={}; let carrito={};
+const catsEl=document.getElementById("cats"); const grid=document.getElementById("grid");
+function renderCats(){ catsEl.innerHTML=""; cats.forEach(c=>{let b=document.createElement("button"); b.textContent=c; if(c===filtro)b.className="active"; b.onclick=()=>{filtro=c; renderCats(); renderGrid();}; catsEl.appendChild(b);}); }
+function renderGrid(){ grid.innerHTML=""; productos.filter(p=>filtro==="Todos"||p.cat===filtro).forEach(p=>{ let q=cantidades[p.id]||1; let div=document.createElement("div"); div.className="card"; div.innerHTML=`<div class="foto">${p.cat[0]}</div><h3>${p.nombre}</h3><p>${p.cat} - Producto original Unilever - Sin precio</p><div class="qty"><button onclick="cambiar(${p.id},-1)">-</button><span id="q${p.id}">${q}</span><button class="plus" onclick="cambiar(${p.id},1)">+</button><button class="add" onclick="agregar(${p.id})">Agregar</button></div>`; grid.appendChild(div); }); }
+function cambiar(id,d){ cantidades[id]=Math.max(1,(cantidades[id]||1)+d); document.getElementById("q"+id).textContent=cantidades[id]; }
+function agregar(id){ carrito[id]=(carrito[id]||0)+(cantidades[id]||1); actualizarCarrito(); alert("Agregado al carrito"); }
+function actualizarCarrito(){ let total=Object.values(carrito).reduce((a,b)=>a+b,0); document.getElementById("cartText").textContent=`Carrito: ${total} productos`; }
+function enviar(){ if(Object.keys(carrito).length===0){alert("Agrega al menos un producto");return;} let msg="Hola Edinson, quiero pedir:%0A"; for(let id in carrito){ let p=productos.find(x=>x.id==id); msg+=`- ${carrito[id]} x ${p.nombre}%0A`; } window.open("https://wa.me/573228103836?text="+msg,"_blank"); }
+renderCats(); renderGrid();
+</script>
 </body>
 </html>
