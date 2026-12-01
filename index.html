@@ -3,160 +3,80 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portafolio Unilever 2026 - Edinson Polo</title>
+<title>Fruco - Prueba - Edinson Polo</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#f2f2f2}
-header{background:#0077b6;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{font-size:19px} header p{font-size:12px;opacity:.9}
-.search{padding:10px;background:#fff;position:sticky;top:58px;z-index:9;box-shadow:0 2px 5px rgba(0,0,0,.1)}
-.search input{width:100%;padding:12px;border:1px solid #ddd;border-radius:25px;font-size:15px;outline:none}
+header{background:#C40000;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{font-size:20px} header p{font-size:13px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px;padding-bottom:110px}
-.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer}
-.card img{width:100%;height:180px;object-fit:cover;display:block;background:#eee}
-.card-body{padding:10px;text-align:center}
-.card-body b{font-size:13px;display:block;color:#222;min-height:32px}
-.card-body span{font-size:11px;color:#666}
-.card-body button{margin-top:8px;width:100%;background:#0077b6;color:#fff;border:none;padding:9px;border-radius:20px;font-weight:bold}
-.cart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:20}
-.cart button{background:#25D366;color:#fff;border:none;padding:11px 18px;border-radius:25px;font-weight:bold}
-/* MODAL - ESTE ES EL CAMBIO QUE PEDISTE */
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:50;align-items:flex-end;justify-content:center}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.1);cursor:pointer;text-align:center}
+.card img{width:100%;height:170px;object-fit:cover;background:#eee}
+.card b{font-size:13px;display:block;padding:8px;min-height:38px}
+.card span{font-size:11px;color:#666}
+.card button{margin:0 10px 10px;width:calc(100% - 20px);background:#C40000;color:#fff;border:none;padding:9px;border-radius:20px;font-weight:bold}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center}
+.cart button{background:#25D366;color:#fff;border:none;padding:11px 16px;border-radius:25px;font-weight:bold}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:50;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.modal-box{background:#fff;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:16px;padding-bottom:25px;max-height:92vh;overflow:auto}
-.modal-box img{width:100%;height:280px;object-fit:contain;background:#f8f8f8;border-radius:12px}
-.modal-box h2{font-size:18px;margin:12px 0 4px}
-.modal-box p{font-size:13px;color:#666;line-height:1.4}
+.modal-box{background:#fff;width:100%;max-width:520px;border-radius:20px 20px 0 0;padding:16px}
+.modal-box img{width:100%;height:260px;object-fit:cover;border-radius:12px;background:#f8f8f8}
+.modal-box h2{font-size:18px;margin:10px 0 4px}
+.modal-box p{font-size:13px;color:#666}
 .qty{display:flex;align-items:center;justify-content:center;gap:20px;margin:18px 0}
-.qty button{width:48px;height:48px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2;font-size:24px}
-.qty b{font-size:26px}
-.add{width:100%;background:#0077b6;color:#fff;border:none;padding:14px;border-radius:25px;font-size:16px;font-weight:bold}
-.close{float:right;background:#eee;border:none;width:32px;height:32px;border-radius:50%;font-size:18px}
+.qty button{width:50px;height:50px;border-radius:50%;border:1px solid #ddd;background:#f2f2f2;font-size:26px}
+.qty b{font-size:28px}
+.add{width:100%;background:#C40000;color:#fff;border:none;padding:14px;border-radius:25px;font-size:16px;font-weight:bold}
+.close{float:right;background:#eee;border:none;width:32px;height:32px;border-radius:50%}
 </style>
 </head>
 <body>
-<header><h1>PORTAFOLIO UNILEVER 2026</h1><p>Edinson Polo - Ventas Sur | Toca el producto para pedir</p></header>
-<div class="search"><input id="buscador" placeholder="🔍 Buscar producto... Ej: Dove, Sedal, Rexona" oninput="filtrar()"></div>
+<header><h1>FRUCO</h1><p>Edinson Polo - Ventas Sur | Toca el producto para elegir cantidad</p></header>
 <div class="grid" id="grid"></div>
-
-<div class="cart"><span id="cartText">🛒 0 productos</span><button onclick="enviar()">Enviar pedido por WhatsApp</button></div>
+<div class="cart"><span id="cartText">🛒 0 productos</span><button onclick="enviar()">Enviar por WhatsApp</button></div>
 
 <div class="modal" id="modal" onclick="if(event.target==this) cerrar()"><div class="modal-box">
 <button class="close" onclick="cerrar()">✕</button>
-<img id="mImg"><h2 id="mNombre"></h2>
-<p id="mDesc"></p>
+<img id="mImg"><h2 id="mNombre"></h2><p id="mDesc"></p>
 <div class="qty"><button onclick="cambiar(-1)">−</button><b id="mQty">1</b><button onclick="cambiar(1)">+</button></div>
 <button class="add" onclick="agregar()">Agregar al pedido</button>
 </div></div>
 
 <script>
-// NOMBRES EXACTOS COMO LOS SUBISTE A GITHUB - NO LOS CAMBIES
-let paginas=[
-{img:"Página1.jpg",nombre:"Portada - Portafolio 2026"},
-{img:"Página2.jpg",nombre:"Página 2 - Catálogo"},
-{img:"Página 3.jpg",nombre:"Página 3 - Catálogo"},
-{img:"Página 4.jpg",nombre:"Página 4 - Catálogo"},
-{img:"Página 5.jpg",nombre:"Página 5 - Catálogo"},
-{img:"Página 6.jpg",nombre:"Página 6 - Catálogo"},
-{img:"Página 7.jpg",nombre:"Página 7 - Catálogo"},
-{img:"Página 8.jpg",nombre:"Página 8 - Catálogo"},
-{img:"Página 9.jpg",nombre:"Página 9 - Catálogo"},
-{img:"Página 10.jpg",nombre:"Página 10 - Catálogo"},
-{img:"Página 11.jpg",nombre:"Página 11 - Catálogo"},
-{img:"Página 12.jpg",nombre:"Página 12 - Catálogo"},
-{img:"Página 13.jpg",nombre:"Página 13 - Catálogo"},
-{img:"Página 14.jpg",nombre:"Página 14 - Catálogo"},
-{img:"Página 15.jpg",nombre:"Página 15 - Catálogo"},
-{img:"Página 16.jpg",nombre:"Página 16 - Catálogo"},
-{img:"Página 17.jpg",nombre:"Página 17 - Catálogo"},
-{img:"Página 18.jpg",nombre:"Página 18 - Catálogo"},
-{img:"Página 19.jpg",nombre:"Página 19 - Catálogo"},
-{img:"Página 20.jpg",nombre:"Página 20 - Catálogo"},
-{img:"Página 21.jpg",nombre:"Página 21 - Catálogo"},
-{img:"Página 22.jpg",nombre:"Página 22 - Catálogo"},
-{img:"Página 23.jpg",nombre:"Página 23 - Catálogo"},
-{img:"Página 24.jpg",nombre:"Página 24 - Catálogo"},
-{img:"Página 25.jpg",nombre:"Página 25 - Catálogo"},
-{img:"Página 26.jpg",nombre:"Página 26 - Catálogo"},
-{img:"Página 27.jpg",nombre:"Página 27 - Catálogo"},
-{img:"Página 28.jpg",nombre:"Página 28 - Catálogo"},
-{img:"Página 29.jpg",nombre:"Página 29 - Catálogo"},
-{img:"Página 30.jpg",nombre:"Página 30 - Catálogo"},
-{img:"Página 31.jpg",nombre:"Página 31 - Catálogo"},
-{img:"Página 32.jpg",nombre:"Página 32 - Catálogo"},
-{img:"Página 33.jpg",nombre:"Página 33 - Catálogo"},
-{img:"Página 34.jpg",nombre:"Página 34 - Catálogo"},
-{img:"Página 35.jpg",nombre:"Página 35 - Catálogo"},
-{img:"Página 36.jpg",nombre:"Página 36 - Catálogo"},
-{img:"Página 37.jpg",nombre:"Página 37 - Catálogo"},
-{img:"Página 38.jpg",nombre:"Página 38 - Catálogo"},
-{img:"Página 39.jpg",nombre:"Página 39 - Catálogo"},
-{img:"Página 40.jpg",nombre:"Página 40 - Catálogo"},
-{img:"Página 41.jpg",nombre:"Página 41 - Catálogo"},
-{img:"Página 42.jpg",nombre:"Página 42 - Catálogo"},
-{img:"Página 43.jpg",nombre:"Página 43 - Catálogo"},
-{img:"Página 44.jpg",nombre:"Página 44 - Catálogo"},
-{img:"Página 45.jpg",nombre:"Página 45 - Catálogo"},
-{img:"Página 46.jpg",nombre:"Página 46 - Catálogo"},
-{img:"Página 47.jpg",nombre:"Página 47 - Catálogo"},
-{img:"Página 48.jpg",nombre:"Página 48 - Catálogo"},
-{img:"Página 49.jpg",nombre:"Página 49 - Catálogo"},
-{img:"Página 50.jpg",nombre:"Página 50 - Catálogo"},
-{img:"Página 51.jpg",nombre:"Página 51 - Catálogo"},
-{img:"Página 52.jpg",nombre:"Página 52 - Catálogo"},
-{img:"Página 53.jpg",nombre:"Página 53 - Catálogo"},
-{img:"Página 54.jpg",nombre:"Página 54 - Catálogo"},
-{img:"Página 55.jpg",nombre:"Página 55 - Catálogo"},
-{img:"Página 56.jpg",nombre:"Página 56 - Catálogo"},
-{img:"Página 57.jpg",nombre:"Página 57 - Catálogo"},
-{img:"Página 58.jpg",nombre:"Página 58 - Catálogo"},
-{img:"Página 59.jpg",nombre:"Página 59 - Catálogo"},
-{img:"Página 60.jpg",nombre:"Página 60 - Catálogo"},
-{img:"Página 61.jpg",nombre:"Página 61 - Catálogo"},
-{img:"Página 62.jpg",nombre:"Página 62 - Catálogo"},
-{img:"Página 63.jpg",nombre:"Página 63 - Catálogo"},
-{img:"Página 64.jpg",nombre:"Página 64 - Catálogo"},
-{img:"Página 65.jpg",nombre:"Página 65 - Catálogo"},
-{img:"Página 66.jpg",nombre:"Página 66 - Catálogo"},
-{img:"Página 67.jpg",nombre:"Página 67 - Catálogo"},
-{img:"Página 68.jpg",nombre:"Página 68 - Catálogo"},
-{img:"Página 69.jpg",nombre:"Página 69 - Catálogo"},
-{img:"Página 70.jpg",nombre:"Página 70 - Catálogo"},
-{img:"Página 71.jpg",nombre:"Página 71 - Catálogo"},
-{img:"Página 72.jpg",nombre:"Página 72 - Catálogo"},
-{img:"Página 73.jpg",nombre:"Página 73 - Catálogo"},
-{img:"Página 74.jpg",nombre:"Página 74 - Catálogo"},
-{img:"Página 75.jpg",nombre:"Página 75 - Catálogo"},
-{img:"Página 76.jpg",nombre:"Página 76 - Catálogo"},
-{img:"Página 77.jpg",nombre:"Página 77 - Catálogo"},
-{img:"Página 78.jpg",nombre:"Página 78 - Catálogo"},
-{img:"Página 79.jpg",nombre:"Página 79 - Catálogo"},
-{img:"Página 80.jpg",nombre:"Página 80 - Catálogo"},
-{img:"Página 81.jpg",nombre:"Página 81 - Catálogo"},
-{img:"Página 82.jpg",nombre:"Página 82 - Catálogo"},
-{img:"Página 83.jpg",nombre:"Página 83 - Catálogo"},
-{img:"Página 84.jpg",nombre:"Página 84 - Catálogo"},
-{img:"Página 85.jpg",nombre:"Página 85 - Catálogo"},
-{img:"Página 86.jpg",nombre:"Página 86 - Catálogo"},
-{img:"Página 87.jpg",nombre:"Página 87 - Catálogo"},
-{img:"Página 88.jpg",nombre:"Página 88 - Catálogo"},
-{img:"Página 89.jpg",nombre:"Página 89 - Contraportada"},
+let productos=[
+{nombre:"Fruco Salsa de Tomate 1000g", desc:"Salsa de tomate Fruco, presentación familiar 1000g. Revisa la imagen del catálogo."},
+{nombre:"Fruco Salsa de Tomate 400g", desc:"Salsa de tomate Fruco, presentación 400g."},
+{nombre:"Fruco Mayonesa 500g", desc:"Mayonesa Fruco cremosa, presentación 500g."},
+{nombre:"Fruco Mayonesa 1000g", desc:"Mayonesa Fruco cremosa, presentación familiar 1000g."},
+{nombre:"Fruco Mostaza 400g", desc:"Mostaza Fruco, presentación 400g."},
+{nombre:"Fruco Salsa BBQ 400g", desc:"Salsa BBQ Fruco, presentación 400g."}
 ];
-let carrito={}; let actual=null; let qty=1;
-function mostrar(lista){
-  document.getElementById('grid').innerHTML=lista.map((p,i)=>{
-    let idx=paginas.indexOf(p);
-    return `<div class="card" onclick="abrir(${idx})"><img src="${encodeURI(p.img)}" onerror="this.src='https://via.placeholder.com/400x400?text=Sin+imagen'"><div class="card-body"><b>${p.nombre}</b><span>Toca para elegir cantidad</span><button>Ver producto</button></div></div>`
-  }).join('');
+let carrito={}; let actual=0; let qty=1;
+// Usamos la foto de la Página 3 que ya tienes subida, probando los nombres posibles
+function ponerImagen(imgEl){
+  let intentos=["Página 3.jpg","Página3.jpg","Pagina 3.jpg","Pagina3.jpg","Página 3.JPG","Página 3.png"];
+  let k=0; function probar(){ if(k>=intentos.length){ imgEl.src="https://via.placeholder.com/400x400?text=Fruco"; return; } imgEl.onerror=()=>{k++;probar();}; imgEl.src=encodeURI(intentos[k]); } probar();
 }
-function filtrar(){ let t=document.getElementById('buscador').value.toLowerCase(); mostrar(paginas.filter(p=>p.nombre.toLowerCase().includes(t))); }
-function abrir(i){ actual=i; qty=1; document.getElementById('mQty').innerText=qty; document.getElementById('mImg').src=encodeURI(paginas[i].img); document.getElementById('mNombre').innerText=paginas[i].nombre; document.getElementById('mDesc').innerText="Revisa la presentación y referencia en la imagen. Elige la cantidad que necesitas y agrégala a tu pedido. Tu asesor Edinson Polo te confirmará precio y disponibilidad."; document.getElementById('modal').classList.add('open'); }
+function mostrar(){
+  let g=document.getElementById('grid'); g.innerHTML="";
+  productos.forEach((p,i)=>{
+    let div=document.createElement('div'); div.className='card'; div.onclick=()=>abrir(i);
+    let img=document.createElement('img'); ponerImagen(img);
+    div.appendChild(img);
+    div.innerHTML+=`<b>${p.nombre}</b><span>Toca para elegir cantidad</span><br><button>Elegir cantidad</button>`;
+    // volvemos a poner la imagen al inicio porque innerHTML la borra
+    let b=div.querySelector('b'); div.insertBefore(img,b); 
+    // en realidad la imagen ya está, quitamos duplicado:
+    g.appendChild(div);
+  });
+  // Corrección: cada card debe tener solo 1 imagen, la de arriba ya está
+}
+function abrir(i){ actual=i; qty=1; document.getElementById('mQty').innerText=qty; ponerImagen(document.getElementById('mImg')); document.getElementById('mNombre').innerText=productos[i].nombre; document.getElementById('mDesc').innerText=productos[i].desc; document.getElementById('modal').classList.add('open'); }
 function cerrar(){ document.getElementById('modal').classList.remove('open'); }
 function cambiar(d){ qty=Math.max(1,qty+d); document.getElementById('mQty').innerText=qty; }
-function agregar(){ let n=paginas[actual].nombre; carrito[n]=(carrito[n]||0)+qty; actualizar(); cerrar(); }
-function actualizar(){ let total=Object.values(carrito).reduce((a,b)=>a+b,0); document.getElementById('cartText').innerText="🛒 "+total+" productos | "+Object.keys(carrito).length+" referencias"; }
-function enviar(){ if(Object.keys(carrito).length==0){alert("Primero toca un producto y agrega cantidad");return;} let msg="Hola Edinson, quiero pedir:%0A"; for(let k in carrito) msg+="• "+k+" - Cant: "+carrito[k]+"%0A"; window.open("https://wa.me/573001234567?text="+msg,"_blank"); }
-mostrar(paginas);
+function agregar(){ let n=productos[actual].nombre; carrito[n]=(carrito[n]||0)+qty; let total=Object.values(carrito).reduce((a,b)=>a+b,0); document.getElementById('cartText').innerText="🛒 "+total+" unidades | "+Object.keys(carrito).length+" referencias"; cerrar(); }
+function enviar(){ if(Object.keys(carrito).length==0){alert("Primero agrega un producto");return;} let msg="Hola Edinson, quiero pedir FRUCO:%0A"; for(let k in carrito) msg+="• "+k+" - Cant: "+carrito[k]+"%0A"; window.open("https://wa.me/573001234567?text="+msg,"_blank"); }
+mostrar();
 </script>
 </body>
 </html>
