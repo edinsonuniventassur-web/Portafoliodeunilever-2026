@@ -528,7 +528,32 @@
       border-top: 1px solid #e2e8f0;
       background: #f8fafc;
       display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-footer-main {
+      display: flex;
       gap: 10px;
+    }
+
+    .extra-parts-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-part-next {
+      flex: 1;
+      min-width: 160px;
+      background: var(--unilever-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .btn-clear {
@@ -635,8 +660,11 @@
         </div>
       </div>
       <div class="modal-footer" id="modalFooter" style="display:none;">
-        <button class="btn-clear" id="clearCartBtn">Vaciar</button>
-        <button class="btn-whatsapp" id="sendWhatsappBtn">📲 Enviar pedido por WhatsApp</button>
+        <div class="modal-footer-main">
+          <button class="btn-clear" id="clearCartBtn">Vaciar</button>
+          <button class="btn-whatsapp" id="sendWhatsappBtn">📲 Enviar Parte 1 por WhatsApp</button>
+        </div>
+        <div class="extra-parts-box" id="extraPartsBox"></div>
       </div>
     </div>
   </div>
@@ -645,6 +673,7 @@
     const WHATSAPP_NUMBER = "573228103836";
     const PDF_FILENAME = "Portafolio noviembre 2026 unilever_compressed (1).pdf";
     const FORMAT_OPTIONS = ["Unid.", "Caja", "Paca"];
+    const MAX_ITEMS_PER_MESSAGE = 100;
 
     const CATALOG_PAGES = [
       { page: 1, brand: "Portada", title: "Portada Portafolio Unilever 2026", products: [] },
@@ -1484,7 +1513,7 @@
     }
 
     function formatUnitLabel(unit, qty) {
-      if (unit === "Unid.") return qty === 1 ? "Unid." : "Unid.";
+      if (unit === "Unid.") return "Unid.";
       if (unit === "Caja") return qty === 1 ? "Caja" : "Cajas";
       if (unit === "Paca") return qty === 1 ? "Paca" : "Pacas";
       return unit;
@@ -1708,6 +1737,7 @@
     function saveCart() {
       localStorage.setItem("univentas_cart_v2", JSON.stringify(cart));
       updateCartBar();
+      renderExtraPartsButtons();
     }
 
     function updateCartItem(productName, brand, unit, delta) {
@@ -1737,58 +1767,7 @@
         : `${totalRefs} ${totalRefs === 1 ? "ítem" : "ítems"} · ${totalRenglones} cant. en pedido`;
     }
 
-    function renderCartModal() {
-      const listEl = document.getElementById("cartItemsList");
-      const formEl = document.getElementById("clientFormSection");
-      const footerEl = document.getElementById("modalFooter");
-      const entries = Object.values(cart);
-
-      if (entries.length === 0) {
-        listEl.innerHTML = `<div class="empty-cart-msg">Aún no has agregado productos a tu pedido.<br>Elige el formato (<strong>Unid.</strong>, <strong>Caja</strong> o <strong>Paca</strong>) y toca <strong>+ Agregar</strong>.</div>`;
-        formEl.style.display = "none";
-        footerEl.style.display = "none";
-        return;
-      }
-
-      formEl.style.display = "flex";
-      footerEl.style.display = "flex";
-
-      listEl.innerHTML = entries.map(info => {
-        const safeName = info.productName.replace(/'/g, "\\'");
-        const safeBrand = info.brand.replace(/'/g, "\\'");
-        const safeUnit = info.unit.replace(/'/g, "\\'");
-        const unitText = formatUnitLabel(info.unit, info.qty);
-        return `
-          <div class="cart-item-row">
-            <div class="cart-item-info">
-              <div class="cart-item-title">${info.productName}</div>
-              <div class="cart-item-brand">Marca: ${info.brand} · Formato: <strong>${unitText}</strong></div>
-            </div>
-            <div class="qty-control">
-              <button class="qty-btn" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', -1)">−</button>
-              <span class="qty-val">${info.qty}</span>
-              <button class="qty-btn" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', 1)">+</button>
-            </div>
-            <button class="btn-remove" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', -${info.qty})">✕</button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function sendOrderToWhatsApp() {
-      const MAX_ITEMS_PER_MESSAGE = 100;
-      const entries = Object.values(cart).filter(item => item.qty > 0);
-      if (entries.length === 0) return;
-
-      const clientName = document.getElementById("clientName").value.trim();
-      const clientAddress = document.getElementById("clientAddress").value.trim();
-
-      if (!clientName) {
-        alert("Por favor escribe el nombre del cliente o negocio antes de enviar el pedido.");
-        document.getElementById("clientName").focus();
-        return;
-      }
-
+    function buildOrderChunks(entries, clientName, clientAddress) {
       const totalsByFormat = {};
       entries.forEach(info => {
         const unitLabel = formatUnitLabel(info.unit, info.qty);
@@ -1833,20 +1812,90 @@
         chunks.push(partLines.join("\n"));
       }
 
-      chunks.forEach((finalText, index) => {
-        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(finalText)}`;
+      return chunks;
+    }
 
-        if (index === 0) {
-          window.open(waUrl, "_blank");
-        } else {
-          const goNext = confirm(
-            `Listo el mensaje de la Parte ${index} de ${chunks.length}. ¿Deseas abrir ahora la Parte ${index + 1} en WhatsApp?`
-          );
-          if (goNext) {
-            window.open(waUrl, "_blank");
-          }
-        }
-      });
+    function renderExtraPartsButtons() {
+      const extraBox = document.getElementById("extraPartsBox");
+      const mainBtn = document.getElementById("sendWhatsappBtn");
+      if (!extraBox || !mainBtn) return;
+
+      const entries = Object.values(cart).filter(item => item.qty > 0);
+      const totalParts = Math.ceil(entries.length / MAX_ITEMS_PER_MESSAGE);
+
+      mainBtn.textContent = totalParts > 1
+        ? `📲 Enviar Parte 1 de ${totalParts}`
+        : "📲 Enviar pedido por WhatsApp";
+
+      if (totalParts <= 1) {
+        extraBox.innerHTML = "";
+        return;
+      }
+
+      let buttonsHtml = "";
+      for (let i = 1; i < totalParts; i++) {
+        buttonsHtml += `<button type="button" class="btn-part-next" onclick="openOrderPart(${i})">📲 Enviar Parte ${i + 1} de ${totalParts}</button>`;
+      }
+      extraBox.innerHTML = buttonsHtml;
+    }
+
+    function openOrderPart(partZeroBasedIndex) {
+      const entries = Object.values(cart).filter(item => item.qty > 0);
+      if (entries.length === 0) return;
+
+      const clientName = document.getElementById("clientName").value.trim();
+      const clientAddress = document.getElementById("clientAddress").value.trim();
+
+      if (!clientName) {
+        alert("Por favor escribe el nombre del cliente o negocio antes de enviar el pedido.");
+        document.getElementById("clientName").focus();
+        return;
+      }
+
+      const chunks = buildOrderChunks(entries, clientName, clientAddress);
+      const targetText = chunks[partZeroBasedIndex] || chunks[0];
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(targetText)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    function renderCartModal() {
+      const listEl = document.getElementById("cartItemsList");
+      const formEl = document.getElementById("clientFormSection");
+      const footerEl = document.getElementById("modalFooter");
+      const entries = Object.values(cart);
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<div class="empty-cart-msg">Aún no has agregado productos a tu pedido.<br>Elige el formato (<strong>Unid.</strong>, <strong>Caja</strong> o <strong>Paca</strong>) y toca <strong>+ Agregar</strong>.</div>`;
+        formEl.style.display = "none";
+        footerEl.style.display = "none";
+        return;
+      }
+
+      formEl.style.display = "flex";
+      footerEl.style.display = "flex";
+
+      listEl.innerHTML = entries.map(info => {
+        const safeName = info.productName.replace(/'/g, "\\'");
+        const safeBrand = info.brand.replace(/'/g, "\\'");
+        const safeUnit = info.unit.replace(/'/g, "\\'");
+        const unitText = formatUnitLabel(info.unit, info.qty);
+        return `
+          <div class="cart-item-row">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${info.productName}</div>
+              <div class="cart-item-brand">Marca: ${info.brand} · Formato: <strong>${unitText}</strong></div>
+            </div>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', -1)">−</button>
+              <span class="qty-val">${info.qty}</span>
+              <button class="qty-btn" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', 1)">+</button>
+            </div>
+            <button class="btn-remove" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', -${info.qty})">✕</button>
+          </div>
+        `;
+      }).join("");
+
+      renderExtraPartsButtons();
     }
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
@@ -1878,7 +1927,7 @@
       }
     });
 
-    document.getElementById("sendWhatsappBtn").addEventListener("click", sendOrderToWhatsApp);
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => openOrderPart(0));
 
     renderBrandFilters();
     renderCatalog();
