@@ -1,3 +1,628 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Portafolio Unilever | Univentas - Zona Sur</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --unilever-blue: #005eff;
+      --unilever-dark: #002664;
+      --unilever-light: #eef4ff;
+      --accent-green: #25D366;
+      --accent-green-dark: #1ebe5d;
+      --bg-gray: #f3f5f9;
+      --text-main: #1a202c;
+      --text-muted: #5a6578;
+      --card-shadow: 0 4px 16px rgba(0, 38, 100, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-gray);
+      color: var(--text-main);
+      padding-bottom: 90px;
+    }
+
+    .hero-cover {
+      background: linear-gradient(135deg, var(--unilever-dark) 0%, var(--unilever-blue) 100%);
+      color: #ffffff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(0, 38, 100, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-u-logo {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 10px;
+      background: #ffffff;
+      color: var(--unilever-blue);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    .hero-cover h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .hero-cover .subtitle {
+      font-size: 14px;
+      opacity: 0.92;
+      margin-bottom: 16px;
+    }
+
+    .advisor-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 12px 16px;
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+    }
+
+    .advisor-card div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .advisor-card span.label {
+      opacity: 0.85;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .advisor-card strong {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(243, 245, 249, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-bottom: 1px solid #dde3ee;
+    }
+
+    .controls-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 14px;
+      background: #fff;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--unilever-blue);
+    }
+
+    .brand-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .brand-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .brand-pill {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .brand-pill.active {
+      background: var(--unilever-dark);
+      color: #fff;
+      border-color: var(--unilever-dark);
+    }
+
+    .catalog-container {
+      max-width: 720px;
+      margin: 14px auto;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .page-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .page-header {
+      background: var(--unilever-light);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d6e4ff;
+    }
+
+    .page-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--unilever-dark);
+    }
+
+    .page-num-badge {
+      background: var(--unilever-blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      position: relative;
+    }
+
+    .canvas-wrapper canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .loading-placeholder {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .products-section {
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    .products-section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 8px;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .product-item.in-cart {
+      background: #eef6ff;
+      border-color: var(--unilever-blue);
+    }
+
+    .product-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+      flex: 1;
+    }
+
+    .btn-add {
+      background: var(--unilever-blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--unilever-blue);
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      background: var(--unilever-light);
+      color: var(--unilever-dark);
+      font-weight: 800;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 22px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--unilever-dark);
+    }
+
+    .floating-cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 696px;
+      background: var(--unilever-dark);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 25px rgba(0, 20, 60, 0.35);
+      z-index: 100;
+      cursor: pointer;
+    }
+
+    .cart-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-count-badge {
+      background: var(--accent-green);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cart-bar-text {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cart-bar-action {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .cart-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--unilever-light);
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      color: var(--unilever-dark);
+    }
+
+    .btn-close {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .empty-cart-msg {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cart-item-brand {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .btn-remove {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .client-form {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .client-form label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--unilever-dark);
+    }
+
+    .client-form input, .client-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .modal-footer {
+      padding: 14px 18px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-clear {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp {
+      flex: 1;
+      background: var(--accent-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .error-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 14px;
+      border-radius: 12px;
+      margin: 14px auto;
+      max-width: 720px;
+      font-size: 13px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-cover">
+    <div class="hero-badge">Portafolio Digital de Pedidos</div>
+    <div class="hero-u-logo">U</div>
+    <h1>UNILEVER · UNIVENTAS</h1>
+    <p class="subtitle">Selecciona los productos de cada página y envía tu pedido directo</p>
+    <div class="advisor-card">
+      <div>
+        <span class="label">Empresa</span>
+        <strong>UNIVENTAS</strong>
+      </div>
+      <div>
+        <span class="label">Asesor Comercial</span>
+        <strong>EDINSON ANDRÉS POLO</strong>
+      </div>
+      <div>
+        <span class="label">Cobertura</span>
+        <strong>ZONA SUR</strong>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-controls">
+    <div class="controls-inner">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar producto o marca (ej. Fruco, Fab, Savital, Rexona)..." />
+      </div>
+      <div class="brand-scroll" id="brandFilters"></div>
+    </div>
+  </div>
+
+  <div id="pdfError" class="error-banner"></div>
+
+  <main class="catalog-container" id="catalogContainer"></main>
+
+  <div class="floating-cart-bar" id="floatingCartBar">
+    <div class="cart-bar-left">
+      <span class="cart-count-badge" id="cartTotalUnits">0</span>
+      <span class="cart-bar-text" id="cartSummaryText">Tu pedido está vacío</span>
+    </div>
+    <div class="cart-bar-action">Revisar Pedido →</div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="cart-modal">
+      <div class="modal-header">
+        <h2>🛒 Revisar Pedido</h2>
+        <button class="btn-close" id="closeModalBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItemsList"></div>
+        <div class="client-form" id="clientFormSection" style="display:none;">
+          <div>
+            <label for="clientName">Nombre del Cliente o Negocio *</label>
+            <input type="text" id="clientName" placeholder="Ej. Supermercado El Sur / Juan Pérez" />
+          </div>
+          <div>
+            <label for="clientAddress">Barrio / Municipio / Observaciones (Opcional)</label>
+            <textarea id="clientAddress" rows="2" placeholder="Ej. Entregar el jueves en la mañana"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" id="modalFooter" style="display:none;">
+        <button class="btn-clear" id="clearCartBtn">Vaciar</button>
+        <button class="btn-whatsapp" id="sendWhatsappBtn">📲 Enviar pedido por WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "573228103836";
+    const PDF_FILENAME = "Portafolio noviembre 2026 unilever_compressed (1).pdf";
+
     const CATALOG_PAGES = [
       { page: 1, brand: "Portada", title: "Portada Portafolio Unilever 2026", products: [] },
       {
@@ -825,3 +1450,322 @@
       },
       { page: 81, brand: "Cierre", title: "Univentas Caquetá - Gracias por su Compra", products: [] }
     ];
+
+    let cart = JSON.parse(localStorage.getItem("univentas_cart_v1") || "{}");
+    let activeBrand = "Todas";
+    let searchQuery = "";
+    let pdfDocument = null;
+    const renderedPages = new Set();
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    async function loadPdf() {
+      try {
+        const encodedUrl = encodeURI(PDF_FILENAME);
+        pdfDocument = await pdfjsLib.getDocument(encodedUrl).promise;
+        setupLazyObserver();
+      } catch (err) {
+        const errBox = document.getElementById("pdfError");
+        errBox.style.display = "block";
+        errBox.innerHTML = `⚠️ No se pudo cargar el archivo <strong>${PDF_FILENAME}</strong>. Asegúrate de que esté en la misma carpeta que este <code>index.html</code> en GitHub.`;
+      }
+    }
+
+    async function renderPdfPage(pageNumber, canvas) {
+      if (!pdfDocument || renderedPages.has(pageNumber) || pageNumber > pdfDocument.numPages) return;
+      renderedPages.add(pageNumber);
+
+      try {
+        const page = await pdfDocument.getPage(pageNumber);
+        const containerWidth = canvas.parentElement.clientWidth || 680;
+        const unscaledViewport = page.getViewport({ scale: 1 });
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const scale = (containerWidth / unscaledViewport.width) * dpr;
+        const viewport = page.getViewport({ scale });
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext("2d");
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const placeholder = canvas.parentElement.querySelector(".loading-placeholder");
+        if (placeholder) placeholder.remove();
+      } catch (e) {
+        console.error("Error renderizando página " + pageNumber, e);
+      }
+    }
+
+    function setupLazyObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const pageNum = parseInt(entry.target.dataset.page, 10);
+            const canvas = entry.target.querySelector("canvas");
+            if (canvas) renderPdfPage(pageNum, canvas);
+          }
+        });
+      }, { rootMargin: "400px 0px" });
+
+      document.querySelectorAll(".page-card").forEach(card => observer.observe(card));
+    }
+
+    function renderBrandFilters() {
+      const container = document.getElementById("brandFilters");
+      const brands = ["Todas", ...new Set(CATALOG_PAGES.filter(p => p.products.length > 0).map(p => p.brand))];
+
+      container.innerHTML = brands.map(brand => `
+        <button class="brand-pill ${activeBrand === brand ? 'active' : ''}" onclick="setBrandFilter('${brand.replace(/'/g, "\\'")}')">
+          ${brand}
+        </button>
+      `).join("");
+    }
+
+    function setBrandFilter(brand) {
+      activeBrand = brand;
+      renderBrandFilters();
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalogContainer");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filteredPages = CATALOG_PAGES.filter(item => {
+        if (item.products.length === 0 && (activeBrand !== "Todas" || q !== "")) return false;
+        if (activeBrand !== "Todas" && item.brand !== activeBrand) return false;
+        if (q !== "") {
+          const matchTitle = item.title.toLowerCase().includes(q) || item.brand.toLowerCase().includes(q);
+          const matchProduct = item.products.some(prod => prod.toLowerCase().includes(q));
+          return matchTitle || matchProduct;
+        }
+        return true;
+      });
+
+      renderedPages.clear();
+
+      if (filteredPages.length === 0) {
+        container.innerHTML = `<div class="empty-cart-msg">No se encontraron productos con "<strong>${searchQuery}</strong>".</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredPages.map(item => {
+        const visibleProducts = q === ""
+          ? item.products
+          : item.products.filter(p => p.toLowerCase().includes(q) || item.brand.toLowerCase().includes(q) || item.title.toLowerCase().includes(q));
+
+        const productsHtml = visibleProducts.length > 0 ? `
+          <div class="products-section">
+            <div class="products-section-label">Referencias de esta página (${visibleProducts.length}):</div>
+            <div class="products-grid">
+              ${visibleProducts.map(prod => {
+                const qty = cart[prod]?.qty || 0;
+                const safeProd = prod.replace(/'/g, "\\'");
+                const safeBrand = item.brand.replace(/'/g, "\\'");
+                return `
+                  <div class="product-item ${qty > 0 ? 'in-cart' : ''}" data-prod="${prod.replace(/"/g, '&quot;')}">
+                    <span class="product-name">${prod}</span>
+                    ${qty === 0
+                      ? `<button class="btn-add" onclick="updateCart('${safeProd}', '${safeBrand}', 1)">+ Agregar</button>`
+                      : `<div class="qty-control">
+                           <button class="qty-btn" onclick="updateCart('${safeProd}', '${safeBrand}', -1)">−</button>
+                           <span class="qty-val">${qty}</span>
+                           <button class="qty-btn" onclick="updateCart('${safeProd}', '${safeBrand}', 1)">+</button>
+                         </div>`
+                    }
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        return `
+          <article class="page-card" data-page="${item.page}">
+            <div class="page-header">
+              <span class="page-title">${item.title}</span>
+              <span class="page-num-badge">Pág. ${item.page}</span>
+            </div>
+            <div class="canvas-wrapper">
+              <div class="loading-placeholder">Cargando página ${item.page}...</div>
+              <canvas></canvas>
+            </div>
+            ${productsHtml}
+          </article>
+        `;
+      }).join("");
+
+      if (pdfDocument) {
+        setupLazyObserver();
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem("univentas_cart_v1", JSON.stringify(cart));
+      updateCartBar();
+    }
+
+    function updateCart(productName, brand, delta) {
+      if (!cart[productName]) {
+        cart[productName] = { qty: 0, brand };
+      }
+      cart[productName].qty += delta;
+      if (cart[productName].qty <= 0) {
+        delete cart[productName];
+      }
+      saveCart();
+      refreshProductButton(productName, brand);
+      if (document.getElementById("cartModal").classList.contains("open")) {
+        renderCartModal();
+      }
+    }
+
+    function refreshProductButton(productName, brand) {
+      const items = document.querySelectorAll(".product-item");
+      items.forEach(el => {
+        if (el.dataset.prod === productName) {
+          const qty = cart[productName]?.qty || 0;
+          const safeProd = productName.replace(/'/g, "\\'");
+          const safeBrand = brand.replace(/'/g, "\\'");
+          el.classList.toggle("in-cart", qty > 0);
+          const actionArea = el.querySelector(".btn-add, .qty-control");
+          if (actionArea) {
+            actionArea.outerHTML = qty === 0
+              ? `<button class="btn-add" onclick="updateCart('${safeProd}', '${safeBrand}', 1)">+ Agregar</button>`
+              : `<div class="qty-control">
+                   <button class="qty-btn" onclick="updateCart('${safeProd}', '${safeBrand}', -1)">−</button>
+                   <span class="qty-val">${qty}</span>
+                   <button class="qty-btn" onclick="updateCart('${safeProd}', '${safeBrand}', 1)">+</button>
+                 </div>`;
+          }
+        }
+      });
+    }
+
+    function updateCartBar() {
+      const entries = Object.values(cart);
+      const totalRefs = entries.length;
+      const totalUnits = entries.reduce((acc, item) => acc + item.qty, 0);
+
+      document.getElementById("cartTotalUnits").textContent = totalUnits;
+      document.getElementById("cartSummaryText").textContent = totalUnits === 0
+        ? "Tu pedido está vacío"
+        : `${totalRefs} ref. · ${totalUnits} unid. seleccionadas`;
+    }
+
+    function renderCartModal() {
+      const listEl = document.getElementById("cartItemsList");
+      const formEl = document.getElementById("clientFormSection");
+      const footerEl = document.getElementById("modalFooter");
+      const entries = Object.entries(cart);
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<div class="empty-cart-msg">Aún no has agregado productos a tu pedido.<br>Explora el portafolio y toca <strong>+ Agregar</strong> en los productos que necesites.</div>`;
+        formEl.style.display = "none";
+        footerEl.style.display = "none";
+        return;
+      }
+
+      formEl.style.display = "flex";
+      footerEl.style.display = "flex";
+
+      listEl.innerHTML = entries.map(([name, info]) => {
+        const safeName = name.replace(/'/g, "\\'");
+        const safeBrand = info.brand.replace(/'/g, "\\'");
+        return `
+          <div class="cart-item-row">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${name}</div>
+              <div class="cart-item-brand">Marca: ${info.brand}</div>
+            </div>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateCart('${safeName}', '${safeBrand}', -1)">−</button>
+              <span class="qty-val">${info.qty}</span>
+              <button class="qty-btn" onclick="updateCart('${safeName}', '${safeBrand}', 1)">+</button>
+            </div>
+            <button class="btn-remove" onclick="updateCart('${safeName}', '${safeBrand}', -${info.qty})">✕</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function sendOrderToWhatsApp() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) return;
+
+      const clientName = document.getElementById("clientName").value.trim();
+      const clientAddress = document.getElementById("clientAddress").value.trim();
+
+      if (!clientName) {
+        alert("Por favor escribe el nombre del cliente o negocio antes de enviar el pedido.");
+        document.getElementById("clientName").focus();
+        return;
+      }
+
+      let totalUnits = 0;
+      let lines = [
+        "*NUEVO PEDIDO - PORTAFOLIO UNILEVER*",
+        "*Empresa:* UNIVENTAS",
+        "*Asesor:* EDINSON ANDRÉS POLO (Zona Sur)",
+        "-----------------------------------",
+        `*Cliente / Negocio:* ${clientName}`
+      ];
+
+      if (clientAddress) {
+        lines.push(`*Dirección / Obs:* ${clientAddress}`);
+      }
+
+      lines.push("-----------------------------------");
+      lines.push("*DETALLE DEL PEDIDO:*");
+
+      entries.forEach(([name, info], idx) => {
+        totalUnits += info.qty;
+        lines.push(`${idx + 1}. *(${info.qty} und)* - ${name}`);
+      });
+
+      lines.push("-----------------------------------");
+      lines.push(`*Total Referencias:* ${entries.length}`);
+      lines.push(`*Total Unidades:* ${totalUnits}`);
+
+      const message = encodeURIComponent(lines.join("\n"));
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+      window.open(waUrl, "_blank");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById("floatingCartBar").addEventListener("click", () => {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+    });
+
+    document.getElementById("cartModal").addEventListener("click", (e) => {
+      if (e.target.id === "cartModal") {
+        document.getElementById("cartModal").classList.remove("open");
+      }
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      if (confirm("¿Seguro que deseas vaciar todo el pedido?")) {
+        cart = {};
+        saveCart();
+        renderCatalog();
+        renderCartModal();
+      }
+    });
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", sendOrderToWhatsApp);
+
+    renderBrandFilters();
+    renderCatalog();
+    updateCartBar();
+    loadPdf();
+  </script>
+</body>
+</html>
