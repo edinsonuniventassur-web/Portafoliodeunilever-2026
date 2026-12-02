@@ -1674,7 +1674,7 @@
       container.innerHTML = filteredPages.map(item => {
         const visibleProducts = q === ""
           ? item.products
-          : item.products.filter(p => p.toLowerCase().includes(q) || item.brand.toLowerCase().includes(q) || item.title.toLowerCase().includes(q));
+          : item.products.filter(p => p.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.title.toLowerCase().includes(q));
 
         const productsHtml = visibleProducts.length > 0 ? `
           <div class="products-section">
@@ -1776,7 +1776,8 @@
     }
 
     function sendOrderToWhatsApp() {
-      const entries = Object.values(cart);
+      const MAX_ITEMS_PER_MESSAGE = 100;
+      const entries = Object.values(cart).filter(item => item.qty > 0);
       if (entries.length === 0) return;
 
       const clientName = document.getElementById("clientName").value.trim();
@@ -1789,38 +1790,63 @@
       }
 
       const totalsByFormat = {};
-      let lines = [
-        "*NUEVO PEDIDO - PORTAFOLIO UNILEVER*",
-        "*Empresa:* UNIVENTAS",
-        "*Asesor:* EDINSON ANDRÉS POLO (Zona Sur)",
-        "-----------------------------------",
-        `*Cliente / Negocio:* ${clientName}`
-      ];
-
-      if (clientAddress) {
-        lines.push(`*Dirección / Obs:* ${clientAddress}`);
-      }
-
-      lines.push("-----------------------------------");
-      lines.push("*DETALLE DEL PEDIDO:*");
-
-      entries.forEach((info, idx) => {
+      entries.forEach(info => {
         const unitLabel = formatUnitLabel(info.unit, info.qty);
         totalsByFormat[unitLabel] = (totalsByFormat[unitLabel] || 0) + info.qty;
-        lines.push(`${idx + 1}. *(${info.qty} ${unitLabel})* - ${info.productName}`);
       });
-
       const resumenFormatos = Object.entries(totalsByFormat)
         .map(([label, sum]) => `${sum} ${label}`)
         .join(" | ");
 
-      lines.push("-----------------------------------");
-      lines.push(`*Total Ítems:* ${entries.length}`);
-      lines.push(`*Cantidades por formato:* ${resumenFormatos}`);
+      const headerLines = [
+        "*PEDIDO UNILEVER - UNIVENTAS*",
+        "Asesor: EDINSON ANDRÉS POLO (Zona Sur)",
+        `Cliente: ${clientName}`
+      ];
+      if (clientAddress) headerLines.push(`Obs: ${clientAddress}`);
 
-      const message = encodeURIComponent(lines.join("\n"));
-      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
-      window.open(waUrl, "_blank");
+      const totalParts = Math.ceil(entries.length / MAX_ITEMS_PER_MESSAGE);
+      const chunks = [];
+
+      for (let partIndex = 0; partIndex < totalParts; partIndex++) {
+        const start = partIndex * MAX_ITEMS_PER_MESSAGE;
+        const end = Math.min(start + MAX_ITEMS_PER_MESSAGE, entries.length);
+        const slice = entries.slice(start, end);
+
+        const partLines = [
+          ...headerLines,
+          partIndex === 0 ? "--- DETALLE ---" : `--- DETALLE (PARTE ${partIndex + 1} DE ${totalParts}) ---`
+        ];
+
+        slice.forEach((info, idxInSlice) => {
+          const globalNumber = start + idxInSlice + 1;
+          const unitLabel = formatUnitLabel(info.unit, info.qty);
+          partLines.push(`${globalNumber}. ${info.qty} ${unitLabel} - ${info.productName}`);
+        });
+
+        partLines.push("---------------");
+        partLines.push(`Parte ${partIndex + 1} de ${totalParts} (${slice.length} ítems en este mensaje)`);
+        if (partIndex === totalParts - 1) {
+          partLines.push(`Total Pedido: ${entries.length} ítems | ${resumenFormatos}`);
+        }
+
+        chunks.push(partLines.join("\n"));
+      }
+
+      chunks.forEach((finalText, index) => {
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(finalText)}`;
+
+        if (index === 0) {
+          window.open(waUrl, "_blank");
+        } else {
+          const goNext = confirm(
+            `Listo el mensaje de la Parte ${index} de ${chunks.length}. ¿Deseas abrir ahora la Parte ${index + 1} en WhatsApp?`
+          );
+          if (goNext) {
+            window.open(waUrl, "_blank");
+          }
+        }
+      });
     }
 
     document.getElementById("searchInput").addEventListener("input", (e) => {
