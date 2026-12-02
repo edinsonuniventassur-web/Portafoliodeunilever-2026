@@ -11,7 +11,6 @@
       --unilever-dark: #002664;
       --unilever-light: #eef4ff;
       --accent-green: #25D366;
-      --accent-green-dark: #1ebe5d;
       --bg-gray: #f3f5f9;
       --text-main: #1a202c;
       --text-muted: #5a6578;
@@ -261,7 +260,7 @@
 
     .products-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 8px;
     }
 
@@ -289,12 +288,35 @@
       flex: 1;
     }
 
+    .product-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .unit-select {
+      padding: 6px 6px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--unilever-dark);
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .unit-select:focus {
+      border-color: var(--unilever-blue);
+    }
+
     .btn-add {
       background: var(--unilever-blue);
       color: #fff;
       border: none;
       border-radius: 8px;
-      padding: 7px 12px;
+      padding: 7px 10px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
@@ -304,7 +326,7 @@
     .qty-control {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       background: #fff;
       border: 1px solid var(--unilever-blue);
       border-radius: 8px;
@@ -312,8 +334,8 @@
     }
 
     .qty-btn {
-      width: 26px;
-      height: 26px;
+      width: 25px;
+      height: 25px;
       border: none;
       background: var(--unilever-light);
       color: var(--unilever-dark);
@@ -324,7 +346,7 @@
     }
 
     .qty-val {
-      min-width: 22px;
+      min-width: 20px;
       text-align: center;
       font-size: 13px;
       font-weight: 700;
@@ -446,7 +468,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       padding: 10px 0;
       border-bottom: 1px solid #f1f5f9;
     }
@@ -555,7 +577,7 @@
     <div class="hero-badge">Portafolio Digital de Pedidos</div>
     <div class="hero-u-logo">U</div>
     <h1>UNILEVER · UNIVENTAS</h1>
-    <p class="subtitle">Selecciona los productos de cada página y envía tu pedido directo</p>
+    <p class="subtitle">Selecciona los productos, el formato (Unid., Caja o Paca) y envía tu pedido directo</p>
     <div class="advisor-card">
       <div>
         <span class="label">Empresa</span>
@@ -622,6 +644,7 @@
   <script>
     const WHATSAPP_NUMBER = "573228103836";
     const PDF_FILENAME = "Portafolio noviembre 2026 unilever_compressed (1).pdf";
+    const FORMAT_OPTIONS = ["Unid.", "Caja", "Paca"];
 
     const CATALOG_PAGES = [
       { page: 1, brand: "Portada", title: "Portada Portafolio Unilever 2026", products: [] },
@@ -1451,7 +1474,45 @@
       { page: 81, brand: "Cierre", title: "Univentas Caquetá - Gracias por su Compra", products: [] }
     ];
 
-    let cart = JSON.parse(localStorage.getItem("univentas_cart_v1") || "{}");
+    const BULK_BRANDS = new Set(["3D", "Fab", "Aromatel", "Lavomatic", "Vel Rosita", "Coco Varela", "Barrigón", "Puro"]);
+
+    function getDefaultUnit(productName, brand) {
+      const lower = productName.toLowerCase();
+      if (lower.includes("display") || lower.includes("caja")) return "Caja";
+      if (lower.includes("detergente") || lower.includes("polvo") || BULK_BRANDS.has(brand)) return "Paca";
+      return "Unid.";
+    }
+
+    function formatUnitLabel(unit, qty) {
+      if (unit === "Unid.") return qty === 1 ? "Unid." : "Unid.";
+      if (unit === "Caja") return qty === 1 ? "Caja" : "Cajas";
+      if (unit === "Paca") return qty === 1 ? "Paca" : "Pacas";
+      return unit;
+    }
+
+    function makeCartKey(productName, unit) {
+      return `${productName}__${unit}`;
+    }
+
+    function normalizeCart(rawCart) {
+      const normalized = {};
+      if (!rawCart || typeof rawCart !== "object") return normalized;
+      Object.entries(rawCart).forEach(([key, val]) => {
+        if (!val || typeof val.qty !== "number" || val.qty <= 0) return;
+        const unit = val.unit || "Unid.";
+        const productName = val.productName || key.split("__")[0];
+        const brand = val.brand || "Unilever";
+        const newKey = makeCartKey(productName, unit);
+        if (!normalized[newKey]) {
+          normalized[newKey] = { productName, brand, unit, qty: 0 };
+        }
+        normalized[newKey].qty += val.qty;
+      });
+      return normalized;
+    }
+
+    let cart = normalizeCart(JSON.parse(localStorage.getItem("univentas_cart_v2") || localStorage.getItem("univentas_cart_v1") || "{}"));
+    let selectedUnitByProduct = {};
     let activeBrand = "Todas";
     let searchQuery = "";
     let pdfDocument = null;
@@ -1526,6 +1587,68 @@
       renderCatalog();
     }
 
+    function getActiveUnitForProduct(productName, brand) {
+      if (selectedUnitByProduct[productName]) return selectedUnitByProduct[productName];
+      const existingEntry = Object.values(cart).find(item => item.productName === productName);
+      if (existingEntry) {
+        selectedUnitByProduct[productName] = existingEntry.unit;
+        return existingEntry.unit;
+      }
+      const defUnit = getDefaultUnit(productName, brand);
+      selectedUnitByProduct[productName] = defUnit;
+      return defUnit;
+    }
+
+    function renderProductCard(prod, brand) {
+      const currentUnit = getActiveUnitForProduct(prod, brand);
+      const itemKey = makeCartKey(prod, currentUnit);
+      const qty = cart[itemKey]?.qty || 0;
+      const safeProd = prod.replace(/'/g, "\\'");
+      const safeBrand = brand.replace(/'/g, "\\'");
+
+      const optionsHtml = FORMAT_OPTIONS.map(u =>
+        `<option value="${u}" ${u === currentUnit ? 'selected' : ''}>${u}</option>`
+      ).join("");
+
+      return `
+        <div class="product-item ${qty > 0 ? 'in-cart' : ''}" data-prod="${prod.replace(/"/g, '&quot;')}">
+          <span class="product-name">${prod}</span>
+          <div class="product-actions">
+            <select class="unit-select" aria-label="Formato" onchange="changeProductUnit('${safeProd}', '${safeBrand}', this.value)">
+              ${optionsHtml}
+            </select>
+            ${qty === 0
+              ? `<button class="btn-add" onclick="addSelectedProduct('${safeProd}', '${safeBrand}')">+ Agregar</button>`
+              : `<div class="qty-control">
+                   <button class="qty-btn" onclick="updateCartItem('${safeProd}', '${safeBrand}', '${currentUnit}', -1)">−</button>
+                   <span class="qty-val">${qty}</span>
+                   <button class="qty-btn" onclick="updateCartItem('${safeProd}', '${safeBrand}', '${currentUnit}', 1)">+</button>
+                 </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function changeProductUnit(productName, brand, newUnit) {
+      selectedUnitByProduct[productName] = newUnit;
+      refreshProductCard(productName, brand);
+    }
+
+    function addSelectedProduct(productName, brand) {
+      const unit = getActiveUnitForProduct(productName, brand);
+      updateCartItem(productName, brand, unit, 1);
+    }
+
+    function refreshProductCard(productName, brand) {
+      const items = document.querySelectorAll(".product-item");
+      items.forEach(el => {
+        if (el.dataset.prod === productName) {
+          el.outerHTML = renderProductCard(productName, brand);
+        }
+      });
+    }
+
     function renderCatalog() {
       const container = document.getElementById("catalogContainer");
       const q = searchQuery.trim().toLowerCase();
@@ -1555,26 +1678,9 @@
 
         const productsHtml = visibleProducts.length > 0 ? `
           <div class="products-section">
-            <div class="products-section-label">Referencias de esta página (${visibleProducts.length}):</div>
+            <div class="products-section-label">Referencias de esta página (${visibleProducts.length}) · Unid. / Caja / Paca:</div>
             <div class="products-grid">
-              ${visibleProducts.map(prod => {
-                const qty = cart[prod]?.qty || 0;
-                const safeProd = prod.replace(/'/g, "\\'");
-                const safeBrand = item.brand.replace(/'/g, "\\'");
-                return `
-                  <div class="product-item ${qty > 0 ? 'in-cart' : ''}" data-prod="${prod.replace(/"/g, '&quot;')}">
-                    <span class="product-name">${prod}</span>
-                    ${qty === 0
-                      ? `<button class="btn-add" onclick="updateCart('${safeProd}', '${safeBrand}', 1)">+ Agregar</button>`
-                      : `<div class="qty-control">
-                           <button class="qty-btn" onclick="updateCart('${safeProd}', '${safeBrand}', -1)">−</button>
-                           <span class="qty-val">${qty}</span>
-                           <button class="qty-btn" onclick="updateCart('${safeProd}', '${safeBrand}', 1)">+</button>
-                         </div>`
-                    }
-                  </div>
-                `;
-              }).join("")}
+              ${visibleProducts.map(prod => renderProductCard(prod, item.brand)).join("")}
             </div>
           </div>
         ` : "";
@@ -1600,66 +1706,45 @@
     }
 
     function saveCart() {
-      localStorage.setItem("univentas_cart_v1", JSON.stringify(cart));
+      localStorage.setItem("univentas_cart_v2", JSON.stringify(cart));
       updateCartBar();
     }
 
-    function updateCart(productName, brand, delta) {
-      if (!cart[productName]) {
-        cart[productName] = { qty: 0, brand };
+    function updateCartItem(productName, brand, unit, delta) {
+      const key = makeCartKey(productName, unit);
+      if (!cart[key]) {
+        cart[key] = { productName, brand, unit, qty: 0 };
       }
-      cart[productName].qty += delta;
-      if (cart[productName].qty <= 0) {
-        delete cart[productName];
+      cart[key].qty += delta;
+      if (cart[key].qty <= 0) {
+        delete cart[key];
       }
       saveCart();
-      refreshProductButton(productName, brand);
+      refreshProductCard(productName, brand);
       if (document.getElementById("cartModal").classList.contains("open")) {
         renderCartModal();
       }
     }
 
-    function refreshProductButton(productName, brand) {
-      const items = document.querySelectorAll(".product-item");
-      items.forEach(el => {
-        if (el.dataset.prod === productName) {
-          const qty = cart[productName]?.qty || 0;
-          const safeProd = productName.replace(/'/g, "\\'");
-          const safeBrand = brand.replace(/'/g, "\\'");
-          el.classList.toggle("in-cart", qty > 0);
-          const actionArea = el.querySelector(".btn-add, .qty-control");
-          if (actionArea) {
-            actionArea.outerHTML = qty === 0
-              ? `<button class="btn-add" onclick="updateCart('${safeProd}', '${safeBrand}', 1)">+ Agregar</button>`
-              : `<div class="qty-control">
-                   <button class="qty-btn" onclick="updateCart('${safeProd}', '${safeBrand}', -1)">−</button>
-                   <span class="qty-val">${qty}</span>
-                   <button class="qty-btn" onclick="updateCart('${safeProd}', '${safeBrand}', 1)">+</button>
-                 </div>`;
-          }
-        }
-      });
-    }
-
     function updateCartBar() {
       const entries = Object.values(cart);
       const totalRefs = entries.length;
-      const totalUnits = entries.reduce((acc, item) => acc + item.qty, 0);
+      const totalRenglones = entries.reduce((acc, item) => acc + item.qty, 0);
 
-      document.getElementById("cartTotalUnits").textContent = totalUnits;
-      document.getElementById("cartSummaryText").textContent = totalUnits === 0
+      document.getElementById("cartTotalUnits").textContent = totalRenglones;
+      document.getElementById("cartSummaryText").textContent = totalRefs === 0
         ? "Tu pedido está vacío"
-        : `${totalRefs} ref. · ${totalUnits} unid. seleccionadas`;
+        : `${totalRefs} ${totalRefs === 1 ? "ítem" : "ítems"} · ${totalRenglones} cant. en pedido`;
     }
 
     function renderCartModal() {
       const listEl = document.getElementById("cartItemsList");
       const formEl = document.getElementById("clientFormSection");
       const footerEl = document.getElementById("modalFooter");
-      const entries = Object.entries(cart);
+      const entries = Object.values(cart);
 
       if (entries.length === 0) {
-        listEl.innerHTML = `<div class="empty-cart-msg">Aún no has agregado productos a tu pedido.<br>Explora el portafolio y toca <strong>+ Agregar</strong> en los productos que necesites.</div>`;
+        listEl.innerHTML = `<div class="empty-cart-msg">Aún no has agregado productos a tu pedido.<br>Elige el formato (<strong>Unid.</strong>, <strong>Caja</strong> o <strong>Paca</strong>) y toca <strong>+ Agregar</strong>.</div>`;
         formEl.style.display = "none";
         footerEl.style.display = "none";
         return;
@@ -1668,28 +1753,30 @@
       formEl.style.display = "flex";
       footerEl.style.display = "flex";
 
-      listEl.innerHTML = entries.map(([name, info]) => {
-        const safeName = name.replace(/'/g, "\\'");
+      listEl.innerHTML = entries.map(info => {
+        const safeName = info.productName.replace(/'/g, "\\'");
         const safeBrand = info.brand.replace(/'/g, "\\'");
+        const safeUnit = info.unit.replace(/'/g, "\\'");
+        const unitText = formatUnitLabel(info.unit, info.qty);
         return `
           <div class="cart-item-row">
             <div class="cart-item-info">
-              <div class="cart-item-title">${name}</div>
-              <div class="cart-item-brand">Marca: ${info.brand}</div>
+              <div class="cart-item-title">${info.productName}</div>
+              <div class="cart-item-brand">Marca: ${info.brand} · Formato: <strong>${unitText}</strong></div>
             </div>
             <div class="qty-control">
-              <button class="qty-btn" onclick="updateCart('${safeName}', '${safeBrand}', -1)">−</button>
+              <button class="qty-btn" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', -1)">−</button>
               <span class="qty-val">${info.qty}</span>
-              <button class="qty-btn" onclick="updateCart('${safeName}', '${safeBrand}', 1)">+</button>
+              <button class="qty-btn" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', 1)">+</button>
             </div>
-            <button class="btn-remove" onclick="updateCart('${safeName}', '${safeBrand}', -${info.qty})">✕</button>
+            <button class="btn-remove" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', -${info.qty})">✕</button>
           </div>
         `;
       }).join("");
     }
 
     function sendOrderToWhatsApp() {
-      const entries = Object.entries(cart);
+      const entries = Object.values(cart);
       if (entries.length === 0) return;
 
       const clientName = document.getElementById("clientName").value.trim();
@@ -1701,7 +1788,7 @@
         return;
       }
 
-      let totalUnits = 0;
+      const totalsByFormat = {};
       let lines = [
         "*NUEVO PEDIDO - PORTAFOLIO UNILEVER*",
         "*Empresa:* UNIVENTAS",
@@ -1717,14 +1804,19 @@
       lines.push("-----------------------------------");
       lines.push("*DETALLE DEL PEDIDO:*");
 
-      entries.forEach(([name, info], idx) => {
-        totalUnits += info.qty;
-        lines.push(`${idx + 1}. *(${info.qty} und)* - ${name}`);
+      entries.forEach((info, idx) => {
+        const unitLabel = formatUnitLabel(info.unit, info.qty);
+        totalsByFormat[unitLabel] = (totalsByFormat[unitLabel] || 0) + info.qty;
+        lines.push(`${idx + 1}. *(${info.qty} ${unitLabel})* - ${info.productName}`);
       });
 
+      const resumenFormatos = Object.entries(totalsByFormat)
+        .map(([label, sum]) => `${sum} ${label}`)
+        .join(" | ");
+
       lines.push("-----------------------------------");
-      lines.push(`*Total Referencias:* ${entries.length}`);
-      lines.push(`*Total Unidades:* ${totalUnits}`);
+      lines.push(`*Total Ítems:* ${entries.length}`);
+      lines.push(`*Cantidades por formato:* ${resumenFormatos}`);
 
       const message = encodeURIComponent(lines.join("\n"));
       const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
