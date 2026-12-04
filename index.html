@@ -14,6 +14,8 @@
       --texto: #142033;
       --suave: #56657a;
       --verde: #15803d;
+      --amarillo: #eab308;
+      --amarillo-oscuro: #854d0e;
       --fondo: #f5f7fb;
       --blanco: #ffffff;
     }
@@ -124,10 +126,13 @@
     }
     .btn-agregar {
       background: var(--azul); color: var(--blanco); border: none; border-radius: 9px;
-      padding: 0 12px; height: 34px; font-weight: 700; font-size: 12.5px; cursor: pointer; white-space: nowrap;
-      transition: background-color 0.15s ease;
+      padding: 0 14px; height: 34px; font-weight: 700; font-size: 12.5px; cursor: pointer; white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
-    .btn-agregar.seleccionado,
+    .btn-agregar.seleccionado {
+      background: var(--amarillo);
+      color: var(--amarillo-oscuro);
+    }
     .btn-agregar.agregado {
       background: var(--verde);
       color: var(--blanco);
@@ -263,6 +268,10 @@
     const EMBALAJES_DETERGENTES = ["Paca", "Caja", "Display", "Unid."];
 
     const PAGINAS_CATALOGO = [
+      {
+        pag: 1, marca: "Portafolio", tituloPagina: "Portada Portafolio Unilever · Univentas del Caquetá",
+        productos: []
+      },
       {
         pag: 2, marca: "Fruco", tituloPagina: "Salsa de Tomate y Mayonesa Fruco",
         productos: [
@@ -788,7 +797,7 @@
         productos: [
           { id: "p70-1", nombre: "Suavizante Aromatel 900ml Floral", detalle: "Presentación 900ml", embalajes: EMBALAJES_DETERGENTES },
           { id: "p70-2", nombre: "Suavizante Aromatel 900ml Frambuesa y Flor de Cerezo", detalle: "Presentación 900ml", embalajes: EMBALAJES_DETERGENTES },
-          { id: "p70-3", nombre: "Suavizante Aromatel 900ml Manzana y Gardenia", detalle: "Presentación 900ml", embalajes: EMBALAJES_DETERGENTES }
+          { id: "p70-3", nombre: "Suavizante Aromatel 900ml Manzana y Gardenia", detalle: "Presentación 900ml", embalajes: EMBALAJES_GENERALES }
         ]
       },
       {
@@ -888,6 +897,7 @@
     let marcaActiva = "Todas";
     let textoBusqueda = "";
     let pedido = [];
+    const productosAgregadosIds = new Set();
     let pdfDoc = null;
     let errorPdf = false;
     const cacheMiniaturas = new Map();
@@ -1027,6 +1037,31 @@
       });
     }
 
+    function refrescarBotonProducto(prodId, inp, btnAdd) {
+      const cantSeleccionada = Math.max(0, parseInt(inp.value, 10) || 0);
+      const yaAgregado = productosAgregadosIds.has(prodId);
+
+      btnAdd.classList.remove("seleccionado", "agregado");
+      if (yaAgregado) {
+        btnAdd.classList.add("agregado");
+        btnAdd.textContent = "listo";
+      } else if (cantSeleccionada > 0) {
+        btnAdd.classList.add("seleccionado");
+        btnAdd.textContent = "+ Agregar";
+      } else {
+        btnAdd.textContent = "+ Agregar";
+      }
+    }
+
+    function refrescarTodosLosBotones() {
+      document.querySelectorAll(".ref-fila[id^='ref-']").forEach(fila => {
+        const prodId = fila.id.replace("ref-", "");
+        const inp = fila.querySelector(".input-cant");
+        const btnAdd = fila.querySelector(".btn-agregar");
+        if (inp && btnAdd) refrescarBotonProducto(prodId, inp, btnAdd);
+      });
+    }
+
     function renderPaginas() {
       const q = textoBusqueda.trim().toLowerCase();
       const paginasFiltradas = PAGINAS_CATALOGO.map(pagObj => {
@@ -1034,7 +1069,7 @@
         if (!coincideMarca) return null;
         if (!q) return pagObj;
 
-        const coincidePag = `${pagObj.marca} ${pagObj.tituloPagina} pág ${pagObj.pag} pag ${pagObj.pag}`.toLowerCase().includes(q);
+        const coincidePag = `${pagObj.marca} ${pagObj.tituloPagina} pág ${pagObj.pag} pag ${pagObj.pag} portada logo`.toLowerCase().includes(q);
         const prodsCoincidentes = pagObj.productos.filter(pr =>
           `${pr.nombre} ${pr.detalle} ${pagObj.marca}`.toLowerCase().includes(q)
         );
@@ -1058,24 +1093,34 @@
           ? `<img src="${cachedUrl}" alt="Página ${pagObj.pag} del catálogo" loading="lazy" />`
           : `<div class="foto-estado">Cargando imagen de la página ${pagObj.pag}...</div>`;
 
-        const filasProductos = pagObj.productos.map(pr => {
-          const opcionesEmb = pr.embalajes.map(e => `<option value="${e}">${e}</option>`).join("");
-          return `
-            <div class="ref-fila" id="ref-${pr.id}">
-              <div class="ref-nombre">${pr.nombre}</div>
-              <div class="ref-det">${pr.detalle}</div>
-              <div class="ref-controles">
-                <select class="embalaje" aria-label="Formato de ${pr.nombre}">${opcionesEmb}</select>
-                <div class="cant-box">
-                  <button type="button" class="btn-menos">−</button>
-                  <input type="number" class="input-cant" min="0" value="0" />
-                  <button type="button" class="btn-mas">+</button>
-                </div>
-                <button type="button" class="btn-agregar">+ Agregar</button>
-              </div>
-            </div>
-          `;
-        }).join("");
+        const bloqueReferencias = pagObj.productos.length
+          ? `
+            <div class="subtitulo-refs">Referencias de esta página (${pagObj.productos.length}):</div>
+            <div class="refs-lista">${
+              pagObj.productos.map(pr => {
+                const opcionesEmb = pr.embalajes.map(e => `<option value="${e}">${e}</option>`).join("");
+                const yaAgregado = productosAgregadosIds.has(pr.id);
+                const textoBtn = yaAgregado ? "listo" : "+ Agregar";
+                const claseBtn = yaAgregado ? "btn-agregar agregado" : "btn-agregar";
+                return `
+                  <div class="ref-fila" id="ref-${pr.id}">
+                    <div class="ref-nombre">${pr.nombre}</div>
+                    <div class="ref-det">${pr.detalle}</div>
+                    <div class="ref-controles">
+                      <select class="embalaje" aria-label="Formato de ${pr.nombre}">${opcionesEmb}</select>
+                      <div class="cant-box">
+                        <button type="button" class="btn-menos">−</button>
+                        <input type="number" class="input-cant" min="0" value="0" />
+                        <button type="button" class="btn-mas">+</button>
+                      </div>
+                      <button type="button" class="${claseBtn}">${textoBtn}</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")
+            }</div>
+          `
+          : `<p class="ref-det">Portada principal del portafolio con logo. Toca la imagen para verla en grande.</p>`;
 
         return `
           <article class="tarjeta-pagina" id="pag-card-${pagObj.pag}">
@@ -1086,8 +1131,7 @@
             <div class="foto-pagina-completa" data-pag="${pagObj.pag}" title="Toca para ver más grande">
               ${contenidoFoto}
             </div>
-            <div class="subtitulo-refs">Referencias de esta página (${pagObj.productos.length}):</div>
-            <div class="refs-lista">${filasProductos}</div>
+            ${bloqueReferencias}
           </article>
         `;
       }).join("");
@@ -1111,25 +1155,21 @@
           const sel = fila.querySelector(".embalaje");
           const btnAdd = fila.querySelector(".btn-agregar");
 
-          const sincronizarEstadoCantidad = () => {
-            const valorActual = Math.max(0, parseInt(inp.value, 10) || 0);
-            if (valorActual > 0) {
-              btnAdd.classList.add("seleccionado");
-            } else {
-              btnAdd.classList.remove("seleccionado");
-            }
-          };
-
-          inp.addEventListener("input", sincronizarEstadoCantidad);
+          inp.addEventListener("input", () => {
+            productosAgregadosIds.delete(pr.id);
+            refrescarBotonProducto(pr.id, inp, btnAdd);
+          });
 
           fila.querySelector(".btn-menos").addEventListener("click", () => {
             inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) - 1);
-            sincronizarEstadoCantidad();
+            productosAgregadosIds.delete(pr.id);
+            refrescarBotonProducto(pr.id, inp, btnAdd);
           });
 
           fila.querySelector(".btn-mas").addEventListener("click", () => {
             inp.value = (parseInt(inp.value, 10) || 0) + 1;
-            sincronizarEstadoCantidad();
+            productosAgregadosIds.delete(pr.id);
+            refrescarBotonProducto(pr.id, inp, btnAdd);
           });
 
           btnAdd.addEventListener("click", () => {
@@ -1139,13 +1179,8 @@
               inp.value = "1";
             }
             agregarAlPedido(pagObj.marca, pr, sel.value, cant);
-            btnAdd.classList.add("seleccionado", "agregado");
-            btnAdd.textContent = "Listo ✓";
-            setTimeout(() => {
-              btnAdd.classList.remove("agregado");
-              btnAdd.textContent = "+ Agregar";
-              sincronizarEstadoCantidad();
-            }, 800);
+            productosAgregadosIds.add(pr.id);
+            refrescarBotonProducto(pr.id, inp, btnAdd);
           });
         });
       });
@@ -1240,9 +1275,14 @@
 
       elItemsPedido.querySelectorAll(".btn-quitar").forEach(btn => {
         btn.addEventListener("click", () => {
+          const eliminado = pedido[parseInt(btn.dataset.idx, 10)];
           pedido.splice(parseInt(btn.dataset.idx, 10), 1);
+          if (eliminado && !pedido.some(p => p.id === eliminado.id)) {
+            productosAgregadosIds.delete(eliminado.id);
+          }
           actualizarBarra();
           renderModalPedido();
+          refrescarTodosLosBotones();
         });
       });
 
@@ -1265,8 +1305,10 @@
     document.getElementById("btn-cerrar-zoom").addEventListener("click", () => elModalImagen.classList.remove("abierto"));
     document.getElementById("btn-limpiar").addEventListener("click", () => {
       pedido = [];
+      productosAgregadosIds.clear();
       actualizarBarra();
       renderModalPedido();
+      refrescarTodosLosBotones();
     });
 
     renderMarcas();
