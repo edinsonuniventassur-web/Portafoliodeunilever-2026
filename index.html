@@ -61,11 +61,15 @@
     }
     .marcas::-webkit-scrollbar { display: none; }
     .chip {
-      border: 1px solid var(--borde); background: var(--blanco); color: var(--texto);
+      border: 1px solid transparent; background: var(--blanco); color: var(--texto);
       padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
-      white-space: nowrap; cursor: pointer;
+      white-space: nowrap; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.15s ease;
     }
-    .chip.activa { background: var(--azul); color: var(--blanco); border-color: var(--azul); }
+    .chip:active { transform: scale(0.97); }
+    .chip.activa {
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      outline: 2px solid var(--azul-oscuro);
+    }
 
     .contador-info { font-size: 12px; color: var(--suave); padding: 4px 2px 6px; display: flex; justify-content: space-between; }
 
@@ -121,8 +125,13 @@
     .btn-agregar {
       background: var(--azul); color: var(--blanco); border: none; border-radius: 9px;
       padding: 0 12px; height: 34px; font-weight: 700; font-size: 12.5px; cursor: pointer; white-space: nowrap;
+      transition: background-color 0.15s ease;
     }
-    .btn-agregar.agregado { background: var(--verde); }
+    .btn-agregar.seleccionado,
+    .btn-agregar.agregado {
+      background: var(--verde);
+      color: var(--blanco);
+    }
 
     .barra-pedido {
       position: fixed; bottom: 0; left: 0; right: 0;
@@ -847,6 +856,35 @@
     ];
 
     const MARCAS = ["Todas", ...new Set(PAGINAS_CATALOGO.map(p => p.marca))];
+    const PALETA_MARCAS = [
+      { bg: "#fee2e2", texto: "#991b1b", borde: "#fca5a5" },
+      { bg: "#ffedd5", texto: "#9a3412", borde: "#fdba74" },
+      { bg: "#fef3c7", texto: "#92400e", borde: "#fcd34d" },
+      { bg: "#dcfce7", texto: "#166534", borde: "#86efac" },
+      { bg: "#d1fae5", texto: "#065f46", borde: "#6ee7b7" },
+      { bg: "#cffafe", texto: "#155e75", borde: "#67e8f9" },
+      { bg: "#dbeafe", texto: "#1e40af", borde: "#93c5fd" },
+      { bg: "#e0e7ff", texto: "#3730a3", borde: "#a5b4fc" },
+      { bg: "#f3e8ff", texto: "#6b21a8", borde: "#d8b4fe" },
+      { bg: "#fce7f3", texto: "#9d174d", borde: "#f9a8d4" },
+      { bg: "#fae8ff", texto: "#86198f", borde: "#f0abfc" },
+      { bg: "#ecfccb", texto: "#3f6212", borde: "#bef264" }
+    ];
+
+    function asignarColoresAleatorios(marcas) {
+      const mezclada = [...PALETA_MARCAS].sort(() => Math.random() - 0.5);
+      const mapa = new Map();
+      marcas.forEach((m, idx) => {
+        if (m === "Todas") {
+          mapa.set(m, { bg: "#0033a0", texto: "#ffffff", borde: "#0033a0" });
+        } else {
+          mapa.set(m, mezclada[idx % mezclada.length]);
+        }
+      });
+      return mapa;
+    }
+
+    const COLORES_MARCA = asignarColoresAleatorios(MARCAS);
     let marcaActiva = "Todas";
     let textoBusqueda = "";
     let pedido = [];
@@ -966,9 +1004,20 @@
     }
 
     function renderMarcas() {
-      elMarcas.innerHTML = MARCAS.map(m =>
-        `<button class="chip ${m === marcaActiva ? "activa" : ""}" data-marca="${m}">${m}</button>`
-      ).join("");
+      elMarcas.innerHTML = MARCAS.map(m => {
+        const estiloColor = COLORES_MARCA.get(m) || { bg: "#eef4ff", texto: "#0033a0", borde: "#dce5f2" };
+        const esActiva = m === marcaActiva;
+        const fondo = esActiva && m !== "Todas" ? estiloColor.texto : estiloColor.bg;
+        const colorTexto = esActiva && m !== "Todas" ? "#ffffff" : estiloColor.texto;
+        return `
+          <button
+            class="chip ${esActiva ? "activa" : ""}"
+            data-marca="${m}"
+            style="background:${fondo};color:${colorTexto};border-color:${estiloColor.borde};"
+          >${m}</button>
+        `;
+      }).join("");
+
       elMarcas.querySelectorAll(".chip").forEach(btn => {
         btn.addEventListener("click", () => {
           marcaActiva = btn.dataset.marca;
@@ -1019,7 +1068,7 @@
                 <select class="embalaje" aria-label="Formato de ${pr.nombre}">${opcionesEmb}</select>
                 <div class="cant-box">
                   <button type="button" class="btn-menos">−</button>
-                  <input type="number" class="input-cant" min="1" value="1" />
+                  <input type="number" class="input-cant" min="0" value="0" />
                   <button type="button" class="btn-mas">+</button>
                 </div>
                 <button type="button" class="btn-agregar">+ Agregar</button>
@@ -1062,20 +1111,40 @@
           const sel = fila.querySelector(".embalaje");
           const btnAdd = fila.querySelector(".btn-agregar");
 
+          const sincronizarEstadoCantidad = () => {
+            const valorActual = Math.max(0, parseInt(inp.value, 10) || 0);
+            if (valorActual > 0) {
+              btnAdd.classList.add("seleccionado");
+            } else {
+              btnAdd.classList.remove("seleccionado");
+            }
+          };
+
+          inp.addEventListener("input", sincronizarEstadoCantidad);
+
           fila.querySelector(".btn-menos").addEventListener("click", () => {
-            inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
+            inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) - 1);
+            sincronizarEstadoCantidad();
           });
+
           fila.querySelector(".btn-mas").addEventListener("click", () => {
-            inp.value = (parseInt(inp.value, 10) || 1) + 1;
+            inp.value = (parseInt(inp.value, 10) || 0) + 1;
+            sincronizarEstadoCantidad();
           });
+
           btnAdd.addEventListener("click", () => {
-            const cant = Math.max(1, parseInt(inp.value, 10) || 1);
-            agregarAlPedido(pagObj.pag, pagObj.marca, pr, sel.value, cant);
+            let cant = Math.max(0, parseInt(inp.value, 10) || 0);
+            if (cant === 0) {
+              cant = 1;
+              inp.value = "1";
+            }
+            agregarAlPedido(pagObj.marca, pr, sel.value, cant);
+            btnAdd.classList.add("seleccionado", "agregado");
             btnAdd.textContent = "Listo ✓";
-            btnAdd.classList.add("agregado");
             setTimeout(() => {
-              btnAdd.textContent = "+ Agregar";
               btnAdd.classList.remove("agregado");
+              btnAdd.textContent = "+ Agregar";
+              sincronizarEstadoCantidad();
             }, 800);
           });
         });
@@ -1084,14 +1153,13 @@
       encolarCajasVisibles();
     }
 
-    function agregarAlPedido(pag, marca, prod, embalaje, cantidad) {
+    function agregarAlPedido(marca, prod, embalaje, cantidad) {
       const idx = pedido.findIndex(item => item.id === prod.id && item.embalaje === embalaje);
       if (idx >= 0) {
         pedido[idx].cantidad += cantidad;
       } else {
         pedido.push({
           id: prod.id,
-          pag,
           marca,
           nombre: prod.nombre,
           detalle: prod.detalle,
@@ -1133,7 +1201,7 @@
 
       lote.forEach((item, idx) => {
         const numGlobal = indiceLote * LIMITE_POR_ENVIO + idx + 1;
-        texto += `${numGlobal}. [Pág.${item.pag} · ${item.marca}] ${item.nombre} — *${item.cantidad} ${item.embalaje}*\n`;
+        texto += `${numGlobal}. *${item.cantidad} ${item.embalaje}* — ${item.nombre}\n`;
       });
 
       return texto;
@@ -1164,7 +1232,7 @@
         <div class="item-pedido">
           <div>
             <strong>${i + 1}. ${item.nombre}</strong> <span class="marca-badge">${item.marca}</span><br/>
-            <span class="ref-det">Pág. ${item.pag} · <strong>${item.cantidad} ${item.embalaje}</strong></span>
+            <span class="ref-det"><strong>${item.cantidad} ${item.embalaje}</strong></span>
           </div>
           <button type="button" class="btn-quitar" data-idx="${i}">Quitar</button>
         </div>
