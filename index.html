@@ -84,13 +84,13 @@
     .foto-pagina-completa {
       width: 100%; border-radius: 12px; border: 1px solid var(--borde);
       background: #ffffff; overflow: hidden; display: grid; place-items: center;
-      cursor: pointer; min-height: 150px;
+      cursor: pointer; min-height: 160px;
     }
     .foto-pagina-completa img {
       width: 100%; height: auto; max-height: none; object-fit: contain; display: block;
     }
-    .foto-placeholder {
-      font-size: 12px; font-weight: 800; color: var(--azul); text-align: center; padding: 24px 12px; line-height: 1.35;
+    .foto-estado {
+      font-size: 12px; font-weight: 700; color: var(--suave); text-align: center; padding: 24px 12px; line-height: 1.4;
     }
 
     .subtitulo-refs {
@@ -103,13 +103,12 @@
       border: 1px solid #e6edf7; background: #fafcff; border-radius: 12px;
       padding: 10px; display: flex; flex-direction: column; gap: 8px;
     }
-    .ref-info { display: flex; flex-direction: column; gap: 2px; }
     .ref-nombre { font-size: 13.5px; font-weight: 700; color: var(--texto); line-height: 1.3; }
     .ref-det { font-size: 12px; color: var(--suave); line-height: 1.3; }
 
     .ref-controles { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     select.embalaje {
-      flex: 1; min-width: 96px; padding: 8px 9px; border-radius: 9px; border: 1px solid var(--borde);
+      flex: 1; min-width: 92px; padding: 8px 9px; border-radius: 9px; border: 1px solid var(--borde);
       background: var(--blanco); font-size: 12.5px; font-weight: 600; color: var(--texto);
     }
     .cant-box { display: flex; align-items: center; border: 1px solid var(--borde); border-radius: 9px; overflow: hidden; background: var(--blanco); }
@@ -246,9 +245,13 @@
   <script>
     const WHATSAPP_NUMERO = "573228103836";
     const LIMITE_POR_ENVIO = 100;
-    const ARCHIVO_PDF = "./CATALOGO UNILEVER DIC 2026.pdf";
-    const EMBALAJES_GENERALES = ["Unidad", "Caja", "Display", "Paca"];
-    const EMBALAJES_DETERGENTES = ["Paca", "Caja", "Display", "Unidad"];
+    const CANDIDATOS_PDF = [
+      encodeURI("./CATALOGO UNILEVER DIC 2026.pdf"),
+      "./catalogo.pdf",
+      "./CATALOGO.pdf"
+    ];
+    const EMBALAJES_GENERALES = ["Unid.", "Caja", "Display", "Paca"];
+    const EMBALAJES_DETERGENTES = ["Paca", "Caja", "Display", "Unid."];
 
     const PAGINAS_CATALOGO = [
       {
@@ -274,10 +277,10 @@
       {
         pag: 4, marca: "Fruco", tituloPagina: "Fruco Cajas Sachets 12x80g (960g)",
         productos: [
-          { id: "p4-1", nombre: "Salsa de Tomate Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-          { id: "p4-2", nombre: "Salsa con Mostaza Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-          { id: "p4-3", nombre: "Salsa BBQ Ahumada Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-          { id: "p4-4", nombre: "Salsa Rosada Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unidad", "Paca"] }
+          { id: "p4-1", nombre: "Salsa de Tomate Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p4-2", nombre: "Salsa con Mostaza Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p4-3", nombre: "Salsa BBQ Ahumada Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p4-4", nombre: "Salsa Rosada Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
         ]
       },
       {
@@ -334,10 +337,10 @@
       {
         pag: 10, marca: "Maizena", tituloPagina: "Colada Maizena 28g y Ristra Surtida",
         productos: [
-          { id: "p10-1", nombre: "Colada Maizena Fresa Display 18x28g", detalle: "Display 18 sobres x 28g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-          { id: "p10-2", nombre: "Colada Maizena Vainilla Display 18x28g", detalle: "Display 18 sobres x 28g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-          { id: "p10-3", nombre: "Colada Maizena Arequipe Display 18x28g", detalle: "Display 18 sobres x 28g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-          { id: "p10-4", nombre: "Colada Maizena Ristra Surtida 18x28g", detalle: "18 sobres x 28g", embalajes: ["Display", "Caja", "Unidad", "Paca"] }
+          { id: "p10-1", nombre: "Colada Maizena Fresa Display 18x28g", detalle: "Display 18 sobres x 28g", embalajes: ["Display", "Caja", "Unid.", "Paca"] },
+          { id: "p10-2", nombre: "Colada Maizena Vainilla Display 18x28g", detalle: "Display 18 sobres x 28g", embalajes: ["Display", "Caja", "Unid.", "Paca"] },
+          { id: "p10-3", nombre: "Colada Maizena Arequipe Display 18x28g", detalle: "Display 18 sobres x 28g", embalajes: ["Display", "Caja", "Unid.", "Paca"] },
+          { id: "p10-4", nombre: "Colada Maizena Ristra Surtida 18x28g", detalle: "18 sobres x 28g", embalajes: ["Display", "Caja", "Unid.", "Paca"] }
         ]
       },
       {
@@ -411,7 +414,7 @@
         pag: 18, marca: "Dove", tituloPagina: "Dove Mini Rollón 30ml y Crema Dermoaclarant",
         productos: [
           { id: "p18-1", nombre: "Dove Mini Rollón Original / Men Clean Comfort 30ml", detalle: "Presentación 30ml", embalajes: EMBALAJES_GENERALES },
-          { id: "p18-2", nombre: "Dove Desodorante en Crema Dermoaclarant", detalle: "Caja dispensadora 10x8.5g y Sachet 8.5g", embalajes: ["Display", "Caja", "Unidad", "Paca"] }
+          { id: "p18-2", nombre: "Dove Desodorante en Crema Dermoaclarant", detalle: "Caja dispensadora 10x8.5g y Sachet 8.5g", embalajes: ["Display", "Caja", "Unid.", "Paca"] }
         ]
       },
       {
@@ -459,28 +462,28 @@
       {
         pag: 25, marca: "Dove", tituloPagina: "Dove Sobres Capilares Bio-Protein / Hair Therapy",
         productos: [
-          { id: "p25-1", nombre: "Dove Sobre Shampoo / Acondicionador Aminoácido o Hialuron 18ml", detalle: "Presentación 18ml", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-          { id: "p25-2", nombre: "Dove Sobre Anticaspa 2en1 15ml y Tratamiento 22ml", detalle: "Presentaciones 15ml y 22ml", embalajes: ["Display", "Caja", "Unidad", "Paca"] }
+          { id: "p25-1", nombre: "Dove Sobre Shampoo / Acondicionador Aminoácido o Hialuron 18ml", detalle: "Presentación 18ml", embalajes: ["Display", "Caja", "Unid.", "Paca"] },
+          { id: "p25-2", nombre: "Dove Sobre Anticaspa 2en1 15ml y Tratamiento 22ml", detalle: "Presentaciones 15ml y 22ml", embalajes: ["Display", "Caja", "Unid.", "Paca"] }
         ]
       },
       {
         pag: 26, marca: "Dove", tituloPagina: "Dove Shampoo Reconstrucción Aminoácido 190ml",
         productos: [
-          { id: "p26-1", nombre: "Dove Shampoo Reconstrucción Aminoácido 190ml", detalle: "Tecnología Bio-Protein", embalajes: ["Caja", "Unidad", "Display", "Paca"] }
+          { id: "p26-1", nombre: "Dove Shampoo Reconstrucción Aminoácido 190ml", detalle: "Tecnología Bio-Protein", embalajes: ["Caja", "Unid.", "Display", "Paca"] }
         ]
       },
       {
         pag: 27, marca: "Dove", tituloPagina: "Dove Línea Shampoos 370ml / 350ml",
         productos: [
-          { id: "p27-1", nombre: "Dove Shampoo Dermacare Scalp / Coco / Hialuron-VIT", detalle: "370ml / 350ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-          { id: "p27-2", nombre: "Dove Shampoo Reconstrucción Aminoácido / Tri-Óleos / Bond Repair", detalle: "370ml / 350ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] }
+          { id: "p27-1", nombre: "Dove Shampoo Dermacare Scalp / Coco / Hialuron-VIT", detalle: "370ml / 350ml", embalajes: ["Caja", "Unid.", "Display", "Paca"] },
+          { id: "p27-2", nombre: "Dove Shampoo Reconstrucción Aminoácido / Tri-Óleos / Bond Repair", detalle: "370ml / 350ml", embalajes: ["Caja", "Unid.", "Display", "Paca"] }
         ]
       },
       {
         pag: 28, marca: "Dove", tituloPagina: "Dove Línea Acondicionadores",
         productos: [
-          { id: "p28-1", nombre: "Dove Acondicionador Largos Fortalecidos 400ml / Bond Repair 250ml", detalle: "Cuidado capilar", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-          { id: "p28-2", nombre: "Dove Acondicionador Coco / Tri-Óleos / Hialuron / Aminoácido 370ml", detalle: "Presentación 370ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] }
+          { id: "p28-1", nombre: "Dove Acondicionador Largos Fortalecidos 400ml / Bond Repair 250ml", detalle: "Cuidado capilar", embalajes: ["Caja", "Unid.", "Display", "Paca"] },
+          { id: "p28-2", nombre: "Dove Acondicionador Coco / Tri-Óleos / Hialuron / Aminoácido 370ml", detalle: "Presentación 370ml", embalajes: ["Caja", "Unid.", "Display", "Paca"] }
         ]
       },
       {
@@ -570,36 +573,36 @@
       {
         pag: 41, marca: "Savital", tituloPagina: "Savital Doypack 100ml, 95ml y Acondicionador 100ml",
         productos: [
-          { id: "p41-1", nombre: "Savital Doypack Shampoo 100ml / 95ml Variedades", detalle: "Jojoba/Argán, Aminoácidos, Multivitaminas, Romero, Hialurónico, Herbal", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-          { id: "p41-2", nombre: "Savital Doypack Acondicionador 100ml Variedades", detalle: "Presentación 100ml", embalajes: ["Caja", "Display", "Unidad", "Paca"] }
+          { id: "p41-1", nombre: "Savital Doypack Shampoo 100ml / 95ml Variedades", detalle: "Jojoba/Argán, Aminoácidos, Multivitaminas, Romero, Hialurónico, Herbal", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p41-2", nombre: "Savital Doypack Acondicionador 100ml Variedades", detalle: "Presentación 100ml", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
         ]
       },
       {
         pag: 42, marca: "Savital", tituloPagina: "Savital Doypack 350ml y Displays 20x25ml / 12x33ml",
         productos: [
-          { id: "p42-1", nombre: "Savital Doypack 350ml (12 und/caja)", detalle: "Presentación 350ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-          { id: "p42-2", nombre: "Savital Sobres 20x25ml y Tratamiento 12x33ml", detalle: "Display sobres", embalajes: ["Display", "Caja", "Unidad", "Paca"] }
+          { id: "p42-1", nombre: "Savital Doypack 350ml (12 und/caja)", detalle: "Presentación 350ml", embalajes: ["Caja", "Unid.", "Display", "Paca"] },
+          { id: "p42-2", nombre: "Savital Sobres 20x25ml y Tratamiento 12x33ml", detalle: "Display sobres", embalajes: ["Display", "Caja", "Unid.", "Paca"] }
         ]
       },
       {
         pag: 43, marca: "Sedal", tituloPagina: "Sedal Toque de Seda Amino-Silk Complex",
         productos: [
-          { id: "p43-1", nombre: "Sedal Toque de Seda Shampoo 340ml", detalle: "Presentación 340ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-          { id: "p43-2", nombre: "Sedal Toque de Seda Acondicionador 250ml / Crema Peinar 300ml", detalle: "Presentaciones 250ml y 300ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] }
+          { id: "p43-1", nombre: "Sedal Toque de Seda Shampoo 340ml", detalle: "Presentación 340ml", embalajes: ["Caja", "Unid.", "Display", "Paca"] },
+          { id: "p43-2", nombre: "Sedal Toque de Seda Acondicionador 250ml / Crema Peinar 300ml", detalle: "Presentaciones 250ml y 300ml", embalajes: ["Caja", "Unid.", "Display", "Paca"] }
         ]
       },
       {
         pag: 44, marca: "Sedal", tituloPagina: "Sedal Brillo Ceramidas y Rizos Definidos",
         productos: [
-          { id: "p44-1", nombre: "Sedal Brillo Ceramidas Shampoo / Acond / Crema Peinar", detalle: "12 und/caja", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-          { id: "p44-2", nombre: "Sedal Rizos Definidos Shampoo / Acond / Crema Peinar", detalle: "12 und/caja", embalajes: ["Caja", "Unidad", "Display", "Paca"] }
+          { id: "p44-1", nombre: "Sedal Brillo Ceramidas Shampoo / Acond / Crema Peinar", detalle: "12 und/caja", embalajes: ["Caja", "Unid.", "Display", "Paca"] },
+          { id: "p44-2", nombre: "Sedal Rizos Definidos Shampoo / Acond / Crema Peinar", detalle: "12 und/caja", embalajes: ["Caja", "Unid.", "Display", "Paca"] }
         ]
       },
       {
         pag: 45, marca: "Sedal", tituloPagina: "Sedal Luminous UV Glycol-Vita C",
         productos: [
-          { id: "p45-1", nombre: "Sedal Luminous UV Shampoo / Acondicionador", detalle: "12 und/caja", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-          { id: "p45-2", nombre: "Sedal Luminous UV Sérum / Crema Peinar / Mascarilla", detalle: "12 und/caja", embalajes: ["Caja", "Unidad", "Display", "Paca"] }
+          { id: "p45-1", nombre: "Sedal Luminous UV Shampoo / Acondicionador", detalle: "12 und/caja", embalajes: ["Caja", "Unid.", "Display", "Paca"] },
+          { id: "p45-2", nombre: "Sedal Luminous UV Sérum / Crema Peinar / Mascarilla", detalle: "12 und/caja", embalajes: ["Caja", "Unid.", "Display", "Paca"] }
         ]
       },
       {
@@ -612,50 +615,50 @@
       {
         pag: 47, marca: "Sedal", tituloPagina: "Sedal Sobres Shampoo Display 12 und",
         productos: [
-          { id: "p47-1", nombre: "Sedal Sobres Shampoo Toque de Seda 24ml / Luminous UV", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-          { id: "p47-2", nombre: "Sedal Sobres Shampoo Keratina 18ml / Ceramidas 18ml", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unidad", "Paca"] }
+          { id: "p47-1", nombre: "Sedal Sobres Shampoo Toque de Seda 24ml / Luminous UV", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unid.", "Paca"] },
+          { id: "p47-2", nombre: "Sedal Sobres Shampoo Keratina 18ml / Ceramidas 18ml", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unid.", "Paca"] }
         ]
       },
       {
         pag: 48, marca: "Sedal", tituloPagina: "Sedal Sobres Crema para Peinar Display 12 und",
         productos: [
-          { id: "p48-1", nombre: "Sedal Sobres Crema Peinar Toque de Seda / Luminous UV 18ml", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-          { id: "p48-2", nombre: "Sedal Sobres Crema Peinar Rizos Definidos 18ml", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unidad", "Paca"] }
+          { id: "p48-1", nombre: "Sedal Sobres Crema Peinar Toque de Seda / Luminous UV 18ml", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unid.", "Paca"] },
+          { id: "p48-2", nombre: "Sedal Sobres Crema Peinar Rizos Definidos 18ml", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unid.", "Paca"] }
         ]
       },
       {
         pag: 49, marca: "eGo", tituloPagina: "Gel eGo Extreme Max y Attraction / Essential",
         productos: [
-          { id: "p49-1", nombre: "Gel eGo Extreme Max Pote 110ml / 240ml / 500ml", detalle: "Presentaciones en pote", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-          { id: "p49-2", nombre: "Gel eGo Attraction / Essential y Sachet 15x25ml", detalle: "Pote y sachet", embalajes: ["Caja", "Display", "Unidad", "Paca"] }
+          { id: "p49-1", nombre: "Gel eGo Extreme Max Pote 110ml / 240ml / 500ml", detalle: "Presentaciones en pote", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p49-2", nombre: "Gel eGo Attraction / Essential y Sachet 15x25ml", detalle: "Pote y sachet", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
         ]
       },
       {
         pag: 50, marca: "eGo", tituloPagina: "Gel eGo Ultra Intense y Vitamin Care",
         productos: [
-          { id: "p50-1", nombre: "Gel eGo Ultra Intense 110ml / 240ml / 500ml / 2x240ml", detalle: "Presentaciones Ultra Intense", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-          { id: "p50-2", nombre: "Gel eGo Vitamin Care Pote y Sachet 15x25ml", detalle: "Presentaciones Vitamin Care", embalajes: ["Caja", "Display", "Unidad", "Paca"] }
+          { id: "p50-1", nombre: "Gel eGo Ultra Intense 110ml / 240ml / 500ml / 2x240ml", detalle: "Presentaciones Ultra Intense", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p50-2", nombre: "Gel eGo Vitamin Care Pote y Sachet 15x25ml", detalle: "Presentaciones Vitamin Care", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
         ]
       },
       {
         pag: 51, marca: "eGo", tituloPagina: "Cera Moldeadora, Crema y Shampoo eGo For Men",
         productos: [
-          { id: "p51-1", nombre: "Cera Moldeadora eGo Look Definido 60ml / 160ml / Ristra", detalle: "Cera capilar", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-          { id: "p51-2", nombre: "Crema para Peinar 24x18ml / 265ml y Shampoo eGo 230ml", detalle: "Black / Fusion", embalajes: ["Caja", "Display", "Unidad", "Paca"] }
+          { id: "p51-1", nombre: "Cera Moldeadora eGo Look Definido 60ml / 160ml / Ristra", detalle: "Cera capilar", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p51-2", nombre: "Crema para Peinar 24x18ml / 265ml y Shampoo eGo 230ml", detalle: "Black / Fusion", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
         ]
       },
       {
         pag: 52, marca: "Pond's", tituloPagina: "Pond's Rejuveness, Clarant B3 y Crema S",
         productos: [
-          { id: "p52-1", nombre: "Pond's Display 12 und (10x8.5g) Rejuveness / Clarant / Crema S", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-          { id: "p52-2", nombre: "Pond's Tarro 6 und (100g+50g) Rejuveness / Clarant / Crema S", detalle: "Pack tarro", embalajes: ["Caja", "Display", "Unidad", "Paca"] }
+          { id: "p52-1", nombre: "Pond's Display 12 und (10x8.5g) Rejuveness / Clarant / Crema S", detalle: "Display 12 und", embalajes: ["Display", "Caja", "Unid.", "Paca"] },
+          { id: "p52-2", nombre: "Pond's Tarro 6 und (100g+50g) Rejuveness / Clarant / Crema S", detalle: "Pack tarro", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
         ]
       },
       {
         pag: 53, marca: "Pond's", tituloPagina: "Pond's Facial Tubo y Tarro Básica",
         productos: [
-          { id: "p53-1", nombre: "Pond's Tubo 45g / 100g (Clarant, Rejuveness, Crema S, Bright)", detalle: "12 und/caja", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-          { id: "p53-2", nombre: "Pond's Tarro Facial 50g / 100g", detalle: "Línea facial", embalajes: ["Caja", "Display", "Unidad", "Paca"] }
+          { id: "p53-1", nombre: "Pond's Tubo 45g / 100g (Clarant, Rejuveness, Crema S, Bright)", detalle: "12 und/caja", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p53-2", nombre: "Pond's Tarro Facial 50g / 100g", detalle: "Línea facial", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
         ]
       },
       {
@@ -703,37 +706,37 @@
       {
         pag: 60, marca: "Vasenol", tituloPagina: "Vasenol y Dove Crema Corporal",
         productos: [
-          { id: "p60-1", nombre: "Vasenol Crema Corporal Recuperación Avanzada / Esencial 1L", detalle: "6 und/caja", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-          { id: "p60-2", nombre: "Vasenol Crema Corporal 400ml", detalle: "12 und/caja", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-          { id: "p60-3", nombre: "Dove Crema Corporal Body Love Intensiva 400ml / Esencial 200ml", detalle: "12 und/caja", embalajes: ["Caja", "Unidad", "Display", "Paca"] }
+          { id: "p60-1", nombre: "Vasenol Crema Corporal Recuperación Avanzada / Esencial 1L", detalle: "6 und/caja", embalajes: ["Caja", "Unid.", "Display", "Paca"] },
+          { id: "p60-2", nombre: "Vasenol Crema Corporal 400ml", detalle: "12 und/caja", embalajes: ["Caja", "Unid.", "Display", "Paca"] },
+          { id: "p60-3", nombre: "Dove Crema Corporal Body Love Intensiva 400ml / Esencial 200ml", detalle: "12 und/caja", embalajes: ["Caja", "Unid.", "Display", "Paca"] }
         ]
       },
       {
         pag: 61, marca: "Rexona", tituloPagina: "Jabón Rexona Antibacterial Barra",
         productos: [
-          { id: "p61-1", nombre: "Jabón Rexona Barra 3x110g (16 und/caja)", detalle: "Fresh / Avena / Bamboo / Limpieza Profunda", embalajes: ["Caja", "Paca", "Unidad", "Display"] },
-          { id: "p61-2", nombre: "Jabón Rexona Barra Mix 6x110g / 48 und/caja", detalle: "Barra antibacterial", embalajes: ["Caja", "Paca", "Unidad", "Display"] }
+          { id: "p61-1", nombre: "Jabón Rexona Barra 3x110g (16 und/caja)", detalle: "Fresh / Avena / Bamboo / Limpieza Profunda", embalajes: ["Caja", "Paca", "Unid.", "Display"] },
+          { id: "p61-2", nombre: "Jabón Rexona Barra Mix 6x110g / 48 und/caja", detalle: "Barra antibacterial", embalajes: ["Caja", "Paca", "Unid.", "Display"] }
         ]
       },
       {
         pag: 62, marca: "Dove", tituloPagina: "Jabón Dove Barra Humectante / Antibacterial",
         productos: [
-          { id: "p62-1", nombre: "Jabón Dove Barra 3x90g (16 und/caja)", detalle: "Original, Revigorizante, Coco y Jazmín, Cuidado Indulgente", embalajes: ["Caja", "Paca", "Unidad", "Display"] },
-          { id: "p62-2", nombre: "Jabón Dove Barra 48 und/caja y Mix 4x90g (12 und)", detalle: "Barra humectante", embalajes: ["Caja", "Paca", "Unidad", "Display"] }
+          { id: "p62-1", nombre: "Jabón Dove Barra 3x90g (16 und/caja)", detalle: "Original, Revigorizante, Coco y Jazmín, Cuidado Indulgente", embalajes: ["Caja", "Paca", "Unid.", "Display"] },
+          { id: "p62-2", nombre: "Jabón Dove Barra 48 und/caja y Mix 4x90g (12 und)", detalle: "Barra humectante", embalajes: ["Caja", "Paca", "Unid.", "Display"] }
         ]
       },
       {
         pag: 63, marca: "Dove", tituloPagina: "Baby Dove Jabón Barra y Líquido Hipoalergénico",
         productos: [
-          { id: "p63-1", nombre: "Baby Dove Jabón Barra 3x75g (16 und/caja)", detalle: "Humectación Enriquecida / Sensible", embalajes: ["Caja", "Paca", "Unidad", "Display"] },
-          { id: "p63-2", nombre: "Baby Dove Jabón Líquido 200ml (12 und/caja)", detalle: "Hipoalergénico", embalajes: ["Caja", "Paca", "Unidad", "Display"] }
+          { id: "p63-1", nombre: "Baby Dove Jabón Barra 3x75g (16 und/caja)", detalle: "Humectación Enriquecida / Sensible", embalajes: ["Caja", "Paca", "Unid.", "Display"] },
+          { id: "p63-2", nombre: "Baby Dove Jabón Líquido 200ml (12 und/caja)", detalle: "Hipoalergénico", embalajes: ["Caja", "Paca", "Unid.", "Display"] }
         ]
       },
       {
         pag: 64, marca: "Fortident", tituloPagina: "Crema Dental Fortident",
         productos: [
-          { id: "p64-1", nombre: "Crema Dental Fortident 76g (72 und/caja)", detalle: "Blanqueadora / Limpieza Profunda / Total Protect", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-          { id: "p64-2", nombre: "Crema Dental Fortident Econopack x3", detalle: "12 o 24 und/caja", embalajes: ["Caja", "Display", "Unidad", "Paca"] }
+          { id: "p64-1", nombre: "Crema Dental Fortident 76g (72 und/caja)", detalle: "Blanqueadora / Limpieza Profunda / Total Protect", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p64-2", nombre: "Crema Dental Fortident Econopack x3", detalle: "12 o 24 und/caja", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
         ]
       },
       {
@@ -848,7 +851,10 @@
     let textoBusqueda = "";
     let pedido = [];
     let pdfDoc = null;
+    let errorPdf = false;
     const cacheMiniaturas = new Map();
+    const colaRender = new Set();
+    let procesandoCola = false;
 
     const elMarcas = document.getElementById("marcas");
     const elLista = document.getElementById("lista-paginas");
@@ -862,15 +868,39 @@
     const elNombreCliente = document.getElementById("nombre-cliente");
     const elModalImagen = document.getElementById("modal-imagen");
 
-    if (window.pdfjsLib) {
+    async function cargarPdfDesdeCandidatos() {
+      if (!window.pdfjsLib) {
+        errorPdf = true;
+        actualizarEstadosSinPdf();
+        return;
+      }
       pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-      pdfjsLib.getDocument(ARCHIVO_PDF).promise.then(doc => {
-        pdfDoc = doc;
-        renderizarPaginasVisibles();
-      }).catch(() => {});
+
+      for (const ruta of CANDIDATOS_PDF) {
+        try {
+          const doc = await pdfjsLib.getDocument({ url: ruta, withCredentials: false }).promise;
+          pdfDoc = doc;
+          errorPdf = false;
+          encolarCajasVisibles();
+          return;
+        } catch (_) {
+          // Probar siguiente ruta candidata
+        }
+      }
+      errorPdf = true;
+      actualizarEstadosSinPdf();
     }
 
-    async function obtenerImagenPagina(numPag, escala = 0.75) {
+    function actualizarEstadosSinPdf() {
+      document.querySelectorAll(".foto-pagina-completa[data-pag]").forEach(caja => {
+        const pag = caja.dataset.pag;
+        if (!caja.querySelector("img")) {
+          caja.innerHTML = `<div class="foto-estado">Página ${pag} del catálogo<br/>Verifica que el archivo PDF esté en la carpeta del sitio</div>`;
+        }
+      });
+    }
+
+    async function obtenerImagenPagina(numPag, escala = 0.85) {
       const clave = `${numPag}_${escala}`;
       if (cacheMiniaturas.has(clave)) return cacheMiniaturas.get(clave);
       if (!pdfDoc || numPag < 1 || numPag > pdfDoc.numPages) return null;
@@ -878,11 +908,13 @@
         const page = await pdfDoc.getPage(numPag);
         const viewport = page.getViewport({ scale: escala });
         const canvas = document.createElement("canvas");
-        canvas.width = viewport.width;
-        canvas.height = viewport.height;
-        const ctx = canvas.getContext("2d");
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        const ctx = canvas.getContext("2d", { alpha: false });
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
         await page.render({ canvasContext: ctx, viewport: viewport }).promise;
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.88);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.86);
         cacheMiniaturas.set(clave, dataUrl);
         return dataUrl;
       } catch {
@@ -890,16 +922,47 @@
       }
     }
 
-    async function renderizarPaginasVisibles() {
-      if (!pdfDoc) return;
-      const cajas = document.querySelectorAll(".foto-pagina-completa[data-pag]");
-      for (const caja of cajas) {
-        const pag = parseInt(caja.dataset.pag, 10);
-        const url = await obtenerImagenPagina(pag, 0.75);
-        if (url && caja.isConnected) {
-          caja.innerHTML = `<img src="${url}" alt="Página ${pag} completa del catálogo" loading="lazy" />`;
+    async function procesarColaRender() {
+      if (procesandoCola || !pdfDoc) return;
+      procesandoCola = true;
+      while (colaRender.size > 0) {
+        const pag = colaRender.values().next().value;
+        colaRender.delete(pag);
+        const url = await obtenerImagenPagina(pag, 0.85);
+        if (url) {
+          document.querySelectorAll(`.foto-pagina-completa[data-pag="${pag}"]`).forEach(caja => {
+            caja.innerHTML = `<img src="${url}" alt="Página ${pag} completa del catálogo" loading="lazy" />`;
+          });
         }
       }
+      procesandoCola = false;
+    }
+
+    const observadorCajas = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const pag = parseInt(entry.target.dataset.pag, 10);
+          if (!cacheMiniaturas.has(`${pag}_0.85`) && pdfDoc) {
+            colaRender.add(pag);
+            procesarColaRender();
+          }
+        }
+      });
+    }, { rootMargin: "250px 0px" });
+
+    function encolarCajasVisibles() {
+      document.querySelectorAll(".foto-pagina-completa[data-pag]").forEach(caja => {
+        observadorCajas.observe(caja);
+        const pag = parseInt(caja.dataset.pag, 10);
+        if (cacheMiniaturas.has(`${pag}_0.85`)) {
+          caja.innerHTML = `<img src="${cacheMiniaturas.get(`${pag}_0.85`)}" alt="Página ${pag} completa del catálogo" loading="lazy" />`;
+        } else if (pdfDoc) {
+          colaRender.add(pag);
+        } else if (errorPdf) {
+          caja.innerHTML = `<div class="foto-estado">Página ${pag} del catálogo<br/>Verifica que el archivo PDF esté en la carpeta del sitio</div>`;
+        }
+      });
+      if (pdfDoc) procesarColaRender();
     }
 
     function renderMarcas() {
@@ -941,19 +1004,17 @@
       }
 
       elLista.innerHTML = paginasFiltradas.map(pagObj => {
-        const cachedUrl = cacheMiniaturas.get(`${pagObj.pag}_0.75`);
+        const cachedUrl = cacheMiniaturas.get(`${pagObj.pag}_0.85`);
         const contenidoFoto = cachedUrl
           ? `<img src="${cachedUrl}" alt="Página ${pagObj.pag} del catálogo" loading="lazy" />`
-          : `<div class="foto-placeholder">${pagObj.marca} · Página ${pagObj.pag}<br/>${pagObj.tituloPagina}</div>`;
+          : `<div class="foto-estado">Cargando imagen de la página ${pagObj.pag}...</div>`;
 
         const filasProductos = pagObj.productos.map(pr => {
           const opcionesEmb = pr.embalajes.map(e => `<option value="${e}">${e}</option>`).join("");
           return `
             <div class="ref-fila" id="ref-${pr.id}">
-              <div class="ref-info">
-                <div class="ref-nombre">${pr.nombre}</div>
-                <div class="ref-det">${pr.detalle}</div>
-              </div>
+              <div class="ref-nombre">${pr.nombre}</div>
+              <div class="ref-det">${pr.detalle}</div>
               <div class="ref-controles">
                 <select class="embalaje" aria-label="Formato de ${pr.nombre}">${opcionesEmb}</select>
                 <div class="cant-box">
@@ -976,7 +1037,7 @@
             <div class="foto-pagina-completa" data-pag="${pagObj.pag}" title="Toca para ver más grande">
               ${contenidoFoto}
             </div>
-            <div class="subtitulo-refs">Productos de esta página (${pagObj.productos.length}):</div>
+            <div class="subtitulo-refs">Referencias de esta página (${pagObj.productos.length}):</div>
             <div class="refs-lista">${filasProductos}</div>
           </article>
         `;
@@ -989,9 +1050,9 @@
         fotoCaja.addEventListener("click", async () => {
           document.getElementById("titulo-zoom").textContent = `Página ${pagObj.pag} · ${pagObj.tituloPagina}`;
           document.getElementById("subtitulo-zoom").textContent = `${pagObj.marca} (${pagObj.productos.length} productos en esta página)`;
-          const altaResolucion = await obtenerImagenPagina(pagObj.pag, 1.25);
+          const altaResolucion = await obtenerImagenPagina(pagObj.pag, 1.3);
           const imgZoom = document.getElementById("img-zoom");
-          imgZoom.src = altaResolucion || cacheMiniaturas.get(`${pagObj.pag}_0.75`) || "";
+          imgZoom.src = altaResolucion || cacheMiniaturas.get(`${pagObj.pag}_0.85`) || "";
           elModalImagen.classList.add("abierto");
         });
 
@@ -1020,7 +1081,7 @@
         });
       });
 
-      renderizarPaginasVisibles();
+      encolarCajasVisibles();
     }
 
     function agregarAlPedido(pag, marca, prod, embalaje, cantidad) {
@@ -1043,4 +1104,107 @@
 
     function actualizarBarra() {
       const totalItems = pedido.length;
-      const totalUnidades = pedido.reduce((acc, item)
+      const totalUnidades = pedido.reduce((acc, item) => acc + item.cantidad, 0);
+      elBarraResumen.textContent = `${totalItems} ${totalItems === 1 ? "ítem" : "ítems"} · ${totalUnidades} cant.`;
+    }
+
+    function partirEnPorciones(lista, tamano) {
+      const partes = [];
+      for (let i = 0; i < lista.length; i += tamano) {
+        partes.push(lista.slice(i, i + tamano));
+      }
+      return partes;
+    }
+
+    function construirMensajeLote(lote, indiceLote, totalLotes) {
+      const cliente = elNombreCliente.value.trim();
+      const inicio = indiceLote * LIMITE_POR_ENVIO + 1;
+      const fin = indiceLote * LIMITE_POR_ENVIO + lote.length;
+
+      let texto = `*PEDIDO UNILEVER · UNIVENTAS DEL CAQUETÁ (ZONA SUR)*\n`;
+      texto += `Asesor: Edinson Andrés Polo\n`;
+      if (cliente) texto += `Cliente/Tienda: ${cliente}\n`;
+      if (totalLotes > 1) {
+        texto += `Parte *${indiceLote + 1} de ${totalLotes}* (Ítems ${inicio} al ${fin} de ${pedido.length})\n`;
+      } else {
+        texto += `Total ítems: ${pedido.length}\n`;
+      }
+      texto += `--------------------------------\n`;
+
+      lote.forEach((item, idx) => {
+        const numGlobal = indiceLote * LIMITE_POR_ENVIO + idx + 1;
+        texto += `${numGlobal}. [Pág.${item.pag} · ${item.marca}] ${item.nombre} — *${item.cantidad} ${item.embalaje}*\n`;
+      });
+
+      return texto;
+    }
+
+    function abrirModalPedido() {
+      elModalFondo.classList.add("abierto");
+      renderModalPedido();
+    }
+
+    function renderModalPedido() {
+      if (!pedido.length) {
+        elItemsPedido.innerHTML = `<p class="ref-det">Aún no has agregado productos al pedido.</p>`;
+        elAvisoLote.style.display = "none";
+        elAccionesEnvio.innerHTML = "";
+        return;
+      }
+
+      const lotes = partirEnPorciones(pedido, LIMITE_POR_ENVIO);
+      if (lotes.length > 1) {
+        elAvisoLote.style.display = "block";
+        elAvisoLote.innerHTML = `Tu pedido tiene <strong>${pedido.length} ítems</strong> y se dividió en <strong>${lotes.length} partes de máximo 100 ítems</strong>. Envía cada parte por WhatsApp en orden.`;
+      } else {
+        elAvisoLote.style.display = "none";
+      }
+
+      elItemsPedido.innerHTML = pedido.map((item, i) => `
+        <div class="item-pedido">
+          <div>
+            <strong>${i + 1}. ${item.nombre}</strong> <span class="marca-badge">${item.marca}</span><br/>
+            <span class="ref-det">Pág. ${item.pag} · <strong>${item.cantidad} ${item.embalaje}</strong></span>
+          </div>
+          <button type="button" class="btn-quitar" data-idx="${i}">Quitar</button>
+        </div>
+      `).join("");
+
+      elItemsPedido.querySelectorAll(".btn-quitar").forEach(btn => {
+        btn.addEventListener("click", () => {
+          pedido.splice(parseInt(btn.dataset.idx, 10), 1);
+          actualizarBarra();
+          renderModalPedido();
+        });
+      });
+
+      elAccionesEnvio.innerHTML = lotes.map((lote, idx) => {
+        const msg = encodeURIComponent(construirMensajeLote(lote, idx, lotes.length));
+        const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`;
+        const etiqueta = lotes.length > 1
+          ? `Enviar Parte ${idx + 1} de ${lotes.length} (${lote.length} ítems) por WhatsApp`
+          : `Enviar Pedido (${lote.length} ítems) por WhatsApp`;
+        return `<a href="${url}" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" class="btn-wa">${etiqueta}</button></a>`;
+      }).join("");
+    }
+
+    elBuscador.addEventListener("input", (e) => {
+      textoBusqueda = e.target.value;
+      renderPaginas();
+    });
+    document.getElementById("btn-abrir-pedido").addEventListener("click", abrirModalPedido);
+    document.getElementById("btn-cerrar-modal").addEventListener("click", () => elModalFondo.classList.remove("abierto"));
+    document.getElementById("btn-cerrar-zoom").addEventListener("click", () => elModalImagen.classList.remove("abierto"));
+    document.getElementById("btn-limpiar").addEventListener("click", () => {
+      pedido = [];
+      actualizarBarra();
+      renderModalPedido();
+    });
+
+    renderMarcas();
+    renderPaginas();
+    actualizarBarra();
+    cargarPdfDesdeCandidatos();
+  </script>
+</body>
+</html>
