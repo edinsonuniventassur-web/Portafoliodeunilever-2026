@@ -1,61 +1,1938 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Portafolio Unilever 2026 - Edinson Polo</title>
-<style>
-*{box-sizing:border-box} body{margin:0;font-family:Arial,sans-serif;background:#f0f2f5}
-header{background:#0b2e6b;color:#fff;padding:16px 12px;text-align:center;position:sticky;top:0;z-index:10}
-header h1{margin:0;font-size:22px} header p{margin:4px 0 0;font-size:13px}
-.top{padding:12px;max-width:1100px;margin:auto}
-.search{width:100%;padding:13px;border-radius:12px;border:1px solid #ddd;font-size:16px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;padding:0 12px 100px;max-width:1100px;margin:auto}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08)}
-.card img{width:100%;display:block;min-height:380px;background:#eee;object-fit:cover}
-.info{padding:12px} .info h3{margin:0 0 4px;font-size:16px} .info span{font-size:12px;color:#0b2e6b;font-weight:bold}
-.controls{display:flex;align-items:center;gap:8px;margin-top:10px}
-.controls button{width:38px;height:38px;border-radius:50%;border:1px solid #ddd;background:#f7f7f7;font-size:20px}
-.qty{font-size:18px;font-weight:bold;min-width:28px;text-align:center}
-.add{flex:1;background:#25D366;border:0;color:#fff;padding:11px;border-radius:10px;font-weight:bold}
-.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #ddd;padding:10px;display:flex;gap:8px}
-.bar button{flex:1;padding:13px;border-radius:12px;border:0;font-weight:bold;font-size:15px}
-.view{background:#0b2e6b;color:#fff} .send{background:#25D366;color:#fff}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:30}
-.box{background:#fff;width:100%;max-width:600px;max-height:85vh;overflow:auto;border-radius:18px 18px 0 0;padding:16px}
-.line{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:14px}
-.close{width:100%;padding:12px;margin-top:12px;background:#eee;border:0;border-radius:10px;font-weight:bold}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Portafolio Unilever | Univentas - Zona Sur</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <style>
+    :root {
+      --unilever-blue: #005eff;
+      --unilever-dark: #002664;
+      --unilever-light: #eef4ff;
+      --accent-green: #25D366;
+      --bg-gray: #f3f5f9;
+      --text-main: #1a202c;
+      --text-muted: #5a6578;
+      --card-shadow: 0 4px 16px rgba(0, 38, 100, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-gray);
+      color: var(--text-main);
+      padding-bottom: 90px;
+    }
+
+    .hero-cover {
+      background: linear-gradient(135deg, var(--unilever-dark) 0%, var(--unilever-blue) 100%);
+      color: #ffffff;
+      padding: 28px 20px 24px;
+      text-align: center;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+      box-shadow: 0 6px 20px rgba(0, 38, 100, 0.22);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .hero-u-logo {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 10px;
+      background: #ffffff;
+      color: var(--unilever-blue);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 38px;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.18);
+    }
+
+    .hero-cover h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+    }
+
+    .hero-cover .subtitle {
+      font-size: 14px;
+      opacity: 0.92;
+      margin-bottom: 16px;
+    }
+
+    .advisor-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      padding: 12px 16px;
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+    }
+
+    .advisor-card div {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .advisor-card span.label {
+      opacity: 0.85;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .advisor-card strong {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .sticky-controls {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(243, 245, 249, 0.96);
+      backdrop-filter: blur(8px);
+      padding: 10px 14px;
+      border-bottom: 1px solid #dde3ee;
+    }
+
+    .controls-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .search-input {
+      flex: 1;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 14px;
+      background: #fff;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--unilever-blue);
+    }
+
+    .brand-scroll {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+    }
+
+    .brand-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .brand-pill {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text-main);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .brand-pill.active {
+      background: var(--unilever-dark);
+      color: #fff;
+      border-color: var(--unilever-dark);
+    }
+
+    .catalog-container {
+      max-width: 720px;
+      margin: 14px auto;
+      padding: 0 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .page-card {
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .page-header {
+      background: var(--unilever-light);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #d6e4ff;
+    }
+
+    .page-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--unilever-dark);
+    }
+
+    .page-num-badge {
+      background: var(--unilever-blue);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .canvas-wrapper {
+      width: 100%;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      position: relative;
+    }
+
+    .canvas-wrapper canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .loading-placeholder {
+      padding: 40px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .products-section {
+      padding: 14px;
+      background: #ffffff;
+    }
+
+    .products-section-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 8px;
+    }
+
+    .product-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .product-item.in-cart {
+      background: #eef6ff;
+      border-color: var(--unilever-blue);
+    }
+
+    .product-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.25;
+      flex: 1;
+    }
+
+    .product-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .unit-select {
+      padding: 6px 6px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--unilever-dark);
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .unit-select:focus {
+      border-color: var(--unilever-blue);
+    }
+
+    .btn-add {
+      background: var(--unilever-blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .qty-control {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff;
+      border: 1px solid var(--unilever-blue);
+      border-radius: 8px;
+      padding: 2px 4px;
+    }
+
+    .qty-btn {
+      width: 25px;
+      height: 25px;
+      border: none;
+      background: var(--unilever-light);
+      color: var(--unilever-dark);
+      font-weight: 800;
+      font-size: 15px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .qty-val {
+      min-width: 20px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--unilever-dark);
+    }
+
+    .floating-cart-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 696px;
+      background: var(--unilever-dark);
+      color: #fff;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 25px rgba(0, 20, 60, 0.35);
+      z-index: 100;
+      cursor: pointer;
+    }
+
+    .cart-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-count-badge {
+      background: var(--accent-green);
+      color: #052e16;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .cart-bar-text {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .cart-bar-action {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      z-index: 200;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .cart-modal {
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: 88vh;
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 16px 18px;
+      border-bottom: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--unilever-light);
+    }
+
+    .modal-header h2 {
+      font-size: 17px;
+      color: var(--unilever-dark);
+    }
+
+    .btn-close {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    .empty-cart-msg {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .cart-item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .cart-item-brand {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .btn-remove {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .client-form {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1.5px dashed #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .client-form label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--unilever-dark);
+    }
+
+    .client-form input, .client-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .modal-footer {
+      padding: 14px 18px;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-footer-main {
+      display: flex;
+      gap: 10px;
+    }
+
+    .extra-parts-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-part-next {
+      flex: 1;
+      min-width: 160px;
+      background: var(--unilever-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      background: #e2e8f0;
+      color: #334155;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp {
+      flex: 1;
+      background: var(--accent-green);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .error-banner {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+      padding: 14px;
+      border-radius: 12px;
+      margin: 14px auto;
+      max-width: 720px;
+      font-size: 13px;
+      display: none;
+    }
+  </style>
 </head>
 <body>
-<header><h1>PORTAFOLIO UNILEVER 2026</h1><p>Edinson Polo • Ventas Sur • WhatsApp 322 810 3836 • 81 páginas</p></header>
-<div class="top"><input id="buscador" class="search" placeholder="🔍 Buscar: Fruco, Maizena, Knorr, Dove, Rexona, FAB..."></div>
-<div class="grid" id="grid"></div>
-<div class="bar"><button class="view" onclick="verPedido()">🛒 Ver mi pedido (<span id="total">0</span>)</button><button class="send" onclick="enviar()">Enviar a WhatsApp</button></div>
-<div class="modal" id="modal"><div class="box"><h2>🛒 Mi pedido</h2><div id="detalle"></div><button class="close" onclick="cerrar()">Cerrar</button><button class="close" style="background:#25D366;color:#fff" onclick="enviar()">Enviar a WhatsApp</button></div></div>
-<script>
-const BASE = "https://edinsonuniventassur-web.github.io/Portafoliodeunilever-2026/";
-const TITULOS = {1:"Portada - Portafolio Unilever 2026",2:"Fruco - Salsa Tomate y Mayonesa",3:"Fruco - 120g y BBQ",4:"Fruco - Cajas 12 und x 80g",5:"Fruco - Vidrio y Plástico",6:"Fruco - Salsas 180g-380g",7:"Fruco del Huerto - Línea Económica",8:"Fruco - Sazonadoras",9:"Maizena - Colada 180g + Féculas",10:"Maizena - Coladas 28g + Ristra",11:"Maizena - Coladas y Féculas",12:"Knorr - Caldos y Sopas",13:"Knorr - Sopas y Cremas",14:"Knorr - Sazonadores",15:"Hellmann's - Mayonesas",16:"Hellmann's - Salsas",17:"Dove - Cuidado Personal",18:"Dove - Jabones y Cremas",19:"Dove - Desodorantes",20:"Rexona - Hombre",21:"Rexona - Mujer",22:"Rexona - Clinical",23:"Axe - Desodorantes",24:"Axe - Cuidado Masculino",25:"Pond's - Cuidado Facial",26:"Pond's - Cremas",27:"Savital - Shampoo",28:"Savital - Tratamientos",29:"Sedal - Shampoo",30:"Sedal - Tratamientos",31:"FAB - Detergente Polvo",32:"FAB - Detergente Líquido",33:"FAB - Ultra Flash",34:"3D - Detergente",35:"3D - Suavizante",36:"Vel Rosita - Jabón",37:"Vel Rosita - Hogar",38:"Aromatel - Suavizantes",39:"Aromatel - Hogar",40:"Coco - Jabón",41:"Puro - Limpieza",42:"Lavo Matic - Detergente",43:"Ego - Cuidado Masculino",44:"Ego - Shampoo y Gel",45:"Vaseline - Corporal",46:"TRESemmé - Capilar",47:"Suave - Capilar",48:"Fruco - Completo",49:"Maizena - Completo",50:"Knorr - Completo",51:"Hellmann's - Completo",52:"Dove - Completo",53:"Rexona - Completo",54:"Axe - Completo",55:"Pond's - Completo",56:"Savital - Completo",57:"Sedal - Completo",58:"FAB - Completo",59:"Hogar - Completo",60:"Combos y Promos",61:"Combos - Hogar",62:"Combos - Personal",63:"Combos - Alimentos",64:"Novedades 2026",65:"Lanzamientos",66:"Ofertas - Fruco",67:"Ofertas - Maizena",68:"Ofertas - Hogar",69:"Ofertas - Personal",70:"Portafolio - Alimentos",71:"Portafolio - Belleza",72:"Portafolio - Hogar",73:"Catálogo - Pág. 73",74:"Catálogo - Pág. 74",75:"Catálogo - Pág. 75",76:"Catálogo - Pág. 76",77:"Catálogo - Pág. 77",78:"Catálogo - Pág. 78",79:"Catálogo - Pág. 79",80:"Catálogo - Pág. 80",81:"Contraportada - Pedidos"};
-let pedido={}, cantidades={}; const grid=document.getElementById('grid');
-function candidatos(n){ return [`Página ${n}.jpg`,`Pagina ${n}.jpg`,`Página ${n}.JPG`,`Pagina ${n}.JPG`,`Página ${n}.png`,`Pagina ${n}.png`,`${n}.jpg`,`${n}.png`]; }
-for(let n=1;n<=81;n++){
-  const card=document.createElement('div'); card.className='card'; card.dataset.titulo=(TITULOS[n]||'').toLowerCase();
-  const img=document.createElement('img'); img.alt='Página '+n; img.loading='lazy';
-  const lista=candidatos(n); let idx=0;
-  img.onerror=()=>{ idx++; if(idx<lista.length) img.src=BASE+lista[idx]; else img.src='https://via.placeholder.com/600x800?text=Revisar+P%C3%A1gina+'+n; };
-  img.src=BASE+lista[0];
-  img.onclick=()=>{ window.open(img.src,'_blank'); };
-  cantidades[n]=0;
-  card.innerHTML=`<div class="info"><span>PÁGINA ${n} / 81</span><h3>${TITULOS[n]}</h3><div class="controls"><button onclick="cambiar(${n},-1)">-</button><div class="qty" id="q${n}">0</div><button onclick="cambiar(${n},1)">+</button><button class="add" onclick="agregar(${n})">Agregar</button></div></div>`;
-  card.prepend(img); grid.appendChild(card);
-}
-function cambiar(n,d){ cantidades[n]=Math.max(0,(cantidades[n]||0)+d); document.getElementById('q'+n).innerText=cantidades[n]; }
-function agregar(n){ if(cantidades[n]<=0){ cantidades[n]=1; document.getElementById('q'+n).innerText=1; } pedido[n]=(pedido[n]||0)+cantidades[n]; actualizar(); alert('✅ Agregado: '+(TITULOS[n])+' x '+cantidades[n]); }
-function actualizar(){ let t=0; for(let k in pedido) t+=pedido[k]; document.getElementById('total').innerText=t; }
-function verPedido(){ let html=''; if(Object.keys(pedido).length===0) html='<p>Aún no has agregado nada.</p>'; for(let k in pedido) html+=`<div class="line"><span>Pág. ${k} - ${TITULOS[k]}</span><b>x ${pedido[k]}</b></div>`; document.getElementById('detalle').innerHTML=html; document.getElementById('modal').style.display='flex'; }
-function cerrar(){ document.getElementById('modal').style.display='none'; }
-function enviar(){ if(Object.keys(pedido).length===0){ alert('Primero agrega productos'); return; } let msg='Hola Edinson, quiero hacer este pedido del Portafolio Unilever 2026:%0A%0A'; for(let k in pedido) msg+=`- Pág. ${k} - ${encodeURIComponent(TITULOS[k])} x ${pedido[k]}%0A`; msg+='%0A¿Me confirmas disponibilidad? Gracias.'; window.open('https://wa.me/573228103836?text='+msg,'_blank'); }
-document.getElementById('buscador').addEventListener('input',e=>{ const q=e.target.value.toLowerCase(); document.querySelectorAll('.card').forEach(c=>{ c.style.display = c.dataset.titulo.includes(q) || q==='' ? 'block':'none'; }); });
-</script>
+
+  <header class="hero-cover">
+    <div class="hero-badge">Portafolio Digital de Pedidos</div>
+    <div class="hero-u-logo">U</div>
+    <h1>UNILEVER · UNIVENTAS</h1>
+    <p class="subtitle">Selecciona los productos, el formato (Unid., Caja o Paca) y envía tu pedido directo</p>
+    <div class="advisor-card">
+      <div>
+        <span class="label">Empresa</span>
+        <strong>UNIVENTAS</strong>
+      </div>
+      <div>
+        <span class="label">Asesor Comercial</span>
+        <strong>EDINSON ANDRÉS POLO</strong>
+      </div>
+      <div>
+        <span class="label">Cobertura</span>
+        <strong>ZONA SUR</strong>
+      </div>
+    </div>
+  </header>
+
+  <div class="sticky-controls">
+    <div class="controls-inner">
+      <div class="search-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar producto o marca (ej. Fruco, Fab, Savital, Rexona)..." />
+      </div>
+      <div class="brand-scroll" id="brandFilters"></div>
+    </div>
+  </div>
+
+  <div id="pdfError" class="error-banner"></div>
+
+  <main class="catalog-container" id="catalogContainer"></main>
+
+  <div class="floating-cart-bar" id="floatingCartBar">
+    <div class="cart-bar-left">
+      <span class="cart-count-badge" id="cartTotalUnits">0</span>
+      <span class="cart-bar-text" id="cartSummaryText">Tu pedido está vacío</span>
+    </div>
+    <div class="cart-bar-action">Revisar Pedido →</div>
+  </div>
+
+  <div class="modal-backdrop" id="cartModal">
+    <div class="cart-modal">
+      <div class="modal-header">
+        <h2>🛒 Revisar Pedido</h2>
+        <button class="btn-close" id="closeModalBtn">×</button>
+      </div>
+      <div class="modal-body">
+        <div id="cartItemsList"></div>
+        <div class="client-form" id="clientFormSection" style="display:none;">
+          <div>
+            <label for="clientName">Nombre del Cliente o Negocio *</label>
+            <input type="text" id="clientName" placeholder="Ej. Supermercado El Sur / Juan Pérez" />
+          </div>
+          <div>
+            <label for="clientAddress">Barrio / Municipio / Observaciones (Opcional)</label>
+            <textarea id="clientAddress" rows="2" placeholder="Ej. Entregar el jueves en la mañana"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" id="modalFooter" style="display:none;">
+        <div class="modal-footer-main">
+          <button class="btn-clear" id="clearCartBtn">Vaciar</button>
+          <button class="btn-whatsapp" id="sendWhatsappBtn">📲 Enviar Parte 1 por WhatsApp</button>
+        </div>
+        <div class="extra-parts-box" id="extraPartsBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "573228103836";
+    const PDF_FILENAME = "Portafolio noviembre 2026 unilever_compressed (1).pdf";
+    const FORMAT_OPTIONS = ["Unid.", "Caja", "Paca"];
+    const MAX_ITEMS_PER_MESSAGE = 100;
+
+    const CATALOG_PAGES = [
+      { page: 1, brand: "Portada", title: "Portada Portafolio Unilever 2026", products: [] },
+      {
+        page: 2, brand: "Fruco", title: "Fruco Salsa de Tomate y Mayonesa Original",
+        products: [
+          "Fruco Salsa de Tomate 1000g (Pague 800g Lleve 1000g)",
+          "Fruco Salsa de Tomate 400g",
+          "Fruco Salsa de Tomate 190g",
+          "Fruco Salsa Mayonesa 1000g (Pague 800g Lleve 1000g)",
+          "Fruco Salsa Mayonesa 380g",
+          "Fruco Salsa Mayonesa 190g"
+        ]
+      },
+      {
+        page: 3, brand: "Fruco", title: "Fruco Formatos Económicos 120g y BBQ",
+        products: [
+          "Fruco Salsa de Tomate 120g",
+          "Fruco Salsa Mayonesa 120g",
+          "Fruco Salsa BBQ Picante 120g",
+          "Fruco Salsa BBQ Ahumada 120g"
+        ]
+      },
+      {
+        page: 4, brand: "Fruco", title: "Fruco Cajas Sachets 12x80g",
+        products: [
+          "Fruco Salsa de Tomate Display 12 sachets x 80g",
+          "Fruco Salsa Mayonesa Display 12 sachets x 80g",
+          "Fruco Salsa con Mostaza Display 12 sachets x 80g",
+          "Fruco Salsa BBQ Ahumada Display 12 sachets x 80g",
+          "Fruco Salsa BBQ Picante Display 12 sachets x 80g",
+          "Fruco Salsa Rosada Display 12 sachets x 80g"
+        ]
+      },
+      {
+        page: 5, brand: "Fruco", title: "Fruco Línea Vidrio y Plástico",
+        products: [
+          "Fruco Mayonesa Suprema Frasco Vidrio 440g",
+          "Fruco Salsa de Tomate Frasco Vidrio 400g",
+          "Fruco Mayoajo Plástico 340g",
+          "Fruco Mayo Parrilla Plástico 330g",
+          "Fruco Salsa de Mayonesa Plástico 330g",
+          "Fruco Salsa de Tomate Plástico 330g",
+          "Fruco Salsa con Mostaza Plástico 331g"
+        ]
+      },
+      {
+        page: 6, brand: "Fruco", title: "Fruco Doypack Variedades y Artesanal",
+        products: [
+          "Fruco Salsa con Mostaza 200g",
+          "Fruco Mayoajo 190g",
+          "Fruco Salsa Rosada 180g",
+          "Fruco Mayo Parrilla 200g",
+          "Fruco Pasta de Tomate Lyte 180g",
+          "Fruco Salsa BBQ Artesanal 180g",
+          "Fruco Salsa de Mayonesa Lyte 380g",
+          "Fruco Mayonesa Suprema Artesanal 140g"
+        ]
+      },
+      {
+        page: 7, brand: "Fruco", title: "Fruco Del Huerto - Línea Económica",
+        products: [
+          "Del Huerto Salsa con Tomate Pack Ahorro 1kg",
+          "Del Huerto Deliciosa Mayonesa Pack Ahorro 1000g",
+          "Del Huerto Deliciosa Mayonesa Súper Precio 380g",
+          "Del Huerto Salsa de Tomate Súper Precio 380g"
+        ]
+      },
+      {
+        page: 8, brand: "Fruco", title: "Fruco Sazonadoras",
+        products: [
+          "Fruco Salsa China 165ml",
+          "Fruco Salsa Carnes 165ml",
+          "Fruco Salsa Ají 165ml",
+          "Fruco Salsa Soya 165ml",
+          "Fruco Salsa Carnes 265ml",
+          "Fruco Salsa Negra 165ml"
+        ]
+      },
+      {
+        page: 9, brand: "Maizena", title: "Maizena Colada 180g y Féculas",
+        products: [
+          "Maizena Colada Vainilla 180g",
+          "Maizena Fécula de Maíz 720g",
+          "Maizena Fécula de Maíz 450g (Pague 380g Lleve 450g)",
+          "Maizena Fécula de Maíz 90g"
+        ]
+      },
+      {
+        page: 10, brand: "Maizena", title: "Maizena Coladas 28g y Ristra Surtida",
+        products: [
+          "Maizena Colada Fresa Display 18x28g",
+          "Maizena Colada Vainilla Display 18x28g",
+          "Maizena Colada Arequipe Display 18x28g",
+          "Maizena Ristra Surtida 18 sobres x 28g"
+        ]
+      },
+      {
+        page: 11, brand: "Maizena", title: "Maizena Temporada Navideña",
+        products: [
+          "Maizena Natilla Coco 300g",
+          "Maizena Natilla Arequipe 300g",
+          "Maizena Mezcla Buñuelos 300g",
+          "Maizena Natilla Milo 300g",
+          "Maizena Natilla Tres Leches 300g",
+          "Maizena Natilla Tradicional 300g",
+          "Maizena Natilla Maracuyá 300g"
+        ]
+      },
+      {
+        page: 12, brand: "Rexona", title: "Rexona Portafolio Aerosoles Dama y Caballero",
+        products: [
+          "Rexona Aerosol Tono Perfecto 72h 150ml",
+          "Rexona Aerosol Bamboo & Aloe Vera 72h 2x Precio Especial",
+          "Rexona Clinical Expert Classic Aerosol 96h 150ml",
+          "Rexona Men Clinical Expert Clean Aerosol 96h 150ml",
+          "Rexona Men V8 Aerosol 72h 2x Precio Especial",
+          "Rexona Men Xtracool Aerosol 72h 150ml",
+          "Rexona Men Antibacterial + Invisible Aerosol 72h 150ml"
+        ]
+      },
+      {
+        page: 13, brand: "Rexona", title: "Rexona Clinical Cremas, Sachets y Rolón 30ml",
+        products: [
+          "Rexona Men Clinical Clean Crema 60g",
+          "Rexona Men V8 Rolón 30ml",
+          "Rexona Men Clinical Clean Crema 30g",
+          "Rexona Men Clinical Clean Sachet 8.5g",
+          "Rexona Dama Clinical Classic Crema 60g",
+          "Rexona Dama Bamboo & Aloe Vera Rolón 30ml",
+          "Rexona Dama Clinical Classic Crema 30g",
+          "Rexona Dama Clinical Classic Sachet 8.5g"
+        ]
+      },
+      {
+        page: 14, brand: "Rexona", title: "Rexona Rolón 50ml Dama y Caballero",
+        products: [
+          "Rexona Men Clinical Expert Rolón 50ml",
+          "Rexona Men Xtra Cool Rolón 48h 50ml",
+          "Rexona Men V8 Rolón 48h 50ml",
+          "Rexona Dama Powder Dry Rolón 48h 50ml",
+          "Rexona Dama Bamboo Fresh Rolón 72h 50ml",
+          "Rexona Dama Clinical Expert Rolón 50ml"
+        ]
+      },
+      {
+        page: 15, brand: "Rexona", title: "Rexona Men Clinical 48g, Gel y Barra Seca",
+        products: [
+          "Rexona Men Clinical Clean Barra 48g",
+          "Rexona Men Xtracool Gel 113g",
+          "Rexona Men Xtra Cool Barra 72h",
+          "Rexona Men V8 Barra 48h",
+          "Rexona Men Clinical Sport Strength Barra 48g",
+          "Rexona Men Antibacterial + Invisible Barra 72h"
+        ]
+      },
+      {
+        page: 16, brand: "Rexona", title: "Rexona Dama Clinical 48g y Barra Seca",
+        products: [
+          "Rexona Dama Clinical Extra Control 48g",
+          "Rexona Dama Clinical Classic 48g",
+          "Rexona Dama Cotton Dry Barra 48h",
+          "Rexona Dama Powder Dry Barra 48h",
+          "Rexona Dama Bamboo & Aloe Vera Barra 72h"
+        ]
+      },
+      {
+        page: 17, brand: "Rexona", title: "Rexona Efficient Talco Desodorante para Pies",
+        products: [
+          "Rexona Efficient Talco Pies Individual 55g",
+          "Rexona Efficient Talco Pies Oferta 180g + 55g",
+          "Rexona Efficient Talco Pies Súper Oferta 300g + 85g"
+        ]
+      },
+      {
+        page: 18, brand: "Dove", title: "Dove Mini Rolón 30ml y Dermoaclarant Sachet",
+        products: [
+          "Dove Mini Original Rolón 30ml",
+          "Dove Men+Care Mini Clean Comfort Rolón 30ml",
+          "Dove Dermoaclarant Crema Caja Dispensadora 10x8.5g",
+          "Dove Dermoaclarant Crema Sachet 8.5g"
+        ]
+      },
+      {
+        page: 19, brand: "Dove", title: "Dove Rolón y Clinical Barra",
+        products: [
+          "Dove Rolón Tono Uniforme Caléndula 50ml",
+          "Dove Rolón Tono Uniforme Orquídea 50ml",
+          "Dove Rolón Original 50ml",
+          "Dove Rolón Tono Uniforme Coco 50ml",
+          "Dove Rolón Invisible Dry 50ml",
+          "Dove Men+Care Rolón Invisible Dry 50ml",
+          "Dove Barra Original",
+          "Dove Barra Tono Uniforme Orquídea",
+          "Dove Barra Tono Uniforme Caléndula",
+          "Dove Barra Invisible Dry",
+          "Dove Clinical 96h"
+        ]
+      },
+      {
+        page: 20, brand: "Dove", title: "Dove Men+Care Aerosoles y Ofertas X2",
+        products: [
+          "Dove Men+Care Clean Comfort Aerosol X2",
+          "Dove Men+Care Invisible Dry Aerosol X2",
+          "Dove Men+Care Invisible Dry Aerosol 150ml",
+          "Dove Men+Care Cuidado Total Aerosol 150ml"
+        ]
+      },
+      {
+        page: 21, brand: "Dove", title: "Dove Dama Aerosoles y Dermoaclarantes",
+        products: [
+          "Dove Invisible Dry Aerosol X2 (2x150ml)",
+          "Dove Original Aerosol X2 (2x150ml)",
+          "Dove Dermoaclarante Orquídea Aerosol 150ml",
+          "Dove Dermoaclarante Coco & Lotus Aerosol 150ml",
+          "Dove Dermoaclarante Caléndula Aerosol 150ml"
+        ]
+      },
+      {
+        page: 22, brand: "Axe", title: "Axe Antitranspirantes 72h y Ofertas X2",
+        products: [
+          "Axe Excite Aerosol 72h 150ml",
+          "Axe Epic Fresh Aerosol 72h 150ml",
+          "Axe Dark Temptation Aerosol 72h 150ml",
+          "Axe Excite Súper Oferta X2",
+          "Axe Epic Fresh Súper Oferta X2",
+          "Axe Dark Temptation Súper Oferta X2"
+        ]
+      },
+      {
+        page: 23, brand: "Axe", title: "Axe Fine Fragrance Collection Bodyspray 150ml",
+        products: [
+          "Axe Fine Fragrance Green Geranium 150ml",
+          "Axe Fine Fragrance Blue Lavender 150ml",
+          "Axe Fine Fragrance Aqua Citrus 150ml",
+          "Axe Fine Fragrance Peach Infusion 150ml",
+          "Axe Fine Fragrance Cherry Spritz 150ml"
+        ]
+      },
+      {
+        page: 24, brand: "Dove", title: "Dove Capilar Sachets",
+        products: [
+          "Dove Reconstrucción + Aminoácido Shampoo Sachet 18ml",
+          "Dove Reconstrucción + Aminoácido Acondicionador Sachet 18ml",
+          "Dove Hidratación + Hialuron-VIT Shampoo Sachet 18ml",
+          "Dove Hidratación + Hialuron-VIT Acondicionador Sachet 18ml",
+          "Dove Anticaspa Shampoo 2 en 1 Sachet 15ml",
+          "Dove Hair Therapy Hidratación + Hialurónico Tratamiento 22ml"
+        ]
+      },
+      {
+        page: 25, brand: "Dove", title: "Dove Línea Shampoos 350ml - 370ml",
+        products: [
+          "Dove Dermacare Scalp Anticaspa 2 en 1 Shampoo 370ml",
+          "Dove Humectación + Coco Antioxi Shampoo 370ml",
+          "Dove Hidratación + Hialuron-VIT Shampoo 370ml",
+          "Dove Reconstrucción + Aminoácido Shampoo 370ml",
+          "Dove Nutrición + Tri-Óleos Shampoo 370ml",
+          "Dove Bond Repair + Péptido Shampoo 350ml"
+        ]
+      },
+      {
+        page: 26, brand: "Dove", title: "Dove Línea Acondicionadores 250ml - 400ml",
+        products: [
+          "Dove Largos Fortalecidos + Biotina Acondicionador 400ml",
+          "Dove Bond Intense Repair Péptido Acondicionador 250ml",
+          "Dove Humectación + Coco Antioxi Acondicionador 370ml",
+          "Dove Nutrición + Tri-Óleos Acondicionador 370ml",
+          "Dove Hidratación + Hialuron-VIT Acondicionador 370ml",
+          "Dove Reconstrucción + Aminoácido Acondicionador 370ml"
+        ]
+      },
+      {
+        page: 27, brand: "Dove", title: "Dove Súper Ofertas Capilares",
+        products: [
+          "Dove Oferta 1: Pack Shampoo + Acondicionador Reconstrucción 370ml + 370ml",
+          "Dove Oferta 2: Pack Shampoo + Máscara Reconstrucción 370ml + 300g",
+          "Dove Oferta 3: Pack Completo Reconstrucción 370ml + 370ml + 300g"
+        ]
+      },
+      {
+        page: 28, brand: "Dove", title: "Dove 3 Soluciones Expertas",
+        products: [
+          "Dove Dermacare Scalp Anticaspa Duopack 2x400ml",
+          "Dove Súper Acondicionador 1 Minuto Factor 60 170ml",
+          "Dove Reconstrucción + Aminoácido Máscara 10 en 1 300g"
+        ]
+      },
+      {
+        page: 29, brand: "Savital", title: "Savital Rutina Elixir de Romero, Biotina y Sábila",
+        products: [
+          "Savital Elixir de Romero Shampoo 530ml",
+          "Savital Elixir de Romero Acondicionador 490ml",
+          "Savital Elixir de Romero Tratamiento Capilar 300ml",
+          "Savital Elixir de Romero Crema para Peinar 275ml"
+        ]
+      },
+      {
+        page: 30, brand: "Savital", title: "Savital Tratamientos Sin Enjuague 270ml y Sachet",
+        products: [
+          "Savital Tratamiento Sin Enjuague Jojoba, Argán y Sábila 270ml",
+          "Savital Tratamiento Sin Enjuague Fusión Herbal Niacinamida 270ml",
+          "Savital Tratamiento Sin Enjuague Jojoba, Argán y Sábila Sachet 27ml"
+        ]
+      },
+      {
+        page: 31, brand: "Savital", title: "Savital Rutina Fusión Herbal Niacinamida y Sábila",
+        products: [
+          "Savital Fusión Herbal Niacinamida Shampoo 510ml",
+          "Savital Fusión Herbal Niacinamida Acondicionador 490ml",
+          "Savital Fusión Herbal Niacinamida Crema para Peinar 275ml",
+          "Savital Fusión Herbal Niacinamida Tratamiento Sin Enjuague 270ml"
+        ]
+      },
+      {
+        page: 32, brand: "Savital", title: "Savital Rutina Aminoácidos & Rutina Hialurónico",
+        products: [
+          "Savital Aminoácidos Shampoo 530ml",
+          "Savital Aminoácidos Acondicionador 490ml",
+          "Savital Aminoácidos Tratamiento Capilar 300ml",
+          "Savital Aminoácidos Crema para Peinar 275ml",
+          "Savital Hialurónico Shampoo 510ml",
+          "Savital Hialurónico Acondicionador 490ml",
+          "Savital Hialurónico Tratamiento Capilar 300ml",
+          "Savital Hialurónico Crema para Peinar 270ml"
+        ]
+      },
+      {
+        page: 33, brand: "Savital", title: "Savital Rutina Multivitaminas & Elixir de Romero",
+        products: [
+          "Savital Multivitaminas Shampoo 530ml",
+          "Savital Multivitaminas Acondicionador 490ml",
+          "Savital Multivitaminas Crema para Peinar 275ml",
+          "Savital Multivitaminas Tratamiento Capilar 300ml",
+          "Savital Elixir de Romero Shampoo 530ml",
+          "Savital Elixir de Romero Acondicionador 490ml",
+          "Savital Elixir de Romero Tratamiento Pote 300ml",
+          "Savital Elixir de Romero Tratamiento Tubo 275ml",
+          "Savital Elixir de Romero Crema para Peinar 275ml"
+        ]
+      },
+      {
+        page: 34, brand: "Savital", title: "Savital Rutina Jojoba/Argán & Fusión Proteínas",
+        products: [
+          "Savital Jojoba, Argán y Sábila Shampoo 510ml",
+          "Savital Jojoba, Argán y Sábila Acondicionador 460ml",
+          "Savital Jojoba, Argán y Sábila Tratamiento Sin Enjuague 270ml",
+          "Savital Jojoba, Argán y Sábila Crema para Peinar Rizos 275ml",
+          "Savital Fusión Proteínas y Sábila Shampoo 700ml",
+          "Savital Fusión Proteínas y Sábila Acondicionador 700ml",
+          "Savital Fusión Proteínas y Sábila Crema para Peinar 300ml"
+        ]
+      },
+      {
+        page: 35, brand: "Savital", title: "Savital Multióleos & Anticaspa 510ml",
+        products: [
+          "Savital Multióleos y Sábila Shampoo 510ml",
+          "Savital Multióleos y Sábila Acondicionador 490ml",
+          "Savital Multióleos y Sábila Crema para Peinar Rizos 275ml",
+          "Savital Anticaspa Suavidad Increíble Té Verde Shampoo 510ml",
+          "Savital Anticaspa Limpieza Refrescante Menta Shampoo 510ml"
+        ]
+      },
+      {
+        page: 36, brand: "Savital", title: "Savital Ofertas Shampoo + Acondicionador X2",
+        products: [
+          "Savital Oferta X2 Anticaspa Shampoo + Acondicionador",
+          "Savital Oferta X2 Sérum Aminoácidos Shampoo + Acondicionador",
+          "Savital Oferta X2 Fuerza Shampoo + Acondicionador",
+          "Savital Oferta X2 Multivitaminas Shampoo + Acondicionador",
+          "Savital Oferta X2 Romero y Biotina Shampoo + Acondicionador",
+          "Savital Oferta X2 Complejo Fortificante Shampoo + Acondicionador"
+        ]
+      },
+      {
+        page: 37, brand: "Savital", title: "Savital Ofertas Trío y Shampoo + Tratamiento",
+        products: [
+          "Savital Trío Completo Elixir Romero (Shampoo + Acond + Tratamiento)",
+          "Savital Oferta Multivitaminas Shampoo 510ml + Tratamiento 425ml",
+          "Savital Oferta Elixir Romero Shampoo + Tratamiento",
+          "Savital Oferta Complejo Hialurónico Shampoo 500ml + Tratamiento 425ml",
+          "Savital Oferta Sérum Aminoácidos Shampoo 530ml + Tratamiento 425ml"
+        ]
+      },
+      {
+        page: 38, brand: "Savital", title: "Savital Ofertas Duopack Shampoo Anticaspa",
+        products: [
+          "Savital Oferta X2 Shampoo Anticaspa Menta y Eucalipto 510ml",
+          "Savital Oferta X2 Shampoo Anticaspa Té Verde y Seda Líquida 510ml"
+        ]
+      },
+      {
+        page: 39, brand: "Savital", title: "Savital Doypack Mini 100ml y 95ml",
+        products: [
+          "Savital Shampoo 100ml Aceite de Jojoba, Argán y Sábila",
+          "Savital Shampoo 100ml Sérum de Aminoácidos",
+          "Savital Shampoo 100ml Multivitaminas y Sábila",
+          "Savital Shampoo 100ml Elixir de Romero y Biotina",
+          "Savital Shampoo 100ml Complejo Hialurónico",
+          "Savital Shampoo 100ml Fusión Herbal Niacinamida",
+          "Savital Crema para Peinar 95ml Jojoba, Argán y Sábila",
+          "Savital Crema para Peinar 95ml Sérum de Aminoácidos",
+          "Savital Crema para Peinar 95ml Multivitaminas y Sábila",
+          "Savital Crema para Peinar 95ml Elixir de Romero y Biotina",
+          "Savital Crema para Peinar 95ml Complejo Hialurónico",
+          "Savital Crema para Peinar 95ml Fusión Herbal Niacinamida",
+          "Savital Acondicionador 100ml Jojoba, Argán y Sábila",
+          "Savital Acondicionador 100ml Sérum de Aminoácidos",
+          "Savital Acondicionador 100ml Multivitaminas y Sábila",
+          "Savital Acondicionador 100ml Elixir de Romero y Biotina",
+          "Savital Acondicionador 100ml Fusión Herbal Niacinamida"
+        ]
+      },
+      {
+        page: 40, brand: "Savital", title: "Savital Doypack 350ml, Cajas Sachets y Tratamientos 12x33ml",
+        products: [
+          "Savital Shampoo Doypack 350ml Complejo Hialurónico",
+          "Savital Shampoo Doypack 350ml Sérum Aminoácidos",
+          "Savital Shampoo Caja 20x25ml 150% Más Contenido",
+          "Savital Acondicionador Caja 20x25ml Multivitaminas",
+          "Savital Crema para Peinar Caja 20x25ml Multivitaminas",
+          "Savital Tratamiento Capilar Display 12x33ml Romero Biotina",
+          "Savital Tratamiento Capilar Display 12x33ml Multivitaminas",
+          "Savital Tratamiento Capilar Display 12x33ml Hialurónico",
+          "Savital Tratamiento Capilar Display 12x33ml Aminoácidos"
+        ]
+      },
+      {
+        page: 41, brand: "Sedal", title: "Sedal Toque de Seda Amino-Silk Complex",
+        products: [
+          "Sedal Toque de Seda Shampoo 340ml",
+          "Sedal Toque de Seda Acondicionador 340ml",
+          "Sedal Toque de Seda Crema para Peinar 300ml"
+        ]
+      },
+      {
+        page: 42, brand: "Sedal", title: "Sedal Brillo Ceramidas & Rizos Definidos",
+        products: [
+          "Sedal Brillo Ceramidas Shampoo",
+          "Sedal Brillo Ceramidas Acondicionador",
+          "Sedal Brillo Ceramidas Crema para Peinar",
+          "Sedal Rizos Definidos Shampoo",
+          "Sedal Rizos Definidos Acondicionador",
+          "Sedal Rizos Definidos Crema para Peinar"
+        ]
+      },
+      {
+        page: 43, brand: "Sedal", title: "Sedal Nueva Línea Luminous UV Glycol-Vita C",
+        products: [
+          "Sedal Luminous UV Shampoo",
+          "Sedal Luminous UV Acondicionador",
+          "Sedal Luminous UV Sérum Capilar",
+          "Sedal Luminous UV Crema para Peinar",
+          "Sedal Luminous UV Mascarilla de Tratamiento"
+        ]
+      },
+      {
+        page: 44, brand: "Sedal", title: "Sedal Ofertas Especiales",
+        products: [
+          "Sedal Oferta Luminous UV Shampoo + Tratamiento 300g",
+          "Sedal Oferta Ceramidas Shampoo 340ml + Acondicionador 340ml",
+          "Sedal Oferta Colágeno / Keratina Shampoo + Acondicionador",
+          "Sedal Oferta Rizos Definidos Pague 2 Lleve 3 Crema para Peinar"
+        ]
+      },
+      {
+        page: 45, brand: "Sedal", title: "Sedal Shampoo en Sobre - Displays 12 und",
+        products: [
+          "Sedal Luminous UV Shampoo Sobre 20ml + Gratis 8ml (Display 12 und)",
+          "Sedal Toque de Seda Shampoo Sobre 24ml (Display 12 und)",
+          "Sedal Keratina Shampoo Sobre 18ml 50% Extra (Display 12 und)",
+          "Sedal Ceramidas Shampoo Sobre 18ml 50% Extra (Display 12 und)"
+        ]
+      },
+      {
+        page: 46, brand: "Sedal", title: "Sedal Crema para Peinar en Sobre - Displays 12 und",
+        products: [
+          "Sedal Toque de Seda Crema para Peinar Sobre 18ml (Display 12 und)",
+          "Sedal Rizos Definidos Crema para Peinar Sobre 18ml 50% Extra (Display 12 und)",
+          "Sedal Luminous UV Crema para Peinar Sobre 18ml (Display 12 und)"
+        ]
+      },
+      {
+        page: 47, brand: "eGo", title: "eGo Gel Extreme Max, Attraction y Essential",
+        products: [
+          "eGo Gel Extreme Max Pote 110ml",
+          "eGo Gel Extreme Max Pote 240ml",
+          "eGo Gel Extreme Max Pote 500ml",
+          "eGo Gel Attraction Pote 240ml",
+          "eGo Gel Essential Pote 240ml",
+          "eGo Gel Extreme Max Sachet Ristra 15x25ml",
+          "eGo Gel Attraction Sachet Ristra 15x25ml",
+          "eGo Gel Essential Sachet Ristra 15x25ml"
+        ]
+      },
+      {
+        page: 48, brand: "eGo", title: "eGo Gel Ultra Intense y Vitamin Care",
+        products: [
+          "eGo Gel Ultra Intense Pote 110ml",
+          "eGo Gel Ultra Intense Pote 240ml",
+          "eGo Gel Ultra Intense Pote 500ml",
+          "eGo Gel Ultra Intense Duopack 2x240ml",
+          "eGo Gel Vitamin Care Pote 110ml",
+          "eGo Gel Vitamin Care Pote 240ml",
+          "eGo Gel Vitamin Care Pote 500ml",
+          "eGo Gel Ultra Intense Sachet Ristra 15x25ml",
+          "eGo Gel Vitamin Care Sachet Ristra 15x25ml"
+        ]
+      },
+      {
+        page: 49, brand: "eGo", title: "eGo Cera Moldeadora, Crema y Shampoo",
+        products: [
+          "eGo Cera Look Definido Pote 60ml",
+          "eGo Cera Look Definido Pote 160ml",
+          "eGo Cera Look Definido Duopack 2x160ml",
+          "eGo Cera Look Definido Ristra 10x19ml",
+          "eGo Crema para Peinar Sachet Ristra 24x18ml",
+          "eGo Crema Moldeadora Pote 265ml",
+          "eGo Shampoo Black Limpieza Profunda 230ml",
+          "eGo Shampoo 2 en 1 Aloe Boost 230ml"
+        ]
+      },
+      {
+        page: 50, brand: "Pond's", title: "Pond's Cremas Faciales Display Sachets y Ofertas 100g+50g",
+        products: [
+          "Pond's Rejuveness Display 10x8.5g",
+          "Pond's Clarant B3 Display 10x8.5g",
+          "Pond's Crema S Display 10x8.5g",
+          "Pond's Clarant B3 Tarro Oferta 100g + 50g",
+          "Pond's Rejuveness Tarro Oferta 100g + 50g"
+        ]
+      },
+      {
+        page: 51, brand: "Pond's", title: "Pond's Cremas Faciales Tubo y Tarro 50g / 100g",
+        products: [
+          "Pond's Clarant B3 FPS 30 Tubo 100g",
+          "Pond's Clarant B3 FPS 30 Tubo 45g",
+          "Pond's Rejuveness FPS 30 Tubo 45g",
+          "Pond's Rejuveness FPS 30 Tubo 100g",
+          "Pond's Crema S FPS 30 Tubo 100g",
+          "Pond's Bright Miracle BB Cream Tubo 100g",
+          "Pond's Rejuveness Tarro 50g",
+          "Pond's Biohidratante Tarro 50g",
+          "Pond's Crema S Tarro 50g",
+          "Pond's Pepino Crema C Tarro 50g",
+          "Pond's Clarant B3 Piel Seca Tarro 50g",
+          "Pond's Clarant B3 Piel Grasa Tarro 50g",
+          "Pond's Clarant B3 Piel Seca Tarro 100g",
+          "Pond's Clarant B3 Piel Grasa Tarro 100g"
+        ]
+      },
+      {
+        page: 52, brand: "Pond's", title: "Pond's Age Miracle Ultimate Youth Anti-Edad",
+        products: [
+          "Pond's Age Miracle Dipéptido + Retinol Crema Reafirmante 50g",
+          "Pond's Age Miracle Hialurónico + Retinol-C Crema Primeros Signos 50g"
+        ]
+      },
+      {
+        page: 53, brand: "Pond's", title: "Pond's Bright Miracle Ultimate Clarity Niasorcinol",
+        products: [
+          "Pond's Bright Miracle Agua Micelar 300ml",
+          "Pond's Bright Miracle Loción Dual Desmaquillante 200ml",
+          "Pond's Bright Miracle Limpiador Facial 100g",
+          "Pond's Bright Miracle Sérum Facial Anti-Manchas 30ml",
+          "Pond's Bright Miracle Crema Facial Día FPS30 50g",
+          "Pond's Bright Miracle Crema Facial Noche 50g"
+        ]
+      },
+      {
+        page: 54, brand: "Pond's", title: "Pond's Age Miracle Hexyl-Retinol",
+        products: [
+          "Pond's Age Miracle 50x Hexyl-Retinol Sérum Facial 30ml",
+          "Pond's Age Miracle 50x Hialurónico + Vitamina C Sérum 30ml",
+          "Pond's Age Miracle Hexyl-Retinol Crema Noche 50g",
+          "Pond's Age Miracle Hexyl-Retinol Crema Día 50g",
+          "Pond's Age Miracle Hexyl-Retinol Limpiador Facial 100g",
+          "Pond's Age Miracle Hexyl-Retinol Crema para Ojos 15ml"
+        ]
+      },
+      {
+        page: 55, brand: "Pond's", title: "Pond's UV Miracle Protector Solar FPS 50",
+        products: [
+          "Pond's UV Miracle Oil Control FPS 50 40g",
+          "Pond's UV Miracle Bright FPS 50 40g"
+        ]
+      },
+      {
+        page: 56, brand: "Pond's", title: "Pond's Hydra Active Ácido Hialurónico",
+        products: [
+          "Pond's Hydra Active Limpiador Facial 200ml",
+          "Pond's Hydra Active Sérum Hidratante 30ml",
+          "Pond's Hydra Active Gel Hidratante 24h"
+        ]
+      },
+      {
+        page: 57, brand: "Pond's", title: "Pond's Juice Collection Vitamina C",
+        products: [
+          "Pond's Juice Collection Vitamina C Agua Micelar 300ml",
+          "Pond's Juice Collection Vitamina C Sérum Booster 30ml",
+          "Pond's Juice Collection Vitamina C Gel Limpiador Facial",
+          "Pond's Juice Collection Vitamina C Gel Hidratante 110g"
+        ]
+      },
+      {
+        page: 58, brand: "Vasenol / Dove", title: "Cremas Corporales Vasenol y Dove",
+        products: [
+          "Vasenol Recuperación Avanzada Crema Corporal 1L",
+          "Vasenol Recuperación Esencial Crema Corporal 1L",
+          "Vasenol Recuperación Esencial Crema Corporal 400ml",
+          "Dove Body Love Nutrición Intensiva Crema Corporal 400ml",
+          "Dove Body Love Nutrición Esencial Crema Corporal 200ml"
+        ]
+      },
+      {
+        page: 59, brand: "Rexona", title: "Rexona Jabón Antibacterial en Barra",
+        products: [
+          "Rexona Jabón Fresh Limpieza Profunda Pack 3x110g",
+          "Rexona Jabón Avena Nutrición y Suavidad Pack 3x110g",
+          "Rexona Jabón Mix Pack 6x110g",
+          "Rexona Jabón Bamboo & Aloe Pack 3x110g",
+          "Rexona Jabón Limpieza Profunda Individual 110g"
+        ]
+      },
+      {
+        page: 60, brand: "Dove", title: "Dove Jabón Humectante en Barra",
+        products: [
+          "Dove Jabón Original Pack 3x90g",
+          "Dove Jabón Revitalizante Pack 3x90g",
+          "Dove Jabón Antibacterial Cuida & Protege Pack 3x90g",
+          "Dove Jabón Coco y Jazmín Pack 3x90g",
+          "Dove Jabón Original Individual 90g",
+          "Dove Jabón Coco y Jazmín Individual 90g",
+          "Dove Jabón Mix Pack 4x90g"
+        ]
+      },
+      {
+        page: 61, brand: "Dove", title: "Baby Dove Jabón Hipoalergénico",
+        products: [
+          "Baby Dove Jabón Barra Humectación Enriquecida Pack 3x75g",
+          "Baby Dove Jabón Líquido Humectación Enriquecida 200ml",
+          "Baby Dove Jabón Barra Humectación Sensible Pack 3x75g"
+        ]
+      },
+      {
+        page: 62, brand: "Fortident", title: "Fortident Crema Dental",
+        products: [
+          "Fortident Blanqueadora Bicarbonato Tubo 76g",
+          "Fortident Cuatriacción Limpieza Profunda Tubo 76g",
+          "Fortident Total Protect Tubo 76g",
+          "Fortident Limpieza Profunda Pague 2 Lleve 3 (3x85g)",
+          "Fortident Blanqueadora Econopack X3 (3x85g)",
+          "Fortident Total Protect Econopack X3 (3x85g)"
+        ]
+      },
+      {
+        page: 63, brand: "3D", title: "3D Detergente Multiusos Explosión Cítrica / Floral",
+        products: [
+          "3D Detergente Multiusos 5kg",
+          "3D Detergente Multiusos 3kg",
+          "3D Detergente Multiusos 2kg",
+          "3D Detergente Multiusos 1kg",
+          "3D Detergente Multiusos 500g",
+          "3D Detergente Multiusos 250g",
+          "3D Detergente Multiusos 125g"
+        ]
+      },
+      {
+        page: 64, brand: "3D", title: "3D Detergente Lavanda y Flores",
+        products: [
+          "3D Lavanda y Flores Detergente Polvo 3kg",
+          "3D Lavanda y Flores Detergente Polvo 2kg",
+          "3D Lavanda y Flores Detergente Polvo 1kg",
+          "3D Lavanda y Flores Detergente Polvo 500g",
+          "3D Lavanda y Flores Detergente Polvo 250g",
+          "3D Lavanda y Flores Detergente Polvo 125g"
+        ]
+      },
+      {
+        page: 65, brand: "3D", title: "3D Manzana Polvo y Detergente Líquido",
+        products: [
+          "3D Manzana Detergente Polvo 3kg",
+          "3D Manzana Detergente Polvo 2kg",
+          "3D Manzana Detergente Polvo 1kg",
+          "3D Manzana Detergente Polvo 500g",
+          "3D Manzana Detergente Líquido 240ml",
+          "3D Manzana Detergente Líquido Botella 1L",
+          "3D Manzana Detergente Líquido Doypack 1.8L",
+          "3D Manzana Detergente Líquido Botella 2L",
+          "3D Manzana Detergente Líquido Botella 4L"
+        ]
+      },
+      {
+        page: 66, brand: "Fab", title: "Fab Ultra Flash Detergente en Polvo",
+        products: [
+          "Fab Ultra Flash Detergente Polvo 5kg",
+          "Fab Ultra Flash Detergente Polvo 4kg",
+          "Fab Ultra Flash Detergente Polvo 3kg",
+          "Fab Ultra Flash Detergente Polvo 2kg",
+          "Fab Ultra Flash Detergente Polvo 1kg",
+          "Fab Ultra Flash Detergente Polvo 700g",
+          "Fab Ultra Flash Detergente Polvo 450g",
+          "Fab Ultra Flash Detergente Polvo 225g",
+          "Fab Ultra Flash Detergente Polvo 100g"
+        ]
+      },
+      {
+        page: 67, brand: "Fab", title: "Fab Ultra Flash Detergente Líquido y Vibra Color",
+        products: [
+          "Fab Ultra Flash Detergente Líquido Doypack 300ml",
+          "Fab Ultra Flash Detergente Líquido Doypack 900ml",
+          "Fab Ultra Flash Detergente Líquido Doypack 1.3L",
+          "Fab Ultra Flash Detergente Líquido Doypack 1.8L",
+          "Fab Ultra Flash Vibra Color Líquido 1.8L",
+          "Fab Ultra Flash Concentrado Doypack 330ml (Rinde 2L)",
+          "Fab Ultra Flash Detergente Líquido Botella 3L",
+          "Fab Ultra Flash Vibra Color Botella 5L"
+        ]
+      },
+      {
+        page: 68, brand: "Aromatel", title: "Aromatel Suavizante 900ml Variedades",
+        products: [
+          "Aromatel Suavizante Floral 900ml",
+          "Aromatel Suavizante Frambuesa y Flor de Cerezo 900ml",
+          "Aromatel Suavizante Manzana y Gardenia 900ml"
+        ]
+      },
+      {
+        page: 69, brand: "Aromatel", title: "Aromatel Suavizante 2500ml Variedades",
+        products: [
+          "Aromatel Suavizante Floral 2500ml",
+          "Aromatel Suavizante Mandarina y Flor de Loto 2500ml",
+          "Aromatel Suavizante Manzana y Gardenia 2500ml"
+        ]
+      },
+      {
+        page: 70, brand: "Aromatel", title: "Aromatel Líquido 1.8L y 4L",
+        products: [
+          "Aromatel Suavizante Floral 1.8L",
+          "Aromatel Suavizante Floral Garrafa 4L"
+        ]
+      },
+      {
+        page: 71, brand: "Aromatel", title: "Aromatel Ahorra Pack 420ml Variedades",
+        products: [
+          "Aromatel Suavizante Frambuesa y Flor de Cerezo 420ml",
+          "Aromatel Suavizante Floral 420ml",
+          "Aromatel Suavizante Manzana y Gardenia 420ml",
+          "Aromatel Suavizante Mandarina y Flor de Loto 420ml"
+        ]
+      },
+      {
+        page: 72, brand: "Aromatel", title: "Aromatel Doypack Floral 900ml y 1.3L",
+        products: [
+          "Aromatel Doypack Floral 900ml",
+          "Aromatel Doypack Floral 1.3L"
+        ]
+      },
+      {
+        page: 73, brand: "Lavomatic", title: "Lavomatic Detergente Líquido",
+        products: [
+          "Lavomatic Detergente Líquido Doypack 1.8L",
+          "Lavomatic by Fab Detergente Líquido Doypack 1.3L",
+          "Lavomatic by Fab Detergente Líquido Doypack 1.8L",
+          "Lavomatic Detergente Líquido Botella 3L"
+        ]
+      },
+      {
+        page: 74, brand: "Vel Rosita", title: "Vel Rosita Jabón en Barra y Detergente Líquido",
+        products: [
+          "Vel Rosita Jabón Barra Individual 180g",
+          "Vel Rosita Jabón Barra Pack 3x180g",
+          "Vel Rosita Detergente Líquido Doypack 300ml",
+          "Vel Rosita Detergente Líquido Doypack 900ml",
+          "Vel Rosita Detergente Líquido Doypack 1.8L",
+          "Vel Rosita Detergente Líquido Botella 3L"
+        ]
+      },
+      {
+        page: 75, brand: "Coco Varela", title: "Coco Varela Jabón en Barra y Detergente Líquido",
+        products: [
+          "Coco Varela Jabón Barra Individual 180g",
+          "Coco Varela Jabón Barra Pack 3x300g",
+          "Coco Varela Detergente Líquido Doypack 300ml",
+          "Coco Varela Detergente Líquido Doypack 900ml",
+          "Coco Varela Detergente Líquido Doypack 1.8L",
+          "Coco Varela Detergente Líquido Botella 3L"
+        ]
+      },
+      {
+        page: 76, brand: "Barrigón", title: "Barrigón Jabón en Barra",
+        products: [
+          "Barrigón Jabón para Lavar Barra Pack 2x400g"
+        ]
+      },
+      {
+        page: 77, brand: "Puro", title: "Puro Fuerza Azul Jabón en Barra",
+        products: [
+          "Puro Fuerza Azul Bicarbonato Jabón Barra 360g",
+          "Puro Fuerza Azul Jabón Barra 320g",
+          "Puro Fuerza Azul Bicarbonato Jabón Barra 180g",
+          "Puro Fuerza Azul Súper Precio Pack 3x215g"
+        ]
+      },
+      {
+        page: 78, brand: "Fab", title: "Fab Multiusos Jabón en Barra",
+        products: [
+          "Fab Multiusos Floral Barra 200g",
+          "Fab Multiusos Floral Barra 300g",
+          "Fab Multiusos Arrancagrasa Limón Barra 300g"
+        ]
+      },
+      {
+        page: 80, brand: "Perfumería", title: "Colección Premium Perfumes 30ml a Base de Aceite",
+        products: [
+          "Perfume 30ml Chanel",
+          "Perfume 30ml Dior Sauvage",
+          "Perfume 30ml Carolina Herrera 212",
+          "Perfume 30ml Tommy Hilfiger",
+          "Perfume 30ml Lattafa Yara",
+          "Perfume 30ml Lattafa Asad",
+          "Perfume 30ml Club de Nuit",
+          "Perfume 30ml Armani",
+          "Perfume 30ml Amber Temptation"
+        ]
+      },
+      { page: 81, brand: "Cierre", title: "Univentas Caquetá - Gracias por su Compra", products: [] }
+    ];
+
+    const BULK_BRANDS = new Set(["3D", "Fab", "Aromatel", "Lavomatic", "Vel Rosita", "Coco Varela", "Barrigón", "Puro"]);
+
+    function getDefaultUnit(productName, brand) {
+      const lower = productName.toLowerCase();
+      if (lower.includes("display") || lower.includes("caja")) return "Caja";
+      if (lower.includes("detergente") || lower.includes("polvo") || BULK_BRANDS.has(brand)) return "Paca";
+      return "Unid.";
+    }
+
+    function formatUnitLabel(unit, qty) {
+      if (unit === "Unid.") return "Unid.";
+      if (unit === "Caja") return qty === 1 ? "Caja" : "Cajas";
+      if (unit === "Paca") return qty === 1 ? "Paca" : "Pacas";
+      return unit;
+    }
+
+    function makeCartKey(productName, unit) {
+      return `${productName}__${unit}`;
+    }
+
+    function normalizeCart(rawCart) {
+      const normalized = {};
+      if (!rawCart || typeof rawCart !== "object") return normalized;
+      Object.entries(rawCart).forEach(([key, val]) => {
+        if (!val || typeof val.qty !== "number" || val.qty <= 0) return;
+        const unit = val.unit || "Unid.";
+        const productName = val.productName || key.split("__")[0];
+        const brand = val.brand || "Unilever";
+        const newKey = makeCartKey(productName, unit);
+        if (!normalized[newKey]) {
+          normalized[newKey] = { productName, brand, unit, qty: 0 };
+        }
+        normalized[newKey].qty += val.qty;
+      });
+      return normalized;
+    }
+
+    let cart = normalizeCart(JSON.parse(localStorage.getItem("univentas_cart_v2") || localStorage.getItem("univentas_cart_v1") || "{}"));
+    let selectedUnitByProduct = {};
+    let activeBrand = "Todas";
+    let searchQuery = "";
+    let pdfDocument = null;
+    const renderedPages = new Set();
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    async function loadPdf() {
+      try {
+        const encodedUrl = encodeURI(PDF_FILENAME);
+        pdfDocument = await pdfjsLib.getDocument(encodedUrl).promise;
+        setupLazyObserver();
+      } catch (err) {
+        const errBox = document.getElementById("pdfError");
+        errBox.style.display = "block";
+        errBox.innerHTML = `⚠️ No se pudo cargar el archivo <strong>${PDF_FILENAME}</strong>. Asegúrate de que esté en la misma carpeta que este <code>index.html</code> en GitHub.`;
+      }
+    }
+
+    async function renderPdfPage(pageNumber, canvas) {
+      if (!pdfDocument || renderedPages.has(pageNumber) || pageNumber > pdfDocument.numPages) return;
+      renderedPages.add(pageNumber);
+
+      try {
+        const page = await pdfDocument.getPage(pageNumber);
+        const containerWidth = canvas.parentElement.clientWidth || 680;
+        const unscaledViewport = page.getViewport({ scale: 1 });
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const scale = (containerWidth / unscaledViewport.width) * dpr;
+        const viewport = page.getViewport({ scale });
+
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext("2d");
+
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const placeholder = canvas.parentElement.querySelector(".loading-placeholder");
+        if (placeholder) placeholder.remove();
+      } catch (e) {
+        console.error("Error renderizando página " + pageNumber, e);
+      }
+    }
+
+    function setupLazyObserver() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const pageNum = parseInt(entry.target.dataset.page, 10);
+            const canvas = entry.target.querySelector("canvas");
+            if (canvas) renderPdfPage(pageNum, canvas);
+          }
+        });
+      }, { rootMargin: "400px 0px" });
+
+      document.querySelectorAll(".page-card").forEach(card => observer.observe(card));
+    }
+
+    function renderBrandFilters() {
+      const container = document.getElementById("brandFilters");
+      const brands = ["Todas", ...new Set(CATALOG_PAGES.filter(p => p.products.length > 0).map(p => p.brand))];
+
+      container.innerHTML = brands.map(brand => `
+        <button class="brand-pill ${activeBrand === brand ? 'active' : ''}" onclick="setBrandFilter('${brand.replace(/'/g, "\\'")}')">
+          ${brand}
+        </button>
+      `).join("");
+    }
+
+    function setBrandFilter(brand) {
+      activeBrand = brand;
+      renderBrandFilters();
+      renderCatalog();
+    }
+
+    function getActiveUnitForProduct(productName, brand) {
+      if (selectedUnitByProduct[productName]) return selectedUnitByProduct[productName];
+      const existingEntry = Object.values(cart).find(item => item.productName === productName);
+      if (existingEntry) {
+        selectedUnitByProduct[productName] = existingEntry.unit;
+        return existingEntry.unit;
+      }
+      const defUnit = getDefaultUnit(productName, brand);
+      selectedUnitByProduct[productName] = defUnit;
+      return defUnit;
+    }
+
+    function renderProductCard(prod, brand) {
+      const currentUnit = getActiveUnitForProduct(prod, brand);
+      const itemKey = makeCartKey(prod, currentUnit);
+      const qty = cart[itemKey]?.qty || 0;
+      const safeProd = prod.replace(/'/g, "\\'");
+      const safeBrand = brand.replace(/'/g, "\\'");
+
+      const optionsHtml = FORMAT_OPTIONS.map(u =>
+        `<option value="${u}" ${u === currentUnit ? 'selected' : ''}>${u}</option>`
+      ).join("");
+
+      return `
+        <div class="product-item ${qty > 0 ? 'in-cart' : ''}" data-prod="${prod.replace(/"/g, '&quot;')}">
+          <span class="product-name">${prod}</span>
+          <div class="product-actions">
+            <select class="unit-select" aria-label="Formato" onchange="changeProductUnit('${safeProd}', '${safeBrand}', this.value)">
+              ${optionsHtml}
+            </select>
+            ${qty === 0
+              ? `<button class="btn-add" onclick="addSelectedProduct('${safeProd}', '${safeBrand}')">+ Agregar</button>`
+              : `<div class="qty-control">
+                   <button class="qty-btn" onclick="updateCartItem('${safeProd}', '${safeBrand}', '${currentUnit}', -1)">−</button>
+                   <span class="qty-val">${qty}</span>
+                   <button class="qty-btn" onclick="updateCartItem('${safeProd}', '${safeBrand}', '${currentUnit}', 1)">+</button>
+                 </div>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function changeProductUnit(productName, brand, newUnit) {
+      selectedUnitByProduct[productName] = newUnit;
+      refreshProductCard(productName, brand);
+    }
+
+    function addSelectedProduct(productName, brand) {
+      const unit = getActiveUnitForProduct(productName, brand);
+      updateCartItem(productName, brand, unit, 1);
+    }
+
+    function refreshProductCard(productName, brand) {
+      const items = document.querySelectorAll(".product-item");
+      items.forEach(el => {
+        if (el.dataset.prod === productName) {
+          el.outerHTML = renderProductCard(productName, brand);
+        }
+      });
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalogContainer");
+      const q = searchQuery.trim().toLowerCase();
+
+      const filteredPages = CATALOG_PAGES.filter(item => {
+        if (item.products.length === 0 && (activeBrand !== "Todas" || q !== "")) return false;
+        if (activeBrand !== "Todas" && item.brand !== activeBrand) return false;
+        if (q !== "") {
+          const matchTitle = item.title.toLowerCase().includes(q) || item.brand.toLowerCase().includes(q);
+          const matchProduct = item.products.some(prod => prod.toLowerCase().includes(q));
+          return matchTitle || matchProduct;
+        }
+        return true;
+      });
+
+      renderedPages.clear();
+
+      if (filteredPages.length === 0) {
+        container.innerHTML = `<div class="empty-cart-msg">No se encontraron productos con "<strong>${searchQuery}</strong>".</div>`;
+        return;
+      }
+
+      container.innerHTML = filteredPages.map(item => {
+        const visibleProducts = q === ""
+          ? item.products
+          : item.products.filter(p => p.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q) || p.title.toLowerCase().includes(q));
+
+        const productsHtml = visibleProducts.length > 0 ? `
+          <div class="products-section">
+            <div class="products-section-label">Referencias de esta página (${visibleProducts.length}) · Unid. / Caja / Paca:</div>
+            <div class="products-grid">
+              ${visibleProducts.map(prod => renderProductCard(prod, item.brand)).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        return `
+          <article class="page-card" data-page="${item.page}">
+            <div class="page-header">
+              <span class="page-title">${item.title}</span>
+              <span class="page-num-badge">Pág. ${item.page}</span>
+            </div>
+            <div class="canvas-wrapper">
+              <div class="loading-placeholder">Cargando página ${item.page}...</div>
+              <canvas></canvas>
+            </div>
+            ${productsHtml}
+          </article>
+        `;
+      }).join("");
+
+      if (pdfDocument) {
+        setupLazyObserver();
+      }
+    }
+
+    function saveCart() {
+      localStorage.setItem("univentas_cart_v2", JSON.stringify(cart));
+      updateCartBar();
+      renderExtraPartsButtons();
+    }
+
+    function updateCartItem(productName, brand, unit, delta) {
+      const key = makeCartKey(productName, unit);
+      if (!cart[key]) {
+        cart[key] = { productName, brand, unit, qty: 0 };
+      }
+      cart[key].qty += delta;
+      if (cart[key].qty <= 0) {
+        delete cart[key];
+      }
+      saveCart();
+      refreshProductCard(productName, brand);
+      if (document.getElementById("cartModal").classList.contains("open")) {
+        renderCartModal();
+      }
+    }
+
+    function updateCartBar() {
+      const entries = Object.values(cart);
+      const totalRefs = entries.length;
+      const totalRenglones = entries.reduce((acc, item) => acc + item.qty, 0);
+
+      document.getElementById("cartTotalUnits").textContent = totalRenglones;
+      document.getElementById("cartSummaryText").textContent = totalRefs === 0
+        ? "Tu pedido está vacío"
+        : `${totalRefs} ${totalRefs === 1 ? "ítem" : "ítems"} · ${totalRenglones} cant. en pedido`;
+    }
+
+    function buildOrderChunks(entries, clientName, clientAddress) {
+      const totalsByFormat = {};
+      entries.forEach(info => {
+        const unitLabel = formatUnitLabel(info.unit, info.qty);
+        totalsByFormat[unitLabel] = (totalsByFormat[unitLabel] || 0) + info.qty;
+      });
+      const resumenFormatos = Object.entries(totalsByFormat)
+        .map(([label, sum]) => `${sum} ${label}`)
+        .join(" | ");
+
+      const headerLines = [
+        "*PEDIDO UNILEVER - UNIVENTAS*",
+        "Asesor: EDINSON ANDRÉS POLO (Zona Sur)",
+        `Cliente: ${clientName}`
+      ];
+      if (clientAddress) headerLines.push(`Obs: ${clientAddress}`);
+
+      const totalParts = Math.ceil(entries.length / MAX_ITEMS_PER_MESSAGE);
+      const chunks = [];
+
+      for (let partIndex = 0; partIndex < totalParts; partIndex++) {
+        const start = partIndex * MAX_ITEMS_PER_MESSAGE;
+        const end = Math.min(start + MAX_ITEMS_PER_MESSAGE, entries.length);
+        const slice = entries.slice(start, end);
+
+        const partLines = [
+          ...headerLines,
+          partIndex === 0 ? "--- DETALLE ---" : `--- DETALLE (PARTE ${partIndex + 1} DE ${totalParts}) ---`
+        ];
+
+        slice.forEach((info, idxInSlice) => {
+          const globalNumber = start + idxInSlice + 1;
+          const unitLabel = formatUnitLabel(info.unit, info.qty);
+          partLines.push(`${globalNumber}. ${info.qty} ${unitLabel} - ${info.productName}`);
+        });
+
+        partLines.push("---------------");
+        partLines.push(`Parte ${partIndex + 1} de ${totalParts} (${slice.length} ítems en este mensaje)`);
+        if (partIndex === totalParts - 1) {
+          partLines.push(`Total Pedido: ${entries.length} ítems | ${resumenFormatos}`);
+        }
+
+        chunks.push(partLines.join("\n"));
+      }
+
+      return chunks;
+    }
+
+    function renderExtraPartsButtons() {
+      const extraBox = document.getElementById("extraPartsBox");
+      const mainBtn = document.getElementById("sendWhatsappBtn");
+      if (!extraBox || !mainBtn) return;
+
+      const entries = Object.values(cart).filter(item => item.qty > 0);
+      const totalParts = Math.ceil(entries.length / MAX_ITEMS_PER_MESSAGE);
+
+      mainBtn.textContent = totalParts > 1
+        ? `📲 Enviar Parte 1 de ${totalParts}`
+        : "📲 Enviar pedido por WhatsApp";
+
+      if (totalParts <= 1) {
+        extraBox.innerHTML = "";
+        return;
+      }
+
+      let buttonsHtml = "";
+      for (let i = 1; i < totalParts; i++) {
+        buttonsHtml += `<button type="button" class="btn-part-next" onclick="openOrderPart(${i})">📲 Enviar Parte ${i + 1} de ${totalParts}</button>`;
+      }
+      extraBox.innerHTML = buttonsHtml;
+    }
+
+    function openOrderPart(partZeroBasedIndex) {
+      const entries = Object.values(cart).filter(item => item.qty > 0);
+      if (entries.length === 0) return;
+
+      const clientName = document.getElementById("clientName").value.trim();
+      const clientAddress = document.getElementById("clientAddress").value.trim();
+
+      if (!clientName) {
+        alert("Por favor escribe el nombre del cliente o negocio antes de enviar el pedido.");
+        document.getElementById("clientName").focus();
+        return;
+      }
+
+      const chunks = buildOrderChunks(entries, clientName, clientAddress);
+      const targetText = chunks[partZeroBasedIndex] || chunks[0];
+      const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(targetText)}`;
+      window.open(waUrl, "_blank");
+    }
+
+    function renderCartModal() {
+      const listEl = document.getElementById("cartItemsList");
+      const formEl = document.getElementById("clientFormSection");
+      const footerEl = document.getElementById("modalFooter");
+      const entries = Object.values(cart);
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<div class="empty-cart-msg">Aún no has agregado productos a tu pedido.<br>Elige el formato (<strong>Unid.</strong>, <strong>Caja</strong> o <strong>Paca</strong>) y toca <strong>+ Agregar</strong>.</div>`;
+        formEl.style.display = "none";
+        footerEl.style.display = "none";
+        return;
+      }
+
+      formEl.style.display = "flex";
+      footerEl.style.display = "flex";
+
+      listEl.innerHTML = entries.map(info => {
+        const safeName = info.productName.replace(/'/g, "\\'");
+        const safeBrand = info.brand.replace(/'/g, "\\'");
+        const safeUnit = info.unit.replace(/'/g, "\\'");
+        const unitText = formatUnitLabel(info.unit, info.qty);
+        return `
+          <div class="cart-item-row">
+            <div class="cart-item-info">
+              <div class="cart-item-title">${info.productName}</div>
+              <div class="cart-item-brand">Marca: ${info.brand} · Formato: <strong>${unitText}</strong></div>
+            </div>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', -1)">−</button>
+              <span class="qty-val">${info.qty}</span>
+              <button class="qty-btn" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', 1)">+</button>
+            </div>
+            <button class="btn-remove" onclick="updateCartItem('${safeName}', '${safeBrand}', '${safeUnit}', -${info.qty})">✕</button>
+          </div>
+        `;
+      }).join("");
+
+      renderExtraPartsButtons();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderCatalog();
+    });
+
+    document.getElementById("floatingCartBar").addEventListener("click", () => {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    });
+
+    document.getElementById("closeModalBtn").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+    });
+
+    document.getElementById("cartModal").addEventListener("click", (e) => {
+      if (e.target.id === "cartModal") {
+        document.getElementById("cartModal").classList.remove("open");
+      }
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      if (confirm("¿Seguro que deseas vaciar todo el pedido?")) {
+        cart = {};
+        saveCart();
+        renderCatalog();
+        renderCartModal();
+      }
+    });
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => openOrderPart(0));
+
+    renderBrandFilters();
+    renderCatalog();
+    updateCartBar();
+    loadPdf();
+  </script>
 </body>
 </html>
