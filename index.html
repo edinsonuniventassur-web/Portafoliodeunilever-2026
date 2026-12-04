@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portafolio Unilever · Univentas Zona Sur</title>
+  <title>Portafolio de ventas Unilever · Univentas del Caquetá Zona Sur</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
       --azul: #0033a0;
@@ -27,10 +28,16 @@
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
     }
-    .logo-u {
-      width: 46px; height: 46px; background: var(--blanco); color: var(--azul);
-      border-radius: 12px; display: grid; place-items: center; font-weight: 900; font-size: 24px;
-      margin: 0 auto 10px;
+    .logos-fila {
+      display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 10px;
+    }
+    .logo-marco {
+      width: 64px; height: 54px; background: var(--blanco); color: var(--azul);
+      border-radius: 13px; display: grid; place-items: center;
+      overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    }
+    .logo-img {
+      width: 100%; height: 100%; object-fit: contain; padding: 4px; display: block;
     }
     .encabezado h1 { text-align: center; font-size: 20px; letter-spacing: 0.4px; }
     .encabezado p.sub { text-align: center; font-size: 13px; opacity: 0.92; margin-top: 6px; line-height: 1.4; }
@@ -68,19 +75,35 @@
 
     .contador-info { font-size: 12px; color: var(--suave); padding: 4px 2px 6px; display: flex; justify-content: space-between; }
 
-    .lista { padding: 10px 14px; display: grid; gap: 10px; }
+    .lista { padding: 10px 14px; display: grid; gap: 12px; }
     .tarjeta {
       background: var(--blanco); border: 1px solid var(--borde); border-radius: 14px;
-      padding: 13px; display: flex; flex-direction: column; gap: 9px;
+      padding: 13px; display: flex; flex-direction: column; gap: 10px;
     }
-    .tarjeta-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .tarjeta-cuerpo {
+      display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center;
+    }
+    .foto-caja {
+      width: 92px; height: 92px; border-radius: 11px; border: 1px solid var(--borde);
+      background: var(--azul-claro); overflow: hidden; display: grid; place-items: center;
+      cursor: pointer; position: relative;
+    }
+    .foto-caja canvas, .foto-caja img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+    }
+    .foto-placeholder {
+      font-size: 11px; font-weight: 800; color: var(--azul); text-align: center; padding: 6px; line-height: 1.2;
+    }
+
+    .tarjeta-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
     .marca-badge {
       background: var(--azul-claro); color: var(--azul); font-size: 11px; font-weight: 800;
       padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
     }
-    .emp-texto { font-size: 11px; color: var(--suave); font-weight: 600; text-align: right; }
+    .pag-badge { font-size: 11px; color: var(--suave); font-weight: 700; }
+    .emp-texto { font-size: 11px; color: var(--suave); font-weight: 600; margin-top: 4px; }
     .nombre-prod { font-size: 14px; font-weight: 700; line-height: 1.3; }
-    .det-prod { font-size: 12px; color: var(--suave); }
+    .det-prod { font-size: 12px; color: var(--suave); margin-top: 2px; line-height: 1.3; }
 
     .accion-fila { display: flex; gap: 8px; align-items: center; }
     select.embalaje {
@@ -139,10 +162,6 @@
       background: #fee2e2; color: #991b1b; border: none; border-radius: 8px;
       padding: 5px 9px; font-weight: 700; cursor: pointer; font-size: 12px;
     }
-    .lote-bloque {
-      border: 1px solid var(--borde); border-radius: 12px; padding: 10px 12px; background: #f8faff;
-      display: flex; flex-direction: column; gap: 8px;
-    }
     .btn-wa {
       background: #16a34a; color: var(--blanco); border: none; border-radius: 10px;
       padding: 11px 14px; font-weight: 800; font-size: 13px; cursor: pointer; width: 100%;
@@ -151,19 +170,28 @@
       background: #e5e7eb; color: #111827; border: none; border-radius: 10px;
       padding: 10px; font-weight: 700; cursor: pointer; width: 100%;
     }
+    .zoom-img {
+      width: 100%; max-height: 55vh; object-fit: contain; border-radius: 12px; background: #f1f5f9;
+    }
   </style>
 </head>
 <body>
 
   <header class="encabezado">
-    <div class="logo-u">U</div>
-    <h1>UNILEVER · UNIVENTAS</h1>
-    <p class="sub">Selecciona productos, embalaje (Unidad, Caja, Display o Paca) y envía tu pedido directo por WhatsApp.</p>
+    <div class="logos-fila">
+      <div class="logo-marco" title="Univentas del Caquetá">
+        <img src="./1000524461.jpg" alt="Logo Univentas del Caquetá" class="logo-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;font-size:22px;&quot;>U</span>';" />
+      </div>
+      <div class="logo-marco" title="Unilever">
+        <img src="./1000524460.png" alt="Logo Unilever" class="logo-img" onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=&quot;font-weight:900;font-size:22px;&quot;>U</span>';" />
+      </div>
+    </div>
+    <h1>Portafolio de ventas Unilever</h1>
+    <p class="sub">Selecciona los productos, el formato (Unid., Caja, Display o Paca) y envía tu pedido directo</p>
     <div class="ficha-asesor">
-      <div class="ficha-fila"><span>Empresa</span><span>UNIVENTAS</span></div>
+      <div class="ficha-fila"><span>Empresa</span><span>UNIVENTAS DEL CAQUETÁ</span></div>
       <div class="ficha-fila"><span>Asesor Comercial</span><span>EDINSON ANDRÉS POLO</span></div>
       <div class="ficha-fila"><span>Cobertura</span><span>ZONA SUR</span></div>
-      <div class="ficha-fila"><span>WhatsApp</span><span>+57 322 810 3836</span></div>
     </div>
   </header>
 
@@ -186,6 +214,7 @@
     <button id="btn-abrir-pedido" class="btn-revisar">Revisar Pedido →</button>
   </div>
 
+  <!-- Modal Pedido -->
   <div id="modal-fondo" class="modal-fondo">
     <div class="modal">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -200,155 +229,131 @@
     </div>
   </div>
 
+  <!-- Modal Ampliar Imagen -->
+  <div id="modal-imagen" class="modal-fondo">
+    <div class="modal">
+      <h2 id="titulo-zoom">Vista del producto</h2>
+      <p id="subtitulo-zoom" class="det-prod"></p>
+      <img id="img-zoom" class="zoom-img" alt="Vista ampliada del producto" />
+      <button id="btn-cerrar-zoom" class="btn-cerrar">Cerrar vista</button>
+    </div>
+  </div>
+
   <script>
     const WHATSAPP_NUMERO = "573228103836";
     const LIMITE_POR_ENVIO = 100;
+    const ARCHIVO_PDF = "./CATALOGO UNILEVER DIC 2026.pdf";
     const EMBALAJES_GENERALES = ["Unidad", "Caja", "Display", "Paca"];
     const EMBALAJES_DETERGENTES = ["Paca", "Caja", "Display", "Unidad"];
 
     const PRODUCTOS = [
       // FRUCO
-      { id: "fr-1", marca: "Fruco", nombre: "Salsa de Tomate Fruco", detalle: "1000g (Pague 800g Lleve 1000g)", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-2", marca: "Fruco", nombre: "Salsa de Tomate Fruco", detalle: "400g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-3", marca: "Fruco", nombre: "Salsa de Tomate Fruco", detalle: "190g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-4", marca: "Fruco", nombre: "Salsa de Mayonesa Fruco", detalle: "1000g (Pague 800g Lleve 1000g)", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-5", marca: "Fruco", nombre: "Salsa de Mayonesa Fruco", detalle: "380g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-6", marca: "Fruco", nombre: "Salsa de Mayonesa Fruco", detalle: "190g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-7", marca: "Fruco", nombre: "Salsa de Tomate Fruco", detalle: "120g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-8", marca: "Fruco", nombre: "Salsa de Mayonesa Fruco", detalle: "120g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-9", marca: "Fruco", nombre: "Salsa BBQ Ahumada Fruco", detalle: "120g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-10", marca: "Fruco", nombre: "Salsa BBQ Picante Fruco", detalle: "120g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-11", marca: "Fruco", nombre: "Salsa de Tomate Fruco", detalle: "12 sachets x 80g (960g)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-      { id: "fr-12", marca: "Fruco", nombre: "Salsa con Mostaza Fruco", detalle: "12 sachets x 80g (960g)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-      { id: "fr-13", marca: "Fruco", nombre: "Salsa BBQ Ahumada Fruco", detalle: "12 sachets x 80g (960g)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-      { id: "fr-14", marca: "Fruco", nombre: "Salsa Rosada Fruco", detalle: "12 sachets x 80g (960g)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-      { id: "fr-15", marca: "Fruco", nombre: "Mayonesa Suprema Fruco", detalle: "440g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-16", marca: "Fruco", nombre: "Mayonesa Suprema Artesanal Fruco", detalle: "140g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-17", marca: "Fruco", nombre: "Mayonesa Lyte Fruco", detalle: "380g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-18", marca: "Fruco", nombre: "Pasta de Tomate Lyte Fruco", detalle: "180g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-19", marca: "Fruco", nombre: "Salsa BBQ Artesanal Fruco", detalle: "180g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-20", marca: "Fruco", nombre: "Salsa con Mostaza Fruco", detalle: "200g / 330g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-21", marca: "Fruco", nombre: "Mayoajo Fruco", detalle: "190g / 340g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-22", marca: "Fruco", nombre: "Mayo Parrilla Fruco", detalle: "200g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-23", marca: "Fruco", nombre: "Salsa Rosada Fruco", detalle: "180g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-24", marca: "Fruco", nombre: "Del Huerto Mayonesa Pack del Ahorro", detalle: "1000g", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-25", marca: "Fruco", nombre: "Del Huerto Salsa de Tomate Súper Precio", detalle: "380g / 1kg", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-26", marca: "Fruco", nombre: "Salsa China Fruco", detalle: "165ml", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-27", marca: "Fruco", nombre: "Salsa Carnes Fruco", detalle: "165ml / 265ml", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-28", marca: "Fruco", nombre: "Salsa Ají Fruco", detalle: "165ml", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-29", marca: "Fruco", nombre: "Salsa Soya Fruco", detalle: "165ml", embalajes: EMBALAJES_GENERALES },
-      { id: "fr-30", marca: "Fruco", nombre: "Salsa Negra Fruco", detalle: "165ml", embalajes: EMBALAJES_GENERALES },
+      { id: "fr-1", pag: 2, marca: "Fruco", nombre: "Salsa de Tomate / Mayonesa Fruco", detalle: "1000g (Pague 800g Lleve 1000g), 400g, 380g, 190g", embalajes: EMBALAJES_GENERALES },
+      { id: "fr-2", pag: 3, marca: "Fruco", nombre: "Salsa de Tomate y Mayonesa Fruco", detalle: "120g · Salsa BBQ Ahumada y Picante 120g", embalajes: EMBALAJES_GENERALES },
+      { id: "fr-3", pag: 4, marca: "Fruco", nombre: "Fruco Cajas Sachets 12x80g (960g)", detalle: "Tomate, Salsa con Mostaza, BBQ Ahumada, Salsa Rosada", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
+      { id: "fr-4", pag: 5, marca: "Fruco", nombre: "Fruco Línea Vidrio y Plástico Innovador", detalle: "Suprema 440g, Tomate 400g, Mayoajo 340g, Mayo Parrilla / Mayonesa / Mostaza 330g", embalajes: EMBALAJES_GENERALES },
+      { id: "fr-5", pag: 6, marca: "Fruco", nombre: "Fruco Especialidades y Lyte", detalle: "Mayonesa Suprema 140g, Mayonesa Lyte 380g, Pasta Tomate Lyte 180g, BBQ Artesanal 180g, Mostaza 200g, Mayoajo 190g, Rosada 180g, Mayo Parrilla 200g", embalajes: EMBALAJES_GENERALES },
+      { id: "fr-6", pag: 7, marca: "Fruco", nombre: "Fruco Del Huerto Línea Económica", detalle: "Mayonesa Pack del Ahorro 1000g, Salsa de Tomate Súper Precio 380g / 1kg", embalajes: EMBALAJES_GENERALES },
+      { id: "fr-7", pag: 8, marca: "Fruco", nombre: "Fruco Salsas Sazonadoras", detalle: "Salsa China 165ml, Salsa Carnes 165ml/265ml, Salsa Ají 165ml, Salsa Soya 165ml, Salsa Negra 165ml", embalajes: EMBALAJES_GENERALES },
 
       // MAIZENA
-      { id: "mz-1", marca: "Maizena", nombre: "Fécula de Maíz Maizena", detalle: "720g", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-2", marca: "Maizena", nombre: "Fécula de Maíz Maizena", detalle: "450g (Pague 380g Lleve 450g)", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-3", marca: "Maizena", nombre: "Fécula de Maíz Maizena", detalle: "90g", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-4", marca: "Maizena", nombre: "Colada Maizena Vainilla", detalle: "180g", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-5", marca: "Maizena", nombre: "Colada Maizena Fresa", detalle: "Display 18x28g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-      { id: "mz-6", marca: "Maizena", nombre: "Colada Maizena Vainilla", detalle: "Display 18x28g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-      { id: "mz-7", marca: "Maizena", nombre: "Colada Maizena Arequipe", detalle: "Display 18x28g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-      { id: "mz-8", marca: "Maizena", nombre: "Colada Maizena Ristra Surtida", detalle: "18 sobres x 28g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-      { id: "mz-9", marca: "Maizena", nombre: "Natilla Maizena Coco", detalle: "300g", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-10", marca: "Maizena", nombre: "Natilla Maizena Arequipe", detalle: "300g", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-11", marca: "Maizena", nombre: "Natilla Maizena Milo", detalle: "300g", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-12", marca: "Maizena", nombre: "Natilla Maizena Tres Leches", detalle: "300g", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-13", marca: "Maizena", nombre: "Natilla Maizena Tradicional", detalle: "300g", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-14", marca: "Maizena", nombre: "Natilla Maizena Maracuyá", detalle: "300g", embalajes: EMBALAJES_GENERALES },
-      { id: "mz-15", marca: "Maizena", nombre: "Buñuelos Maizena", detalle: "300g", embalajes: EMBALAJES_GENERALES },
+      { id: "mz-1", pag: 9, marca: "Maizena", nombre: "Maizena Colada 180g + Féculas", detalle: "Colada Vainilla 180g; Fécula 720g, 450g (Pague 380g Lleve 450g), 90g", embalajes: EMBALAJES_GENERALES },
+      { id: "mz-2", pag: 10, marca: "Maizena", nombre: "Maizena Coladas 28g + Ristra Surtida", detalle: "Display 18x28g (Fresa, Vainilla, Arequipe) y Ristra Surtida 18 sobres x 28g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
+      { id: "mz-3", pag: 11, marca: "Maizena", nombre: "Maizena Temporada Navideña y Postres", detalle: "Natilla Coco, Arequipe, Milo, Tres Leches, Tradicional, Maracuyá y Buñuelos 300g", embalajes: EMBALAJES_GENERALES },
 
       // REXONA
-      { id: "rx-1", marca: "Rexona", nombre: "Aerosol Rexona Tono Perfecto 72h", detalle: "Dama", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-2", marca: "Rexona", nombre: "Aerosol Rexona Bamboo & Aloe Vera 72h", detalle: "2x Precio Especial", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-3", marca: "Rexona", nombre: "Aerosol Rexona Clinical Expert Classic 3x 96h", detalle: "150ml / 85g", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-4", marca: "Rexona", nombre: "Aerosol Rexona Men Clinical Expert Clean 3x", detalle: "Caballero", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-5", marca: "Rexona", nombre: "Aerosol Rexona Men V8 72h", detalle: "2x 150ml / 87g", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-6", marca: "Rexona", nombre: "Aerosol Rexona Xtracool 72h", detalle: "150ml / 87g", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-7", marca: "Rexona", nombre: "Aerosol Rexona Antibacterial + Invisible 72h", detalle: "150ml / 87g", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-8", marca: "Rexona", nombre: "Rexona Men Clinical Clean Crema", detalle: "60g / 30g / Sachet 8.5g", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-9", marca: "Rexona", nombre: "Rexona Rollón V8 48h", detalle: "30ml / 50ml", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-10", marca: "Rexona", nombre: "Rexona Dama Clinical Classic Crema", detalle: "60g / 30g / Sachet 8.5g", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-11", marca: "Rexona", nombre: "Rexona Dama Bamboo Rollón", detalle: "30ml / 50ml", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-12", marca: "Rexona", nombre: "Rexona Rollón Dama y Caballero", detalle: "50ml (Xtra Cool / Powder Dry / Bamboo Fresh)", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-13", marca: "Rexona", nombre: "Rexona Men Barra Clinical / Xtracool / Sport / V8", detalle: "48g-50g + Gel 113g", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-14", marca: "Rexona", nombre: "Rexona Barra Dama / Clinical / Motionsense", detalle: "46g-50g", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-15", marca: "Rexona", nombre: "Rexona Talco Desodorante para Pies", detalle: "180g+55g / 300g+85g", embalajes: EMBALAJES_GENERALES },
-      { id: "rx-16", marca: "Rexona", nombre: "Jabón Rexona Antibacterial Barra", detalle: "3x110g (16 und/caja) / 6x110g / 48 und/caja", embalajes: ["Caja", "Paca", "Unidad", "Display"] },
+      { id: "rx-1", pag: 12, marca: "Rexona", nombre: "Rexona Portafolio Aerosoles", detalle: "Tono Perfecto 72h, Bamboo & Aloe 2x, Clinical Expert Classic 3x 96h, Men Clinical Clean 3x, Men V8 2x, Xtracool 72h, Antibacterial + Invisible 72h", embalajes: EMBALAJES_GENERALES },
+      { id: "rx-2", pag: 13, marca: "Rexona", nombre: "Rexona Clinical Crema, Rollón V8 y Bamboo", detalle: "Men Clinical Clean 60g/30g/Sachet 8.5g, Rollón V8 30ml, Dama Clinical Classic 60g/30g/Sachet 8.5g, Bamboo Rollón 30ml", embalajes: EMBALAJES_GENERALES },
+      { id: "rx-3", pag: 14, marca: "Rexona", nombre: "Rexona Rollón 50ml Dama y Caballero", detalle: "Xtra Cool, V8, Clinical Expert 3x, Powder Dry, Bamboo Fresh", embalajes: EMBALAJES_GENERALES },
+      { id: "rx-4", pag: 15, marca: "Rexona", nombre: "Rexona Men Barra Clinical 48g + Gel 113g", detalle: "Clean, Xtracool, V8, Sport Strength, Antibacterial + Invisible", embalajes: EMBALAJES_GENERALES },
+      { id: "rx-5", pag: 16, marca: "Rexona", nombre: "Rexona Línea Seca Barra 46g-50g", detalle: "Extra Control, Classic 3x, Motionsense Cotton Dry, Powder Dry, Bamboo & Aloe Vera", embalajes: EMBALAJES_GENERALES },
+      { id: "rx-6", pag: 17, marca: "Rexona", nombre: "Rexona Talco Desodorante para Pies", detalle: "Individual 55g, Oferta 180g+55g, Súper Oferta 300g+85g", embalajes: EMBALAJES_GENERALES },
+      { id: "rx-7", pag: 61, marca: "Rexona", nombre: "Jabón Rexona Antibacterial Barra", detalle: "Fresh / Avena / Bamboo / Limpieza Profunda 3x110g (16 und/caja), Mix 6x110g (8 und), 48 und/caja", embalajes: ["Caja", "Paca", "Unidad", "Display"] },
 
       // DOVE
-      { id: "dv-1", marca: "Dove", nombre: "Dove Rollón Mini Original / Men Clean Comfort", detalle: "30ml", embalajes: EMBALAJES_GENERALES },
-      { id: "dv-2", marca: "Dove", nombre: "Dove Desodorante en Crema Dermoaclarant", detalle: "Caja dispensadora 10x8.5g / Sachet 8.5g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-      { id: "dv-3", marca: "Dove", nombre: "Dove Men+Care Clean Comfort / Invisible Dry", detalle: "Aerosol / X2", embalajes: EMBALAJES_GENERALES },
-      { id: "dv-4", marca: "Dove", nombre: "Dove Dama Invisible Dry / Original / Tono Uniforme", detalle: "2x150ml / 87g-150ml / 145g-250ml", embalajes: EMBALAJES_GENERALES },
-      { id: "dv-5", marca: "Dove", nombre: "Dove Fresh Care Granada & Verbena / Pepino & Té Verde", detalle: "87g-150ml", embalajes: EMBALAJES_GENERALES },
-      { id: "dv-6", marca: "Dove", nombre: "Dove Sachet Shampoo / Acondicionador / Tratamiento", detalle: "18ml / 22ml / 15ml", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
-      { id: "dv-7", marca: "Dove", nombre: "Dove Shampoo Reconstrucción Aminoácido Bio-Protein", detalle: "190ml / 370ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-      { id: "dv-8", marca: "Dove", nombre: "Dove Shampoo Dermacare / Coco / Hialuron / Tri-Óleos / Bond Repair", detalle: "370ml / 350ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-      { id: "dv-9", marca: "Dove", nombre: "Dove Acondicionador Largos Fortalecidos / Bond Repair / Línea 370ml", detalle: "400ml / 250ml / 370ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-      { id: "dv-10", marca: "Dove", nombre: "Dove Súper Ofertas Capilares", detalle: "Pack Shampoo+Acond / Shampoo+Máscara / Pack Completo", embalajes: EMBALAJES_GENERALES },
-      { id: "dv-11", marca: "Dove", nombre: "Dove Anticaspa 2x400ml / Súper Acond 170ml / Máscara 300g", detalle: "Cuidado experto", embalajes: EMBALAJES_GENERALES },
-      { id: "dv-12", marca: "Dove", nombre: "Jabón Dove Humectante / Antibacterial / Coco y Jazmín", detalle: "3x90g (16 und/caja) / 48 und/caja / 4x90g", embalajes: ["Caja", "Paca", "Unidad", "Display"] },
-      { id: "dv-13", marca: "Dove", nombre: "Baby Dove Jabón Barra / Líquido Hipoalergénico", detalle: "3x75g (16 und/caja) / 200ml (12 und/caja)", embalajes: ["Caja", "Paca", "Unidad", "Display"] },
-      { id: "dv-14", marca: "Dove", nombre: "Dove Crema Corporal Body Love", detalle: "Intensiva 400ml / Esencial 200ml (12 und/caja)", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
+      { id: "dv-1", pag: 18, marca: "Dove", nombre: "Dove Mini Rollón 30ml y Crema Dermoaclarant", detalle: "Mini Original 30ml, Mini Men Clean Comfort 30ml, Caja dispensadora 10x8.5g + Sachet 8.5g", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
+      { id: "dv-2", pag: 19, marca: "Dove", nombre: "Dove Rollones Dama y Caballero", detalle: "Original, Tono Uniforme, Pro-Ceramidas, Invisible Dry, Men+Care, Clinical 96h", embalajes: EMBALAJES_GENERALES },
+      { id: "dv-3", pag: 20, marca: "Dove", nombre: "Dove Men+Care Aerosoles", detalle: "Clean Comfort e Invisible Dry 72h / X2 / Cuidado Total", embalajes: EMBALAJES_GENERALES },
+      { id: "dv-4", pag: 21, marca: "Dove", nombre: "Dove Dama Aerosoles y Tono Uniforme", detalle: "Invisible Dry, Original 2x150ml, Tono Uniforme Orquídea, Coco & Lotus, Caléndula", embalajes: EMBALAJES_GENERALES },
+      { id: "dv-5", pag: 22, marca: "Dove", nombre: "Dove Fresh Care y Económico 145g", detalle: "Granada & Verbena, Pepino & Té Verde, Tono Uniforme Rosas & Aloe 87g-150ml; Original 145g-250ml", embalajes: EMBALAJES_GENERALES },
+      { id: "dv-6", pag: 25, marca: "Dove", nombre: "Dove Sobres Capilares Bio-P / Hair Therapy", detalle: "Reconstrucción Aminoácido y Hialuron-VIT Shampoo/Acond 18ml, Anticaspa 2en1 15ml, Tratamiento 22ml", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
+      { id: "dv-7", pag: 26, marca: "Dove", nombre: "Dove Shampoo Reconstrucción Aminoácido 190ml", detalle: "Tecnología Bio-Protein nueva presentación 190ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
+      { id: "dv-8", pag: 27, marca: "Dove", nombre: "Dove Línea Shampoos 370ml / 350ml", detalle: "Dermacare Scalp Anticaspa 2en1, Humectación Coco Antioxi, Hidratación Hialuron-VIT, Reconstrucción Aminoácido, Nutrición Tri-Óleos, Bond Repair Péptido", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
+      { id: "dv-9", pag: 28, marca: "Dove", nombre: "Dove Línea Acondicionadores", detalle: "Largos Fortalecidos + Biotina 400ml, Bond Intense Repair 250ml, Coco / Tri-Óleos / Hialuron / Aminoácido 370ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
+      { id: "dv-10", pag: 29, marca: "Dove", nombre: "Dove Súper Ofertas Reconstrucción Aminoácido", detalle: "Pack Shampoo+Acond 370ml, Pack Shampoo+Máscara 370ml+300g, Pack Completo", embalajes: EMBALAJES_GENERALES },
+      { id: "dv-11", pag: 30, marca: "Dove", nombre: "Dove 3 Soluciones Expertas Capilares", detalle: "Dermacare Scalp Anticaspa 2x400ml, Súper Acondicionador 1min 170ml, Máscara 300g", embalajes: EMBALAJES_GENERALES },
+      { id: "dv-12", pag: 62, marca: "Dove", nombre: "Jabón Dove Barra Humectante / Antibacterial", detalle: "Original, Revigorizante, Coco y Jazmín, Cuidado Indulgente 3x90g (16 und/caja), 48 und/caja, Mix 4x90g (12 und)", embalajes: ["Caja", "Paca", "Unidad", "Display"] },
+      { id: "dv-13", pag: 63, marca: "Dove", nombre: "Baby Dove Jabón Barra y Líquido Hipoalergénico", detalle: "Barra 3x75g (16 und/caja) Humectación Enriquecida / Sensible; Líquido 200ml (12 und/caja)", embalajes: ["Caja", "Paca", "Unidad", "Display"] },
 
       // AXE
-      { id: "ax-1", marca: "Axe", nombre: "Axe Antitranspirante 72h / 48h", detalle: "Apolo / Epic Fresh / Dark Temptation / X2", embalajes: EMBALAJES_GENERALES },
-      { id: "ax-2", marca: "Axe", nombre: "Axe Fine Fragrance Collection Body Spray", detalle: "150ml / 96g (Green Geranium, Blue Lavender, Aqua Citrus, Peach, Cherry)", embalajes: EMBALAJES_GENERALES },
+      { id: "ax-1", pag: 23, marca: "Axe", nombre: "Axe Antitranspirante 72h / 48h", detalle: "Apolo, Epic Fresh, Dark Temptation y Ofertas X2", embalajes: EMBALAJES_GENERALES },
+      { id: "ax-2", pag: 24, marca: "Axe", nombre: "Axe Fine Fragrance Collection Body Spray", detalle: "150ml (96g) · Green Geranium, Blue Lavender, Aqua Citrus, Peach Infusion, Cherry Spritz", embalajes: EMBALAJES_GENERALES },
 
       // SAVITAL
-      { id: "sv-1", marca: "Savital", nombre: "Savital Elixir de Romero, Biotina y Sábila", detalle: "Shampoo / Acondicionador / Tratamiento / Crema para Peinar", embalajes: EMBALAJES_GENERALES },
-      { id: "sv-2", marca: "Savital", nombre: "Savital Tratamiento Sin Enjuague 24h", detalle: "270ml / Sachet 27ml (Jojoba Argán / Niacinamida)", embalajes: EMBALAJES_GENERALES },
-      { id: "sv-3", marca: "Savital", nombre: "Savital Fusión Herbal Niacinamida y Sábila", detalle: "Shampoo 510ml / Acondicionador / Tratamiento / Crema Peinar", embalajes: EMBALAJES_GENERALES },
-      { id: "sv-4", marca: "Savital", nombre: "Savital Rutina Aminoácidos / Hialurónico / Multivitaminas", detalle: "Shampoo 530ml / Acondicionador 490ml / Tratamiento 300ml / Crema 275ml", embalajes: EMBALAJES_GENERALES },
-      { id: "sv-5", marca: "Savital", nombre: "Savital Rutina Jojoba, Argán y Sábila / Fusión Proteínas", detalle: "510ml / 460ml / 700ml / Crema 275ml-300ml", embalajes: EMBALAJES_GENERALES },
-      { id: "sv-6", marca: "Savital", nombre: "Savital Multióleos y Sábila / Anticaspa Té Verde o Menta", detalle: "510ml / 490ml / Crema 275ml", embalajes: EMBALAJES_GENERALES },
-      { id: "sv-7", marca: "Savital", nombre: "Savital Ofertas Especiales X2 / Trío / Megatamaño", detalle: "Shampoo + Acondicionador / Tratamientos", embalajes: EMBALAJES_GENERALES },
-      { id: "sv-8", marca: "Savital", nombre: "Savital Doypack 100ml / 95ml / 350ml", detalle: "Shampoo / Crema para Peinar / Acondicionador", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-      { id: "sv-9", marca: "Savital", nombre: "Savital Display Sobres 20x25ml / Tratamiento 12x33ml", detalle: "150% Más Contenido / 12 und/display", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
+      { id: "sv-1", pag: 31, marca: "Savital", nombre: "Savital Elixir de Romero, Biotina y Sábila", detalle: "Shampoo, Acondicionador, Tratamiento Capilar y Crema para Peinar", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-2", pag: 32, marca: "Savital", nombre: "Savital Tratamiento Sin Enjuague 24h", detalle: "270ml y Sachet 27ml · Jojoba, Argán y Sábila / Fusión Herbal y Niacinamida", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-3", pag: 33, marca: "Savital", nombre: "Savital Fusión Herbal Niacinamida y Sábila", detalle: "Shampoo 510ml, Acondicionador 490ml, Tratamiento 270ml, Crema para Peinar 275ml", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-4", pag: 34, marca: "Savital", nombre: "Savital Rutina Aminoácidos y Rutina Hialurónico", detalle: "Shampoo 530ml/510ml, Acondicionador 490ml, Tratamiento 300ml, Crema para Peinar 275ml/270ml", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-5", pag: 35, marca: "Savital", nombre: "Savital Rutina Multivitaminas y Elixir de Romero", detalle: "Shampoo 530ml, Acondicionador 490ml, Crema para Peinar 275ml, Tratamiento Capilar 300ml", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-6", pag: 36, marca: "Savital", nombre: "Savital Rutina Jojoba, Argán y Fusión Proteínas", detalle: "Jojoba/Argán 510ml/460ml/270ml/275ml; Fusión Proteínas 700ml/300ml", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-7", pag: 37, marca: "Savital", nombre: "Savital Multióleos y Sábila / Anticaspa 510ml", detalle: "Shampoo 510ml, Acondicionador 490ml, Crema Rizos 275ml, Anticaspa Té Verde o Menta 510ml", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-8", pag: 38, marca: "Savital", nombre: "Savital Ofertas Especiales X2", detalle: "Anticaspa, Sérum Aminoácidos, Multivitaminas, Elixir Romero, Complejo Fortificante", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-9", pag: 39, marca: "Savital", nombre: "Savital Oferta 19% Descuento y Megatamaño", detalle: "Elixir de Romero, Trío Completo y Shampoo Tratamiento 510ml / 425ml", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-10", pag: 40, marca: "Savital", nombre: "Savital Oferta 7% Descuento Anticaspa X2", detalle: "Shampoo Anticaspa Menta y Eucalipto 510ml / Té Verde y Seda Líquida 510ml", embalajes: EMBALAJES_GENERALES },
+      { id: "sv-11", pag: 41, marca: "Savital", nombre: "Savital Doypack 100ml, 95ml y Acondicionador 100ml", detalle: "Jojoba/Argán, Sérum Aminoácidos, Multivitaminas, Elixir Romero, Complejo Hialurónico, Fusión Herbal", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
+      { id: "sv-12", pag: 42, marca: "Savital", nombre: "Savital Doypack 350ml y Displays 20x25ml / 12x33ml", detalle: "Doypack 350ml (12 und/caja), Sobres 20x25ml (20 und/display), Tratamiento 12x33ml (12 und/display)", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
 
       // SEDAL
-      { id: "sd-1", marca: "Sedal", nombre: "Sedal Toque de Seda Amino-Silk Complex", detalle: "Shampoo 340ml / Acondicionador 250ml / Crema Peinar 300ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-      { id: "sd-2", marca: "Sedal", nombre: "Sedal Brillo Ceramidas / Rizos Definidos", detalle: "Shampoo / Acondicionador / Crema Peinar (12 und/caja)", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-      { id: "sd-3", marca: "Sedal", nombre: "Sedal Luminous UV Glycol-Vita C", detalle: "Shampoo / Acondicionador / Sérum / Crema / Mascarilla", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-      { id: "sd-4", marca: "Sedal", nombre: "Sedal Ofertas Especiales y Pague 2 Lleve 3", detalle: "Ceramidas / Luminous UV / Colágeno / Keratina / Rizos", embalajes: EMBALAJES_GENERALES },
-      { id: "sd-5", marca: "Sedal", nombre: "Sedal Sobres Shampoo y Crema para Peinar", detalle: "Display 12 und (Toque de Seda, Luminous UV, Keratina, Ceramidas, Rizos)", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
+      { id: "sd-1", pag: 43, marca: "Sedal", nombre: "Sedal Toque de Seda Amino-Silk Complex", detalle: "Shampoo 340ml, Acondicionador 250ml, Crema para Peinar 300ml", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
+      { id: "sd-2", pag: 44, marca: "Sedal", nombre: "Sedal Brillo Ceramidas y Rizos Definidos", detalle: "Shampoo, Acondicionador y Crema para Peinar · Botella 12 und/caja", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
+      { id: "sd-3", pag: 45, marca: "Sedal", nombre: "Sedal Luminous UV Glycol-Vita C", detalle: "Shampoo, Acondicionador, Sérum, Crema para Peinar y Mascarilla · 12 und/caja", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
+      { id: "sd-4", pag: 46, marca: "Sedal", nombre: "Sedal Ofertas Especiales y Pague 2 Lleve 3", detalle: "Ceramidas, Luminous UV Tratamiento 300g, Colágeno, Keratina 340ml, Rizos Definidos", embalajes: EMBALAJES_GENERALES },
+      { id: "sd-5", pag: 47, marca: "Sedal", nombre: "Sedal Sobres Shampoo Display 12 und", detalle: "Toque de Seda 24ml, Luminous UV 20ml+8ml, Keratina 18ml, Ceramidas 18ml", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
+      { id: "sd-6", pag: 48, marca: "Sedal", nombre: "Sedal Sobres Crema para Peinar Display 12 und", detalle: "Toque de Seda 18ml, Luminous UV 18ml, Rizos Definidos 18ml", embalajes: ["Display", "Caja", "Unidad", "Paca"] },
 
       // EGO
-      { id: "eg-1", marca: "eGo", nombre: "Gel eGo Extreme Max / Ultra Intense / Vitamin Care", detalle: "Pote 110ml (24 und/caja), 240ml / 500ml (12 und/caja), Sachet 15x25ml", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-      { id: "eg-2", marca: "eGo", nombre: "Cera Moldeadora eGo Look Definido", detalle: "Pote 60ml / 160ml (24 und/caja), Ristra 24 und (10x19ml), 2x160ml", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-      { id: "eg-3", marca: "eGo", nombre: "Crema para Peinar / Shampoo eGo For Men", detalle: "Sachet 24x18ml, Pote 265ml, Botella 230ml (12 und/caja)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
+      { id: "eg-1", pag: 49, marca: "eGo", nombre: "Gel eGo Extreme Max y Attraction / Essential", detalle: "Pote 110ml (24 und/caja), 240ml/500ml (12 und/caja), Sachet 24 und (15x25ml)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
+      { id: "eg-2", pag: 50, marca: "eGo", nombre: "Gel eGo Ultra Intense y Vitamin Care", detalle: "Pote 110ml (24 und/caja), 240ml/500ml (12 und/caja), 2x240ml (6 und/caja), Sachet 24 und (15x25ml)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
+      { id: "eg-3", pag: 51, marca: "eGo", nombre: "Cera Moldeadora, Crema y Shampoo eGo For Men", detalle: "Cera Look Definido 60ml/160ml (24 und), Ristra 24 und (10x19ml), Crema 24x18ml / 265ml, Shampoo Black / Fusion 230ml (12 und)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
 
       // POND'S
-      { id: "pd-1", marca: "Pond's", nombre: "Pond's Rejuveness / Clarant B3 / Crema S", detalle: "Display 12 und (10x8.5g), Tarro 6 und (100g+50g), Tubo 45g/100g, Tarro 50g/100g", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
-      { id: "pd-2", marca: "Pond's", nombre: "Pond's Age Miracle Ultimate Youth", detalle: "Dipéptido + Retinol / Hialurónico + Retinol-C 50g", embalajes: EMBALAJES_GENERALES },
-      { id: "pd-3", marca: "Pond's", nombre: "Pond's Bright Miracle Ultimate Clarity Niasorcinol", detalle: "Agua Micelar 300ml, Loción 200ml, Limpiador 100g, Sérum 30ml, Crema Día/Noche 50g", embalajes: EMBALAJES_GENERALES },
-      { id: "pd-4", marca: "Pond's", nombre: "Pond's Age Miracle Hexyl-Retinol / Vitamina C", detalle: "Sérum, Crema Día/Noche 50g, Limpiador 100g, Crema Ojos 15ml", embalajes: EMBALAJES_GENERALES },
-      { id: "pd-5", marca: "Pond's", nombre: "Pond's UV Miracle Ultimate Protect FPS 50", detalle: "Oil Control / Bright 40g", embalajes: EMBALAJES_GENERALES },
-      { id: "pd-6", marca: "Pond's", nombre: "Pond's Hydra Active Ácido Hialurónico + Vitamina B3", detalle: "Limpiador 200ml, Sérum, Gel Hidratante 24h", embalajes: EMBALAJES_GENERALES },
-      { id: "pd-7", marca: "Pond's", nombre: "Pond's Juice Collection Vitamina C", detalle: "Agua Micelar, Sérum Booster, Gel Limpiador, Gel Hidratante 110g", embalajes: EMBALAJES_GENERALES },
+      { id: "pd-1", pag: 52, marca: "Pond's", nombre: "Pond's Rejuveness, Clarant B3 y Crema S", detalle: "Display 12 und (10x8.5g), Tarro 6 und (100g+50g)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
+      { id: "pd-2", pag: 53, marca: "Pond's", nombre: "Pond's Facial Tubo 12 und/caja y Tarro Básica", detalle: "Tubos 45g/100g (Clarant B3, Rejuveness, Crema S, Bright Miracle); Tarros 50g/100g", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
+      { id: "pd-3", pag: 54, marca: "Pond's", nombre: "Pond's Age Miracle Ultimate Youth 50g", detalle: "Dipéptido + Retinol Reafirmante / Hialurónico + Retinol-C Primeros Signos", embalajes: EMBALAJES_GENERALES },
+      { id: "pd-4", pag: 55, marca: "Pond's", nombre: "Pond's Bright Miracle Ultimate Clarity Niasorcinol", detalle: "Agua Micelar 300ml, Loción Dual 200ml, Limpiador Facial 100g, Sérum 30ml, Crema Día/Noche 50g", embalajes: EMBALAJES_GENERALES },
+      { id: "pd-5", pag: 56, marca: "Pond's", nombre: "Pond's Age Miracle Hexyl-Retinol y Vitamina C", detalle: "Sérum Facial, Serum Vitamina C, Crema Día/Noche 50g, Limpiador 100g, Crema Ojos 15ml", embalajes: EMBALAJES_GENERALES },
+      { id: "pd-6", pag: 57, marca: "Pond's", nombre: "Pond's UV Miracle Ultimate Protect FPS 50 40g", detalle: "Oil Control y Bright Niasorcinol", embalajes: EMBALAJES_GENERALES },
+      { id: "pd-7", pag: 58, marca: "Pond's", nombre: "Pond's Hydra Active Ácido Hialurónico + Vitamina B3", detalle: "Limpiador Facial 200ml, Sérum y Gel Hidratante 24h", embalajes: EMBALAJES_GENERALES },
+      { id: "pd-8", pag: 59, marca: "Pond's", nombre: "Pond's Juice Collection Vitamina C", detalle: "Agua Micelar, Sérum Booster, Gel Limpiador 2en1, Gel Hidratante 110g", embalajes: EMBALAJES_GENERALES },
 
       // VASENOL & FORTIDENT
-      { id: "vs-1", marca: "Vasenol", nombre: "Vasenol Crema Corporal Recuperación Avanzada / Esencial", detalle: "Botella 1L (6 und/caja) / 400ml (12 und/caja)", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
-      { id: "ft-1", marca: "Fortident", nombre: "Crema Dental Fortident 4 Cuatracción / Limpieza / Total Protect", detalle: "Tubo 76g (72 und/caja) / Econopack x3 (12 o 24 und/caja)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
+      { id: "vs-1", pag: 60, marca: "Vasenol", nombre: "Vasenol y Dove Crema Corporal", detalle: "Vasenol 1L (6 und/caja) / 400ml (12 und/caja); Dove Body Love Intensiva 400ml / Esencial 200ml (12 und/caja)", embalajes: ["Caja", "Unidad", "Display", "Paca"] },
+      { id: "ft-1", pag: 64, marca: "Fortident", nombre: "Crema Dental Fortident", detalle: "Blanqueadora / Limpieza Profunda / Total Protect 76g (72 und/caja) y Econopack x3 (12 o 24 und/caja)", embalajes: ["Caja", "Display", "Unidad", "Paca"] },
 
-      // DETERGENTES Y ASEO: 3D, FAB, AROMATEL, LAVOMATIC, VEL ROSITA, COCO VARELA, BARRIGÓN, PURO
-      { id: "3d-1", marca: "3D", nombre: "Detergente 3D Multiusos Explosión Cítrica / Bicarbonato Aloe Vera", detalle: "Polvo 5kg, 3kg, 2kg, 1kg, 500g, 250g, 125g", embalajes: EMBALAJES_DETERGENTES },
-      { id: "3d-2", marca: "3D", nombre: "Detergente 3D Lavanda y Flores en Polvo", detalle: "3kg (4 und), 2kg (8 und), 1kg (12 und), 500g (22 und), 250g (24 und), 125g (98 und)", embalajes: EMBALAJES_DETERGENTES },
-      { id: "3d-3", marca: "3D", nombre: "Detergente 3D Manzana / Líquido 3D", detalle: "Polvo 3kg/2kg/1kg/500g; Líquido 240ml, 1L (12 und), 1.8L, 2L (12 und), 4L (4 und)", embalajes: EMBALAJES_DETERGENTES },
-      { id: "fb-1", marca: "Fab", nombre: "Detergente Fab Ultra Flash en Polvo", detalle: "5kg (3 und), 4kg (4 und), 3kg (6 und), 2kg (8 und), 1kg/700g (18 und), 450g (30 und), 225g (64 und), 100g (112 und)", embalajes: EMBALAJES_DETERGENTES },
-      { id: "fb-2", marca: "Fab", nombre: "Detergente Líquido Fab Ultra Flash / Vibra Color", detalle: "Doypack 300ml/900ml (12 und), 1.3L/1.8L (5 und), 2L/330ml, Botella 3L / 5L", embalajes: EMBALAJES_DETERGENTES },
-      { id: "fb-3", marca: "Fab", nombre: "Jabón Multiusos Fab Ultra Flash en Barra", detalle: "Limón / Floral / Arrancagrasa 200g y 300g (48 und/caja)", embalajes: EMBALAJES_DETERGENTES },
-      { id: "ar-1", marca: "Aromatel", nombre: "Suavizante Aromatel Floral / Frambuesa Flor de Cerezo / Manzana Gardenia / Mandarina Flor de Loto", detalle: "900ml / 2500ml / 1.8L / 4L / 420ml / 1.3L", embalajes: EMBALAJES_DETERGENTES },
-      { id: "lv-1", marca: "Lavomatic", nombre: "Detergente Líquido Lavomatic / By Fab / Vibra Color", detalle: "Doypack 1.3L (12 und/caja), 1.8L (8 und/caja), 3L", embalajes: EMBALAJES_DETERGENTES },
-      { id: "vr-1", marca: "Vel Rosita", nombre: "Jabón Barra / Detergente Líquido Vel Rosita", detalle: "Barra 180g (25 und/paca), 3x180g (24 und/paca), Doypack 300ml/900ml (12 und/paca), 1.8L (8 und/paca), Botella 3L (3 und/paca)", embalajes: EMBALAJES_DETERGENTES },
-      { id: "cv-1", marca: "Coco Varela", nombre: "Jabón Barra / Detergente Líquido El Original Coco Varela", detalle: "Barra 180g (25 und/paca), 3x300g (10 und/paca), Doypack 300ml/900ml/1.8L (12 und/paca), 3L (8 und/paca), Botella 6 und/paca", embalajes: EMBALAJES_DETERGENTES },
-      { id: "bg-1", marca: "Barrigón", nombre: "Jabón para Lavar Barrigón en Barra", detalle: "2x400g (12 und/caja)", embalajes: EMBALAJES_DETERGENTES },
-      { id: "pr-1", marca: "Puro", nombre: "Jabón para Lavar Puro Fuerza Azul con Bicarbonato", detalle: "360g / 320g / 180g (25 und/caja) y 3x215g (24 und/caja)", embalajes: EMBALAJES_DETERGENTES }
+      // ASEO Y DETERGENTES
+      { id: "3d-1", pag: 65, marca: "3D", nombre: "Detergente 3D Multiusos Explosión Cítrica / Bicarbonato Aloe Vera", detalle: "Polvo 5kg, 3kg, 2kg, 1kg, 500g, 250g, 125g", embalajes: EMBALAJES_DETERGENTES },
+      { id: "3d-2", pag: 66, marca: "3D", nombre: "Detergente 3D Lavanda y Flores en Polvo", detalle: "3kg (4 und), 2kg (8 und), 1kg (12 und), 500g (22 und), 250g (24 und), 125g (98 und)", embalajes: EMBALAJES_DETERGENTES },
+      { id: "3d-3", pag: 67, marca: "3D", nombre: "Detergente 3D Manzana Polvo y Líquido 3D", detalle: "Polvo 3kg/2kg/1kg/500g; Líquido 240ml, 1L (12 und), 1.8L, 2L (12 und), 4L (4 und)", embalajes: EMBALAJES_DETERGENTES },
+      { id: "fb-1", pag: 68, marca: "Fab", nombre: "Detergente Fab Ultra Flash en Polvo", detalle: "5kg (3 und), 4kg (4 und), 3kg (6 und), 2kg (8 und), 1kg/700g (18 und), 450g (30 und), 225g (64 und), 100g (112 und)", embalajes: EMBALAJES_DETERGENTES },
+      { id: "fb-2", pag: 69, marca: "Fab", nombre: "Detergente Líquido Fab Ultra Flash y Vibra Color", detalle: "Doypack 300ml/900ml (12 und), 1.3L/1.8L (5 und), 2L/330ml, Botella 3L / 5L", embalajes: EMBALAJES_DETERGENTES },
+      { id: "fb-3", pag: 80, marca: "Fab", nombre: "Jabón Multiusos Fab Ultra Flash en Barra", detalle: "Limón / Floral / Arrancagrasa 200g y 300g (48 und/caja)", embalajes: EMBALAJES_DETERGENTES },
+      { id: "ar-1", pag: 70, marca: "Aromatel", nombre: "Suavizante Aromatel 900ml", detalle: "Floral, Frambuesa y Flor de Cerezo, Manzana y Gardenia", embalajes: EMBALAJES_DETERGENTES },
+      { id: "ar-2", pag: 71, marca: "Aromatel", nombre: "Suavizante Aromatel 2500ml", detalle: "Floral, Mandarina y Flor de Loto, Manzana y Gardenia", embalajes: EMBALAJES_DETERGENTES },
+      { id: "ar-3", pag: 72, marca: "Aromatel", nombre: "Suavizante Aromatel 1.8L y 4L", detalle: "Fragancia Floral · Súper Ahorro", embalajes: EMBALAJES_DETERGENTES },
+      { id: "ar-4", pag: 73, marca: "Aromatel", nombre: "Suavizante Aromatel Mega Pack 420ml, 900ml y 1.3L", detalle: "Floral, Frambuesa y Flor de Cerezo, Manzana y Gardenia, Mandarina y Flor de Loto", embalajes: EMBALAJES_DETERGENTES },
+      { id: "lv-1", pag: 75, marca: "Lavomatic", nombre: "Detergente Líquido Lavomatic / By Fab / Vibra Color", detalle: "Doypack 1.3L (12 und/caja), 1.8L (8 und/caja), 3L", embalajes: EMBALAJES_DETERGENTES },
+      { id: "vr-1", pag: 76, marca: "Vel Rosita", nombre: "Jabón Barra y Detergente Líquido Vel Rosita", detalle: "Barra 180g (25 und/paca), 3x180g (24 und/paca), Doypack 300ml/900ml (12 und/paca), 1.8L (8 und/paca), Botella 3L (3 und/paca)", embalajes: EMBALAJES_DETERGENTES },
+      { id: "cv-1", pag: 77, marca: "Coco Varela", nombre: "Jabón Barra y Detergente Líquido El Original Coco Varela", detalle: "Barra 180g (25 und/paca), 3x300g (10 und/paca), Doypack 300ml/900ml/1.8L (12 und/paca), 3L (8 und/paca), Botella 6 und/paca", embalajes: EMBALAJES_DETERGENTES },
+      { id: "bg-1", pag: 78, marca: "Barrigón", nombre: "Jabón para Lavar Barrigón en Barra", detalle: "2x400g (12 und/caja)", embalajes: EMBALAJES_DETERGENTES },
+      { id: "pr-1", pag: 79, marca: "Puro", nombre: "Jabón para Lavar Puro Fuerza Azul con Bicarbonato", detalle: "360g / 320g / 180g (25 und/caja) y 3x215g (24 und/caja)", embalajes: EMBALAJES_DETERGENTES }
     ];
 
     const MARCAS = ["Todas", ...new Set(PRODUCTOS.map(p => p.marca))];
     let marcaActiva = "Todas";
     let textoBusqueda = "";
     let pedido = [];
+    let pdfDoc = null;
+    const cacheMiniaturas = new Map();
 
     const elMarcas = document.getElementById("marcas");
     const elLista = document.getElementById("lista-productos");
@@ -360,6 +365,47 @@
     const elAvisoLote = document.getElementById("aviso-lote");
     const elAccionesEnvio = document.getElementById("acciones-envio");
     const elNombreCliente = document.getElementById("nombre-cliente");
+    const elModalImagen = document.getElementById("modal-imagen");
+
+    if (window.pdfjsLib) {
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+      pdfjsLib.getDocument(ARCHIVO_PDF).promise.then(doc => {
+        pdfDoc = doc;
+        renderizarMiniaturasVisibles();
+      }).catch(() => {});
+    }
+
+    async function obtenerImagenPagina(numPag, escala = 0.35) {
+      const clave = `${numPag}_${escala}`;
+      if (cacheMiniaturas.has(clave)) return cacheMiniaturas.get(clave);
+      if (!pdfDoc || numPag < 1 || numPag > pdfDoc.numPages) return null;
+      try {
+        const page = await pdfDoc.getPage(numPag);
+        const viewport = page.getViewport({ scale: escala });
+        const canvas = document.createElement("canvas");
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext("2d");
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+        cacheMiniaturas.set(clave, dataUrl);
+        return dataUrl;
+      } catch {
+        return null;
+      }
+    }
+
+    async function renderizarMiniaturasVisibles() {
+      if (!pdfDoc) return;
+      const cajas = document.querySelectorAll(".foto-caja[data-pag]");
+      for (const caja of cajas) {
+        const pag = parseInt(caja.dataset.pag, 10);
+        const url = await obtenerImagenPagina(pag, 0.35);
+        if (url && caja.isConnected) {
+          caja.innerHTML = `<img src="${url}" alt="Página ${pag} del catálogo" loading="lazy" />`;
+        }
+      }
+    }
 
     function renderMarcas() {
       elMarcas.innerHTML = MARCAS.map(m =>
@@ -391,14 +437,27 @@
 
       elLista.innerHTML = filtrados.map(p => {
         const opcionesEmb = p.embalajes.map(e => `<option value="${e}">${e}</option>`).join("");
+        const cachedUrl = cacheMiniaturas.get(`${p.pag}_0.35`);
+        const contenidoFoto = cachedUrl
+          ? `<img src="${cachedUrl}" alt="${p.nombre}" loading="lazy" />`
+          : `<div class="foto-placeholder">${p.marca}<br/>Pág. ${p.pag}</div>`;
+
         return `
           <article class="tarjeta" id="card-${p.id}">
-            <div class="tarjeta-top">
-              <span class="marca-badge">${p.marca}</span>
-              <span class="emp-texto">Embalajes: ${p.embalajes.join(" · ")}</span>
+            <div class="tarjeta-cuerpo">
+              <div class="foto-caja" data-pag="${p.pag}" title="Toca para ampliar">
+                ${contenidoFoto}
+              </div>
+              <div>
+                <div class="tarjeta-top">
+                  <span class="marca-badge">${p.marca}</span>
+                  <span class="pag-badge">Pág. ${p.pag}</span>
+                </div>
+                <div class="nombre-prod">${p.nombre}</div>
+                <div class="det-prod">${p.detalle}</div>
+                <div class="emp-texto">Embalajes: ${p.embalajes.join(" · ")}</div>
+              </div>
             </div>
-            <div class="nombre-prod">${p.nombre}</div>
-            <div class="det-prod">${p.detalle}</div>
             <div class="accion-fila">
               <select class="embalaje" aria-label="Embalaje">${opcionesEmb}</select>
               <div class="cant-box">
@@ -417,6 +476,16 @@
         const inp = card.querySelector(".input-cant");
         const sel = card.querySelector(".embalaje");
         const btnAdd = card.querySelector(".btn-agregar");
+        const fotoCaja = card.querySelector(".foto-caja");
+
+        fotoCaja.addEventListener("click", async () => {
+          document.getElementById("titulo-zoom").textContent = p.nombre;
+          document.getElementById("subtitulo-zoom").textContent = `${p.marca} · ${p.detalle} (Pág. ${p.pag})`;
+          const altaResolucion = await obtenerImagenPagina(p.pag, 1.1);
+          const imgZoom = document.getElementById("img-zoom");
+          imgZoom.src = altaResolucion || cacheMiniaturas.get(`${p.pag}_0.35`) || "";
+          elModalImagen.classList.add("abierto");
+        });
 
         card.querySelector(".btn-menos").addEventListener("click", () => {
           inp.value = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
@@ -435,6 +504,8 @@
           }, 800);
         });
       });
+
+      renderizarMiniaturasVisibles();
     }
 
     function agregarAlPedido(prod, embalaje, cantidad) {
@@ -473,7 +544,7 @@
       const inicio = indiceLote * LIMITE_POR_ENVIO + 1;
       const fin = indiceLote * LIMITE_POR_ENVIO + lote.length;
 
-      let texto = `*PEDIDO UNILEVER · UNIVENTAS (ZONA SUR)*\n`;
+      let texto = `*PEDIDO UNILEVER · UNIVENTAS DEL CAQUETÁ (ZONA SUR)*\n`;
       texto += `Asesor: Edinson Andrés Polo\n`;
       if (cliente) texto += `Cliente/Tienda: ${cliente}\n`;
       if (totalLotes > 1) {
@@ -546,6 +617,7 @@
     });
     document.getElementById("btn-abrir-pedido").addEventListener("click", abrirModalPedido);
     document.getElementById("btn-cerrar-modal").addEventListener("click", () => elModalFondo.classList.remove("abierto"));
+    document.getElementById("btn-cerrar-zoom").addEventListener("click", () => elModalImagen.classList.remove("abierto"));
     document.getElementById("btn-limpiar").addEventListener("click", () => {
       pedido = [];
       actualizarBarra();
