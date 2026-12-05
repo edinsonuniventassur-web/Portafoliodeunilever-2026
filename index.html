@@ -90,13 +90,13 @@
     .foto-pagina-completa {
       width: 100%; border-radius: 12px; border: 1px solid var(--borde);
       background: #ffffff; overflow: hidden; display: grid; place-items: center;
-      cursor: pointer; min-height: 160px;
+      cursor: pointer; min-height: 150px;
     }
     .foto-pagina-completa img {
       width: 100%; height: auto; max-height: none; object-fit: contain; display: block;
     }
     .foto-estado {
-      font-size: 12px; font-weight: 700; color: var(--suave); text-align: center; padding: 24px 12px; line-height: 1.4;
+      font-size: 12px; font-weight: 700; color: var(--suave); text-align: center; padding: 22px 12px; line-height: 1.4;
     }
 
     .subtitulo-refs {
@@ -216,7 +216,7 @@
     <input id="buscador" class="buscador" type="search" placeholder="Buscar producto, gramaje o marca (ej. Fruco, Fab, Savital, Rexona, 3D)..." />
     <div id="marcas" class="marcas"></div>
     <div class="contador-info">
-      <span id="total-referencias">Cargando páginas...</span>
+      <span id="total-referencias">Listo para usar</span>
       <span>Máx. 100 ítems por envío</span>
     </div>
   </section>
@@ -268,10 +268,7 @@
     const EMBALAJES_DETERGENTES = ["Paca", "Caja", "Display", "Unid."];
 
     const PAGINAS_CATALOGO = [
-      {
-        pag: 1, marca: "Portafolio", tituloPagina: "Portada Portafolio Unilever · Univentas del Caquetá",
-        productos: []
-      },
+      { pag: 1, marca: "Portafolio", tituloPagina: "Portada Portafolio Unilever · Univentas del Caquetá", productos: [] },
       {
         pag: 2, marca: "Fruco", tituloPagina: "Salsa de Tomate y Mayonesa Fruco",
         productos: [
@@ -908,4 +905,636 @@
       {
         pag: 63, marca: "Dove", tituloPagina: "Baby Dove Jabón Barra y Líquido Hipoalergénico",
         productos: [
-          { id: "p63-1", nombre: "Baby Dove Jabón en Barra Humectación Enriquecida 3x75g", detalle:
+          { id: "p63-1", nombre: "Baby Dove Jabón en Barra Humectación Enriquecida 3x75g", detalle: "16 und / caja", embalajes: ["Caja", "Paca", "Unid.", "Display"] },
+          { id: "p63-2", nombre: "Baby Dove Jabón Líquido Humectación Enriquecida 200ml", detalle: "12 und / caja", embalajes: ["Caja", "Paca", "Unid.", "Display"] },
+          { id: "p63-3", nombre: "Baby Dove Jabón en Barra Humectación Sensible 3x75g", detalle: "16 und / caja", embalajes: ["Caja", "Paca", "Unid.", "Display"] }
+        ]
+      },
+      {
+        pag: 64, marca: "Fortident", tituloPagina: "Crema Dental Fortident",
+        productos: [
+          { id: "p64-1", nombre: "Crema Dental Fortident Cuatriacción Blanqueadora Bicarbonato 76g", detalle: "72 und / caja", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p64-2", nombre: "Crema Dental Fortident Cuatriacción Limpieza Profunda 76g", detalle: "72 und / caja", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p64-3", nombre: "Crema Dental Fortident Cuatriacción Total Protect 76g", detalle: "72 und / caja", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p64-4", nombre: "Crema Dental Fortident Econopack x3 Blanqueadora", detalle: "12 und / caja", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p64-5", nombre: "Crema Dental Fortident Econopack x3 Limpieza Profunda", detalle: "24 und / caja", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p64-6", nombre: "Crema Dental Fortident Econopack x3 Total Protect", detalle: "12 und / caja", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
+        ]
+      },
+      {
+        pag: 65, marca: "3D", tituloPagina: "Detergente 3D Multiusos Polvo",
+        productos: [
+          { id: "p65-1", nombre: "Detergente 3D Multiusos Explosión Cítrica Polvo 5kg", detalle: "Bicarbonato + Aloe Vera", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p65-2", nombre: "Detergente 3D Multiusos Explosión Cítrica Polvo 3kg", detalle: "Bicarbonato + Aloe Vera", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p65-3", nombre: "Detergente 3D Multiusos Explosión Cítrica Polvo 2kg", detalle: "Bicarbonato + Aloe Vera", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p65-4", nombre: "Detergente 3D Multiusos Explosión Cítrica Polvo 1kg", detalle: "Bicarbonato + Aloe Vera", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p65-5", nombre: "Detergente 3D Multiusos Explosión Cítrica Polvo 500g", detalle: "Bicarbonato + Aloe Vera", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p65-6", nombre: "Detergente 3D Multiusos Explosión Cítrica Polvo 250g", detalle: "Bicarbonato + Aloe Vera", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p65-7", nombre: "Detergente 3D Multiusos Explosión Cítrica Polvo 125g", detalle: "Bicarbonato + Aloe Vera", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 66, marca: "3D", tituloPagina: "Detergente 3D Lavanda y Flores en Polvo",
+        productos: [
+          { id: "p66-1", nombre: "Detergente 3D Lavanda y Flores Polvo 3kg", detalle: "Bolsa 4 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p66-2", nombre: "Detergente 3D Lavanda y Flores Polvo 2kg", detalle: "Bolsa 8 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p66-3", nombre: "Detergente 3D Lavanda y Flores Polvo 1kg", detalle: "Bolsa 12 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p66-4", nombre: "Detergente 3D Lavanda y Flores Polvo 500g", detalle: "Bolsa 22 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p66-5", nombre: "Detergente 3D Lavanda y Flores Polvo 250g", detalle: "Bolsa 24 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p66-6", nombre: "Detergente 3D Lavanda y Flores Polvo 125g", detalle: "Bolsa 98 und / caja", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 67, marca: "3D", tituloPagina: "Detergente 3D Manzana Polvo y Líquido 3D",
+        productos: [
+          { id: "p67-1", nombre: "Detergente 3D Manzana Polvo 3kg", detalle: "Bolsa 4 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p67-2", nombre: "Detergente 3D Manzana Polvo 2kg", detalle: "Bolsa 6 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p67-3", nombre: "Detergente 3D Manzana Polvo 1kg", detalle: "Bolsa 12 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p67-4", nombre: "Detergente 3D Manzana Polvo 500g", detalle: "Bolsa 22 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p67-5", nombre: "Detergente Líquido 3D 240ml", detalle: "Líquido", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p67-6", nombre: "Detergente Líquido 3D 1L", detalle: "Botella 12 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p67-7", nombre: "Detergente Líquido 3D 1.8L", detalle: "Doypack 12 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p67-8", nombre: "Detergente Líquido 3D 2L", detalle: "Botella 12 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p67-9", nombre: "Detergente Líquido 3D 4L", detalle: "Botella 4 und / caja", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 68, marca: "Fab", tituloPagina: "Detergente Fab Ultra Flash en Polvo",
+        productos: [
+          { id: "p68-1", nombre: "Detergente Fab Ultra Flash Polvo 5kg", detalle: "Bolsa 3 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p68-2", nombre: "Detergente Fab Ultra Flash Polvo 4kg", detalle: "Bolsa 4 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p68-3", nombre: "Detergente Fab Ultra Flash Polvo 3kg", detalle: "Bolsa 6 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p68-4", nombre: "Detergente Fab Ultra Flash Polvo 2kg", detalle: "Bolsa 8 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p68-5", nombre: "Detergente Fab Ultra Flash Polvo 1kg", detalle: "Bolsa 18 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p68-6", nombre: "Detergente Fab Ultra Flash Polvo 700g", detalle: "Bolsa 18 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p68-7", nombre: "Detergente Fab Ultra Flash Polvo 450g", detalle: "Bolsa 30 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p68-8", nombre: "Detergente Fab Ultra Flash Polvo 225g", detalle: "Bolsa 64 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p68-9", nombre: "Detergente Fab Ultra Flash Polvo 100g", detalle: "Bolsa 112 und / caja", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 69, marca: "Fab", tituloPagina: "Detergente Líquido Fab Ultra Flash y Vibra Color",
+        productos: [
+          { id: "p69-1", nombre: "Detergente Líquido Fab Ultra Flash Doypack 300ml", detalle: "12 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p69-2", nombre: "Detergente Líquido Fab Ultra Flash Doypack 900ml", detalle: "12 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p69-3", nombre: "Detergente Líquido Fab Ultra Flash Doypack 1.3L", detalle: "5 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p69-4", nombre: "Detergente Líquido Fab Ultra Flash Doypack 1.8L", detalle: "5 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p69-5", nombre: "Detergente Líquido Fab Ultra Flash Vibra Color 1.8L", detalle: "Presentación 1.8L", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p69-6", nombre: "Detergente Líquido Fab Concentrado Doypack 330ml", detalle: "2 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p69-7", nombre: "Detergente Líquido Fab Ultra Flash Botella 3L", detalle: "Botella 3L", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p69-8", nombre: "Detergente Líquido Fab Vibra Color Botella 5L", detalle: "Botella 5L", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 70, marca: "Aromatel", tituloPagina: "Suavizante Aromatel 900ml",
+        productos: [
+          { id: "p70-1", nombre: "Suavizante Aromatel 900ml Floral", detalle: "Presentación 900ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p70-2", nombre: "Suavizante Aromatel 900ml Frambuesa y Flor de Cerezo", detalle: "Presentación 900ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p70-3", nombre: "Suavizante Aromatel 900ml Manzana y Gardenia", detalle: "Presentación 900ml", embalajes: EMBALAJES_GENERALES }
+        ]
+      },
+      {
+        pag: 71, marca: "Aromatel", tituloPagina: "Suavizante Aromatel 2500ml",
+        productos: [
+          { id: "p71-1", nombre: "Suavizante Aromatel 2500ml Floral", detalle: "Presentación 2500ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p71-2", nombre: "Suavizante Aromatel 2500ml Mandarina y Flor de Loto", detalle: "Presentación 2500ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p71-3", nombre: "Suavizante Aromatel 2500ml Manzana y Gardenia", detalle: "Presentación 2500ml", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 72, marca: "Aromatel", tituloPagina: "Suavizante Aromatel 1.8L y 4L",
+        productos: [
+          { id: "p72-1", nombre: "Suavizante Aromatel Líquido Floral 1.8L", detalle: "Súper ahorro", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p72-2", nombre: "Suavizante Aromatel Líquido Floral 4L", detalle: "Súper ahorro", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 73, marca: "Aromatel", tituloPagina: "Suavizante Aromatel Mega Pack 420ml, 900ml y 1.3L",
+        productos: [
+          { id: "p73-1", nombre: "Suavizante Aromatel Mega Pack Frambuesa y Flor de Cerezo 420ml", detalle: "Mega Pack 420ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p73-2", nombre: "Suavizante Aromatel Mega Pack Floral 420ml", detalle: "Mega Pack 420ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p73-3", nombre: "Suavizante Aromatel Mega Pack Manzana y Gardenia 420ml", detalle: "Mega Pack 420ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p73-4", nombre: "Suavizante Aromatel Mega Pack Mandarina y Flor de Loto 420ml", detalle: "Mega Pack 420ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p73-5", nombre: "Suavizante Aromatel Doypack Floral 900ml", detalle: "Doypack 900ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p73-6", nombre: "Suavizante Aromatel Doypack Floral 1.3L", detalle: "Doypack 1.3L", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 75, marca: "Lavomatic", tituloPagina: "Detergente Líquido Lavomatic / By Fab / Vibra Color",
+        productos: [
+          { id: "p75-1", nombre: "Detergente Líquido Lavomatic Doypack 1.3L", detalle: "12 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p75-2", nombre: "Detergente Líquido Lavomatic Doypack 1.8L", detalle: "8 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p75-3", nombre: "Detergente Líquido Lavomatic By Fab Doypack 1.8L", detalle: "8 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p75-4", nombre: "Detergente Líquido Lavomatic 3L", detalle: "Botella 3L", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 76, marca: "Vel Rosita", tituloPagina: "Jabón Barra y Detergente Líquido Vel Rosita",
+        productos: [
+          { id: "p76-1", nombre: "Jabón Vel Rosita Barra 180g", detalle: "25 und / paca", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p76-2", nombre: "Jabón Vel Rosita Barra 3x180g", detalle: "24 und / paca", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p76-3", nombre: "Detergente Líquido Vel Rosita Doypack 300ml", detalle: "12 und / paca", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p76-4", nombre: "Detergente Líquido Vel Rosita Doypack 900ml", detalle: "12 und / paca", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p76-5", nombre: "Detergente Líquido Vel Rosita Doypack 1.8L", detalle: "8 und / paca", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p76-6", nombre: "Detergente Líquido Vel Rosita Botella 3L", detalle: "3 und / paca", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 77, marca: "Coco Varela", tituloPagina: "Jabón Barra y Detergente Líquido El Original Coco Varela",
+        productos: [
+          { id: "p77-1", nombre: "Jabón El Original Coco Varela Barra 180g", detalle: "25 und / paca", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p77-2", nombre: "Jabón El Original Coco Varela Barra 3x300g", detalle: "10 und / paca", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p77-3", nombre: "Detergente Líquido Coco Varela Doypack 300ml", detalle: "Presentación 300ml", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p77-4", nombre: "Detergente Líquido Coco Varela Doypack 900ml", detalle: "12 und / paca", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p77-5", nombre: "Detergente Líquido Coco Varela Doypack 1.8L", detalle: "12 und / paca", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p77-6", nombre: "Detergente Líquido Coco Varela Botella 3L", detalle: "8 und / paca", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 78, marca: "Barrigón", tituloPagina: "Jabón para Lavar Barrigón en Barra",
+        productos: [
+          { id: "p78-1", nombre: "Jabón para Lavar Barrigón en Barra 2x400g", detalle: "12 und / caja", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 79, marca: "Puro", tituloPagina: "Jabón para Lavar Puro Fuerza Azul con Bicarbonato",
+        productos: [
+          { id: "p79-1", nombre: "Jabón Puro Fuerza Azul 360g", detalle: "Barra 25 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p79-2", nombre: "Jabón Puro Fuerza Azul 320g", detalle: "Barra 25 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p79-3", nombre: "Jabón Puro Fuerza Azul 180g", detalle: "Barra 25 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p79-4", nombre: "Jabón Puro Fuerza Azul 3x215g", detalle: "Barra 24 und / caja", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      },
+      {
+        pag: 80, marca: "Fab", tituloPagina: "Jabón Multiusos Fab Ultra Flash en Barra",
+        productos: [
+          { id: "p80-1", nombre: "Jabón Fab Ultra Flash Barra 200g Limón", detalle: "Barra 48 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p80-2", nombre: "Jabón Fab Ultra Flash Barra 200g Floral", detalle: "Barra 48 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p80-3", nombre: "Jabón Fab Ultra Flash Barra 300g Arrancagrasa", detalle: "Barra 48 und / caja", embalajes: EMBALAJES_DETERGENTES },
+          { id: "p80-4", nombre: "Jabón Fab Ultra Flash Barra 300g Limón", detalle: "Barra 48 und / caja", embalajes: EMBALAJES_DETERGENTES }
+        ]
+      }
+    ];
+
+    const MARCAS = ["Todas", ...Array.from(new Set(PAGINAS_CATALOGO.map(p => p.marca)))];
+    const PALETA_MARCAS = [
+      { bg: "#fee2e2", texto: "#991b1b", borde: "#fca5a5" },
+      { bg: "#ffedd5", texto: "#9a3412", borde: "#fdba74" },
+      { bg: "#fef3c7", texto: "#92400e", borde: "#fcd34d" },
+      { bg: "#dcfce7", texto: "#166534", borde: "#86efac" },
+      { bg: "#d1fae5", texto: "#065f46", borde: "#6ee7b7" },
+      { bg: "#cffafe", texto: "#155e75", borde: "#67e8f9" },
+      { bg: "#dbeafe", texto: "#1e40af", borde: "#93c5fd" },
+      { bg: "#e0e7ff", texto: "#3730a3", borde: "#a5b4fc" },
+      { bg: "#f3e8ff", texto: "#6b21a8", borde: "#d8b4fe" },
+      { bg: "#fce7f3", texto: "#9d174d", borde: "#f9a8d4" },
+      { bg: "#fae8ff", texto: "#86198f", borde: "#f0abfc" },
+      { bg: "#ecfccb", texto: "#3f6212", borde: "#bef264" }
+    ];
+
+    function asignarColores(marcas) {
+      const mapa = new Map();
+      marcas.forEach((m, idx) => {
+        if (m === "Todas") {
+          mapa.set(m, { bg: "#0033a0", texto: "#ffffff", borde: "#0033a0" });
+        } else {
+          mapa.set(m, PALETA_MARCAS[idx % PALETA_MARCAS.length]);
+        }
+      });
+      return mapa;
+    }
+
+    const COLORES_MARCA = asignarColores(MARCAS);
+    let marcaActiva = "Todas";
+    let textoBusqueda = "";
+    let pedido = [];
+    const productosAgregadosIds = new Set();
+    let pdfDoc = null;
+    let errorPdf = false;
+    const cacheMiniaturas = new Map();
+    const colaRender = [];
+    let procesandoCola = false;
+
+    const elMarcas = document.getElementById("marcas");
+    const elLista = document.getElementById("lista-paginas");
+    const elBuscador = document.getElementById("buscador");
+    const elTotalRef = document.getElementById("total-referencias");
+    const elBarraResumen = document.getElementById("barra-resumen");
+    const elModalFondo = document.getElementById("modal-fondo");
+    const elItemsPedido = document.getElementById("items-pedido");
+    const elAvisoLote = document.getElementById("aviso-lote");
+    const elAccionesEnvio = document.getElementById("acciones-envio");
+    const elNombreCliente = document.getElementById("nombre-cliente");
+    const elModalImagen = document.getElementById("modal-imagen");
+
+    function encolarPagina(pag) {
+      if (!cacheMiniaturas.has(`${pag}_0.85`) && !colaRender.includes(pag)) {
+        colaRender.push(pag);
+      }
+      if (pdfDoc) procesarColaRender();
+    }
+
+    async function cargarPdfDesdeCandidatos() {
+      if (!window.pdfjsLib) {
+        errorPdf = true;
+        actualizarEstadosSinPdf();
+        return;
+      }
+      try {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        for (const ruta of CANDIDATOS_PDF) {
+          try {
+            const doc = await pdfjsLib.getDocument({ url: ruta, withCredentials: false }).promise;
+            pdfDoc = doc;
+            errorPdf = false;
+            document.querySelectorAll(".foto-pagina-completa[data-pag]").forEach(caja => {
+              encolarPagina(parseInt(caja.dataset.pag, 10));
+            });
+            return;
+          } catch (_) {}
+        }
+      } catch (_) {}
+      errorPdf = true;
+      actualizarEstadosSinPdf();
+    }
+
+    function actualizarEstadosSinPdf() {
+      document.querySelectorAll(".foto-pagina-completa[data-pag]").forEach(caja => {
+        const pag = caja.dataset.pag;
+        if (!caja.querySelector("img")) {
+          caja.innerHTML = `<div class="foto-estado">Página ${pag} del catálogo<br/>Toca para intentar abrir o revisa los productos abajo</div>`;
+        }
+      });
+    }
+
+    async function obtenerImagenPagina(numPag, escala = 0.85) {
+      const clave = `${numPag}_${escala}`;
+      if (cacheMiniaturas.has(clave)) return cacheMiniaturas.get(clave);
+      if (!pdfDoc || numPag < 1 || numPag > pdfDoc.numPages) return null;
+      try {
+        const page = await pdfDoc.getPage(numPag);
+        const viewport = page.getViewport({ scale: escala });
+        const canvas = document.createElement("canvas");
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        const ctx = canvas.getContext("2d", { alpha: false });
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        await page.render({ canvasContext: ctx, viewport: viewport }).promise;
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        cacheMiniaturas.set(clave, dataUrl);
+        return dataUrl;
+      } catch {
+        return null;
+      }
+    }
+
+    async function procesarColaRender() {
+      if (procesandoCola || !pdfDoc) return;
+      procesandoCola = true;
+      while (colaRender.length > 0) {
+        const pag = colaRender.shift();
+        const url = await obtenerImagenPagina(pag, 0.85);
+        if (url) {
+          document.querySelectorAll(`.foto-pagina-completa[data-pag="${pag}"]`).forEach(caja => {
+            caja.innerHTML = `<img src="${url}" alt="Página ${pag} completa del catálogo" loading="lazy" />`;
+          });
+        }
+      }
+      procesandoCola = false;
+    }
+
+    const observadorCajas = typeof IntersectionObserver !== "undefined"
+      ? new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              encolarPagina(parseInt(entry.target.dataset.pag, 10));
+            }
+          });
+        }, { rootMargin: "300px 0px" })
+      : null;
+
+    function vincularCajasPdf() {
+      document.querySelectorAll(".foto-pagina-completa[data-pag]").forEach(caja => {
+        const pag = parseInt(caja.dataset.pag, 10);
+        if (cacheMiniaturas.has(`${pag}_0.85`)) {
+          caja.innerHTML = `<img src="${cacheMiniaturas.get(`${pag}_0.85`)}" alt="Página ${pag} completa del catálogo" loading="lazy" />`;
+        } else if (pdfDoc) {
+          if (observadorCajas) observadorCajas.observe(caja);
+          encolarPagina(pag);
+        } else if (errorPdf) {
+          caja.innerHTML = `<div class="foto-estado">Página ${pag} del catálogo<br/>Toca para intentar abrir o revisa los productos abajo</div>`;
+        }
+      });
+    }
+
+    function renderMarcas() {
+      elMarcas.innerHTML = MARCAS.map(m => {
+        const estiloColor = COLORES_MARCA.get(m) || { bg: "#eef4ff", texto: "#0033a0", borde: "#dce5f2" };
+        const esActiva = m === marcaActiva;
+        const fondo = esActiva && m !== "Todas" ? estiloColor.texto : estiloColor.bg;
+        const colorTexto = esActiva && m !== "Todas" ? "#ffffff" : estiloColor.texto;
+        return `
+          <button
+            class="chip ${esActiva ? "activa" : ""}"
+            data-marca="${m}"
+            style="background:${fondo};color:${colorTexto};border-color:${estiloColor.borde};"
+          >${m}</button>
+        `;
+      }).join("");
+
+      elMarcas.querySelectorAll(".chip").forEach(btn => {
+        btn.addEventListener("click", () => {
+          marcaActiva = btn.dataset.marca;
+          renderMarcas();
+          renderPaginas();
+        });
+      });
+    }
+
+    function refrescarBotonProducto(prodId, inp, btnAdd) {
+      const cantSeleccionada = Math.max(0, parseInt(inp.value, 10) || 0);
+      const yaAgregado = productosAgregadosIds.has(prodId);
+
+      btnAdd.classList.remove("seleccionado", "agregado");
+      if (yaAgregado) {
+        btnAdd.classList.add("agregado");
+        btnAdd.textContent = "listo";
+      } else if (cantSeleccionada > 0) {
+        btnAdd.classList.add("seleccionado");
+        btnAdd.textContent = "+ Agregar";
+      } else {
+        btnAdd.textContent = "+ Agregar";
+      }
+    }
+
+    function refrescarTodosLosBotones() {
+      document.querySelectorAll(".ref-fila[id^='ref-']").forEach(fila => {
+        const prodId = fila.id.replace("ref-", "");
+        const inp = fila.querySelector(".input-cant");
+        const btnAdd = fila.querySelector(".btn-agregar");
+        if (inp && btnAdd) refrescarBotonProducto(prodId, inp, btnAdd);
+      });
+    }
+
+    function renderPaginas() {
+      const q = textoBusqueda.trim().toLowerCase();
+      const paginasFiltradas = PAGINAS_CATALOGO.map(pagObj => {
+        const coincideMarca = marcaActiva === "Todas" || pagObj.marca === marcaActiva;
+        if (!coincideMarca) return null;
+        if (!q) return pagObj;
+
+        const coincidePag = `${pagObj.marca} ${pagObj.tituloPagina} pág ${pagObj.pag} pag ${pagObj.pag} portada logo`.toLowerCase().includes(q);
+        const prodsCoincidentes = pagObj.productos.filter(pr =>
+          `${pr.nombre} ${pr.detalle} ${pagObj.marca}`.toLowerCase().includes(q)
+        );
+
+        if (coincidePag) return pagObj;
+        if (prodsCoincidentes.length) return { ...pagObj, productos: prodsCoincidentes };
+        return null;
+      }).filter(Boolean);
+
+      const totalProds = paginasFiltradas.reduce((acc, p) => acc + p.productos.length, 0);
+      elTotalRef.textContent = `${paginasFiltradas.length} páginas · ${totalProds} productos`;
+
+      if (!paginasFiltradas.length) {
+        elLista.innerHTML = `<div class="tarjeta-pagina"><p class="ref-det">No se encontraron productos con ese filtro.</p></div>`;
+        return;
+      }
+
+      elLista.innerHTML = paginasFiltradas.map(pagObj => {
+        const cachedUrl = cacheMiniaturas.get(`${pagObj.pag}_0.85`);
+        const contenidoFoto = cachedUrl
+          ? `<img src="${cachedUrl}" alt="Página ${pagObj.pag} del catálogo" loading="lazy" />`
+          : `<div class="foto-estado">Página ${pagObj.pag} del catálogo · Toca para ampliar</div>`;
+
+        const bloqueReferencias = pagObj.productos.length
+          ? `
+            <div class="subtitulo-refs">Referencias de esta página (${pagObj.productos.length}):</div>
+            <div class="refs-lista">${
+              pagObj.productos.map(pr => {
+                const opcionesEmb = pr.embalajes.map(e => `<option value="${e}">${e}</option>`).join("");
+                const yaAgregado = productosAgregadosIds.has(pr.id);
+                const textoBtn = yaAgregado ? "listo" : "+ Agregar";
+                const claseBtn = yaAgregado ? "btn-agregar agregado" : "btn-agregar";
+                return `
+                  <div class="ref-fila" id="ref-${pr.id}">
+                    <div class="ref-nombre">${pr.nombre}</div>
+                    <div class="ref-det">${pr.detalle}</div>
+                    <div class="ref-controles">
+                      <select class="embalaje" aria-label="Formato de ${pr.nombre}">${opcionesEmb}</select>
+                      <div class="cant-box">
+                        <button type="button" class="btn-menos">−</button>
+                        <input type="number" class="input-cant" min="0" value="0" />
+                        <button type="button" class="btn-mas">+</button>
+                      </div>
+                      <button type="button" class="${claseBtn}">${textoBtn}</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")
+            }</div>
+          `
+          : `<p class="ref-det">Portada principal del portafolio con logo. Toca la imagen para verla en grande.</p>`;
+
+        return `
+          <article class="tarjeta-pagina" id="pag-card-${pagObj.pag}">
+            <div class="pagina-cabecera">
+              <span class="marca-badge">${pagObj.marca}</span>
+              <span class="pag-badge">Página ${pagObj.pag} · ${pagObj.tituloPagina}</span>
+            </div>
+            <div class="foto-pagina-completa" data-pag="${pagObj.pag}" title="Toca para ver más grande">
+              ${contenidoFoto}
+            </div>
+            ${bloqueReferencias}
+          </article>
+        `;
+      }).join("");
+
+      paginasFiltradas.forEach(pagObj => {
+        const pagCard = document.getElementById(`pag-card-${pagObj.pag}`);
+        const fotoCaja = pagCard.querySelector(".foto-pagina-completa");
+
+        fotoCaja.addEventListener("click", async () => {
+          document.getElementById("titulo-zoom").textContent = `Página ${pagObj.pag} · ${pagObj.tituloPagina}`;
+          document.getElementById("subtitulo-zoom").textContent = `${pagObj.marca} (${pagObj.productos.length} productos en esta página)`;
+          const altaResolucion = await obtenerImagenPagina(pagObj.pag, 1.3);
+          const imgZoom = document.getElementById("img-zoom");
+          imgZoom.src = altaResolucion || cacheMiniaturas.get(`${pagObj.pag}_0.85`) || "";
+          elModalImagen.classList.add("abierto");
+        });
+
+        pagObj.productos.forEach(pr => {
+          const fila = document.getElementById(`ref-${pr.id}`);
+          const inp = fila.querySelector(".input-cant");
+          const sel = fila.querySelector(".embalaje");
+          const btnAdd = fila.querySelector(".btn-agregar");
+
+          inp.addEventListener("input", () => {
+            productosAgregadosIds.delete(pr.id);
+            refrescarBotonProducto(pr.id, inp, btnAdd);
+          });
+
+          fila.querySelector(".btn-menos").addEventListener("click", () => {
+            inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) - 1);
+            productosAgregadosIds.delete(pr.id);
+            refrescarBotonProducto(pr.id, inp, btnAdd);
+          });
+
+          fila.querySelector(".btn-mas").addEventListener("click", () => {
+            inp.value = (parseInt(inp.value, 10) || 0) + 1;
+            productosAgregadosIds.delete(pr.id);
+            refrescarBotonProducto(pr.id, inp, btnAdd);
+          });
+
+          btnAdd.addEventListener("click", () => {
+            let cant = Math.max(0, parseInt(inp.value, 10) || 0);
+            if (cant === 0) {
+              cant = 1;
+              inp.value = "1";
+            }
+            agregarAlPedido(pagObj.marca, pr, sel.value, cant);
+            productosAgregadosIds.add(pr.id);
+            refrescarBotonProducto(pr.id, inp, btnAdd);
+          });
+        });
+      });
+
+      vincularCajasPdf();
+    }
+
+    function agregarAlPedido(marca, prod, embalaje, cantidad) {
+      const idx = pedido.findIndex(item => item.id === prod.id && item.embalaje === embalaje);
+      if (idx >= 0) {
+        pedido[idx].cantidad += cantidad;
+      } else {
+        pedido.push({
+          id: prod.id,
+          marca,
+          nombre: prod.nombre,
+          detalle: prod.detalle,
+          embalaje,
+          cantidad
+        });
+      }
+      actualizarBarra();
+    }
+
+    function actualizarBarra() {
+      const totalItems = pedido.length;
+      const totalUnidades = pedido.reduce((acc, item) => acc + item.cantidad, 0);
+      elBarraResumen.textContent = `${totalItems} ${totalItems === 1 ? "ítem" : "ítems"} · ${totalUnidades} cant.`;
+    }
+
+    function partirEnPorciones(lista, tamano) {
+      const partes = [];
+      for (let i = 0; i < lista.length; i += tamano) {
+        partes.push(lista.slice(i, i + tamano));
+      }
+      return partes;
+    }
+
+    function construirMensajeLote(lote, indiceLote, totalLotes) {
+      const cliente = elNombreCliente.value.trim();
+      const inicio = indiceLote * LIMITE_POR_ENVIO + 1;
+      const fin = indiceLote * LIMITE_POR_ENVIO + lote.length;
+
+      let texto = `*PEDIDO UNILEVER · UNIVENTAS DEL CAQUETÁ (ZONA SUR)*\n`;
+      texto += `Asesor: Edinson Andrés Polo\n`;
+      if (cliente) texto += `Cliente/Tienda: ${cliente}\n`;
+      if (totalLotes > 1) {
+        texto += `Parte *${indiceLote + 1} de ${totalLotes}* (Ítems ${inicio} al ${fin} de ${pedido.length})\n`;
+      } else {
+        texto += `Total ítems: ${pedido.length}\n`;
+      }
+      texto += `--------------------------------\n`;
+
+      lote.forEach((item, idx) => {
+        const numGlobal = indiceLote * LIMITE_POR_ENVIO + idx + 1;
+        texto += `${numGlobal}. *${item.cantidad} ${item.embalaje}* — ${item.nombre}\n`;
+      });
+
+      return texto;
+    }
+
+    function abrirModalPedido() {
+      elModalFondo.classList.add("abierto");
+      renderModalPedido();
+    }
+
+    function renderModalPedido() {
+      if (!pedido.length) {
+        elItemsPedido.innerHTML = `<p class="ref-det">Aún no has agregado productos al pedido.</p>`;
+        elAvisoLote.style.display = "none";
+        elAccionesEnvio.innerHTML = "";
+        return;
+      }
+
+      const lotes = partirEnPorciones(pedido, LIMITE_POR_ENVIO);
+      if (lotes.length > 1) {
+        elAvisoLote.style.display = "block";
+        elAvisoLote.innerHTML = `Tu pedido tiene <strong>${pedido.length} ítems</strong> y se dividió en <strong>${lotes.length} partes de máximo 100 ítems</strong>. Envía cada parte por WhatsApp en orden.`;
+      } else {
+        elAvisoLote.style.display = "none";
+      }
+
+      elItemsPedido.innerHTML = pedido.map((item, i) => `
+        <div class="item-pedido">
+          <div>
+            <strong>${i + 1}. ${item.nombre}</strong> <span class="marca-badge">${item.marca}</span><br/>
+            <span class="ref-det"><strong>${item.cantidad} ${item.embalaje}</strong></span>
+          </div>
+          <button type="button" class="btn-quitar" data-idx="${i}">Quitar</button>
+        </div>
+      `).join("");
+
+      elItemsPedido.querySelectorAll(".btn-quitar").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const eliminado = pedido[parseInt(btn.dataset.idx, 10)];
+          pedido.splice(parseInt(btn.dataset.idx, 10), 1);
+          if (eliminado && !pedido.some(p => p.id === eliminado.id)) {
+            productosAgregadosIds.delete(eliminado.id);
+          }
+          actualizarBarra();
+          renderModalPedido();
+          refrescarTodosLosBotones();
+        });
+      });
+
+      elAccionesEnvio.innerHTML = lotes.map((lote, idx) => {
+        const msg = encodeURIComponent(construirMensajeLote(lote, idx, lotes.length));
+        const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`;
+        const etiqueta = lotes.length > 1
+          ? `Enviar Parte ${idx + 1} de ${lotes.length} (${lote.length} ítems) por WhatsApp`
+          : `Enviar Pedido (${lote.length} ítems) por WhatsApp`;
+        return `<a href="${url}" target="_blank" rel="noopener" style="text-decoration:none;"><button type="button" class="btn-wa">${etiqueta}</button></a>`;
+      }).join("");
+    }
+
+    elBuscador.addEventListener("input", (e) => {
+      textoBusqueda = e.target.value;
+      renderPaginas();
+    });
+    document.getElementById("btn-abrir-pedido").addEventListener("click", abrirModalPedido);
+    document.getElementById("btn-cerrar-modal").addEventListener("click", () => elModalFondo.classList.remove("abierto"));
+    document.getElementById("btn-cerrar-zoom").addEventListener("click", () => elModalImagen.classList.remove("abierto"));
+    document.getElementById("btn-limpiar").addEventListener("click", () => {
+      pedido = [];
+      productosAgregadosIds.clear();
+      actualizarBarra();
+      renderModalPedido();
+      refrescarTodosLosBotones();
+    });
+
+    try {
+      renderMarcas();
+      renderPaginas();
+      actualizarBarra();
+      cargarPdfDesdeCandidatos();
+    } catch (err) {
+      elTotalRef.textContent = "Error al iniciar la lista";
+      elLista.innerHTML = `<div class="tarjeta-pagina"><p class="ref-det">Detalle: ${err && err.message ? err.message : err}</p></div>`;
+    }
+  </script>
+</body>
+</html>
