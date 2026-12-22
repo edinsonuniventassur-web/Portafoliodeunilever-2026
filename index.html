@@ -17,7 +17,7 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 12px 12px 86px;
+      padding: 12px 12px 88px;
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
@@ -36,39 +36,41 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
       font-size: 13px;
       font-weight: 700;
     }
-    .sheet-img-wrap {
+    .sheet-media {
       position: relative;
-      background: #fff;
+      min-height: 190px;
+      background: #f8fafc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
     }
-    .sheet-img-wrap img {
+    .sheet-media img {
       display: block;
-      width: 100%;
+      max-width: 100%;
       height: auto;
       object-fit: contain;
+      border-radius: 8px;
     }
-    .hotspot {
-      position: absolute;
-      transform: translate(-50%, -50%);
-      border: 2px solid #fff;
-      background: rgba(15, 23, 42, 0.86);
-      color: #fff;
-      border-radius: 999px;
-      padding: 4px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      box-shadow: 0 2px 6px rgba(0,0,0,.35);
+    .sheet-media.is-broken img { display: none; }
+    .sheet-fallback {
+      display: none;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 16px;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      width: 100%;
     }
-    .hotspot.has-qty {
-      background: var(--accent);
-    }
+    .sheet-media.is-broken .sheet-fallback { display: block; }
     .ref-pills {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 6px;
       padding: 10px 12px;
       border-top: 1px solid #e2e8f0;
@@ -78,21 +80,14 @@
       background: #fff;
       color: var(--text);
       border-radius: 8px;
-      padding: 6px 10px;
+      padding: 8px 10px;
       font-size: 12px;
       font-weight: 600;
+      text-align: left;
       cursor: pointer;
     }
-    .ref-pill.active {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-    .ref-pill.has-qty {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
+    .ref-pill.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+    .ref-pill.has-qty { background: var(--accent); border-color: var(--accent); color: #fff; }
     .qty-drawer {
       display: none;
       margin: 0 12px 12px;
@@ -102,85 +97,24 @@
       background: var(--accent-soft);
     }
     .qty-drawer.open { display: block; }
-    .qty-title {
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-    }
-    .unit-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 6px 0;
-      font-size: 13px;
-    }
+    .qty-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; }
+    .unit-row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; font-size: 13px; }
     .stepper { display: flex; align-items: center; gap: 6px; }
-    .stepper button {
-      width: 30px; height: 30px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .stepper input {
-      width: 52px;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 5px;
-      font-size: 14px;
-    }
-    .drawer-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 10px;
-    }
-    .btn-save {
-      flex: 1;
-      border: 0;
-      border-radius: 8px;
-      padding: 9px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-cancel {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 9px 12px;
-      background: #fff;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    .stepper button { width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-weight: 700; }
+    .stepper input { width: 52px; text-align: center; border: 1px solid var(--border); border-radius: 6px; padding: 5px; font-size: 14px; }
+    .drawer-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-save { flex: 1; border: 0; border-radius: 8px; padding: 9px; background: var(--accent); color: #fff; font-weight: 700; }
+    .btn-cancel { border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; background: #fff; font-weight: 600; }
     .order-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #0f172a;
-      color: #fff;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      z-index: 40;
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #0f172a; color: #fff; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 40;
     }
-    .order-bar button {
-      border: 0;
-      border-radius: 8px;
-      padding: 9px 14px;
-      background: #16a34a;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .order-bar button { border: 0; border-radius: 8px; padding: 9px 14px; background: #16a34a; color: #fff; font-weight: 700; }
   </style>
 </head>
 <body>
   <main id="sheets-container"></main>
-
   <footer class="order-bar">
     <span id="order-count">0 / 100 referencias</span>
     <button type="button" id="btn-wa">Enviar por WhatsApp</button>
@@ -190,26 +124,24 @@
     const MAX_BATCH = 100;
     const WHATSAPP_PHONE = ""; // Ej: "573001234567"
 
-    // Cada lámina conserva 1 imagen original y agrupa sus referencias (ej. 6 de Fruco)
     const LAMINAS = [
       {
         id: "fruco-6ref",
-        titulo: "Fruco · Tomate y Mayonesa (6 referencias)",
-        imagen: "./img/fruco-salsas-6ref.jpg", // Sube esta imagen a tu repo
+        titulo: "Fruco · Tomate y Mayonesa",
+        imagen: "./img/fruco-salsas-6ref.jpg",
         referencias: [
-          { sku: "FRU-T1000", label: "Tomate 1000g", x: 18, y: 58 },
-          { sku: "FRU-T400",  label: "Tomate 400g",  x: 42, y: 66 },
-          { sku: "FRU-T190",  label: "Tomate 190g",  x: 62, y: 72 },
-          { sku: "FRU-M1000", label: "Mayonesa 1000g", x: 22, y: 86 },
-          { sku: "FRU-M380",  label: "Mayonesa 380g",  x: 50, y: 88 },
-          { sku: "FRU-M190",  label: "Mayonesa 190g",  x: 78, y: 88 }
+          { sku: "FRU-T1000", label: "Tomate 1000g" },
+          { sku: "FRU-T400",  label: "Tomate 400g" },
+          { sku: "FRU-T190",  label: "Tomate 190g" },
+          { sku: "FRU-M1000", label: "Mayonesa 1000g" },
+          { sku: "FRU-M380",  label: "Mayonesa 380g" },
+          { sku: "FRU-M190",  label: "Mayonesa 190g" }
         ]
       }
     ];
 
     const pedido = new Map();
     let activa = { laminaId: null, sku: null };
-
     const resumen = (q) => [q.cajas && `${q.cajas} cj`, q.pacas && `${q.pacas} pc`, q.unidades && `${q.unidades} und`].filter(Boolean).join(" · ");
 
     function render() {
@@ -227,19 +159,18 @@
             <span>${lamina.titulo}</span>
             <small>Toca una referencia</small>
           </div>
-          <div class="sheet-img-wrap">
+          <div class="sheet-media" id="media-${lamina.id}">
             <img src="${lamina.imagen}" alt="${lamina.titulo}" loading="lazy" />
-            ${lamina.referencias.map((r) => {
-              const has = pedido.has(r.sku);
-              return `<button type="button" class="hotspot ${has ? "has-qty" : ""}" style="left:${r.x}%;top:${r.y}%" data-sku="${r.sku}">${r.label}</button>`;
-            }).join("")}
+            <div class="sheet-fallback">
+              Sube la imagen a <strong>${lamina.imagen}</strong> en tu repo para ver la lámina aquí.
+            </div>
           </div>
           <div class="ref-pills">
             ${lamina.referencias.map((r) => {
               const q = pedido.get(r.sku);
               const isAct = refActiva && refActiva.sku === r.sku;
               return `<button type="button" class="ref-pill ${isAct ? "active" : ""} ${q ? "has-qty" : ""}" data-sku="${r.sku}">
-                ${r.label}${q ? ` (${resumen(q)})` : ""}
+                ${r.label}${q ? `<br><small>${resumen(q)}</small>` : ""}
               </button>`;
             }).join("")}
           </div>
@@ -267,7 +198,11 @@
           </div>
         `;
 
-        card.querySelectorAll("[data-sku]").forEach((btn) => {
+        const media = card.querySelector(".sheet-media");
+        const img = media.querySelector("img");
+        img.addEventListener("error", () => media.classList.add("is-broken"));
+
+        card.querySelectorAll(".ref-pill").forEach((btn) => {
           btn.onclick = () => {
             const sku = btn.dataset.sku;
             activa = (activa.laminaId === lamina.id && activa.sku === sku)
@@ -293,7 +228,7 @@
               alert(`Máximo ${MAX_BATCH} referencias por lote.`);
               return;
             }
-            if (total > 0) pedido.set(refActiva.sku, { cajas, pacas, unidades, label: refActiva.label, lamina: lamina.titulo });
+            if (total > 0) pedido.set(refActiva.sku, { cajas, pacas, unidades, label: refActiva.label });
             else pedido.delete(refActiva.sku);
             activa = { laminaId: null, sku: null };
             document.getElementById("order-count").textContent = `${pedido.size} / ${MAX_BATCH} referencias`;
