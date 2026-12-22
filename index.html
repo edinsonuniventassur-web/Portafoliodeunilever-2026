@@ -24,10 +24,11 @@
     .brands { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
     .brand-chip { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
     .brand-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .error-box { display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 12px; }
     .sheet-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 14px; }
     .sheet-header { padding: 10px 12px; background: #0f172a; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
-    .sheet-media { min-height: 170px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; gap: 6px; }
-    .sheet-media img { display: block; max-width: 100%; max-height: 320px; object-fit: contain; border-radius: 8px; }
+    .sheet-media { min-height: 160px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; gap: 6px; }
+    .sheet-media img { display: block; max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 8px; }
     .sheet-note { font-size: 11px; color: var(--muted); text-align: center; }
     .ref-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px 12px; border-top: 1px solid #e2e8f0; }
     .ref-pill { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; }
@@ -60,6 +61,8 @@
     <p>Portafolio Unilever Dic 2026 · Toca una referencia para pedir (sin precios fijos)</p>
   </header>
 
+  <div id="error-box" class="error-box"></div>
+
   <section class="controls">
     <input id="search" type="search" placeholder="Buscar marca, línea o presentación..." />
     <div id="brands" class="brands"></div>
@@ -90,355 +93,246 @@
   </div>
 
   <script>
-    const MAX_BATCH = 100;
-    const WHATSAPP_PHONE = ""; // Ej: "573001234567"
-    const FALLBACK_IMG = "./unilever.png";
+    (function () {
+      const MAX_BATCH = 100;
+      const WHATSAPP_PHONE = "";
+      const FALLBACK_IMG = "./unilever.png";
 
-    let LAMINAS = [
-      {
-        id: "fruco-clasicas",
-        marca: "Fruco",
-        titulo: "Fruco · Tomate y Mayonesa",
-        imagen: "./images%20(76).jpeg",
-        esperada: "./img/laminas/fruco-clasicas.jpg",
-        referencias: [
+      const showError = (msg) => {
+        const box = document.getElementById("error-box");
+        box.textContent = "Aviso técnico: " + msg;
+        box.style.display = "block";
+      };
+
+      let LAMINAS = [
+        { id: "fruco", marca: "Fruco", titulo: "Fruco · Tomate, Mayonesa y Salsas", imagen: "./images%20(76).jpeg", referencias: [
           { sku: "FRU-T1000", label: "Tomate 1000g" },
-          { sku: "FRU-T400",  label: "Tomate 400g" },
-          { sku: "FRU-T190",  label: "Tomate 190g" },
+          { sku: "FRU-T400", label: "Tomate 400g" },
+          { sku: "FRU-T190", label: "Tomate 190g" },
           { sku: "FRU-M1000", label: "Mayonesa 1000g" },
-          { sku: "FRU-M380",  label: "Mayonesa 380g" },
-          { sku: "FRU-M190",  label: "Mayonesa 190g" }
-        ]
-      },
-      {
-        id: "fruco-sachets",
-        marca: "Fruco",
-        titulo: "Fruco · Salsas 12x80g y 120g",
-        imagen: "./img/laminas/fruco-sachets.jpg",
-        referencias: [
-          { sku: "FRU-S80T", label: "Tomate 12x80g" },
-          { sku: "FRU-S80M", label: "Mostaza 12x80g" },
-          { sku: "FRU-S80B", label: "BBQ Ahumada 12x80g" },
-          { sku: "FRU-S80R", label: "Rosada 12x80g" },
-          { sku: "FRU-120T", label: "Tomate 120g" },
-          { sku: "FRU-120M", label: "Mayonesa 120g" }
-        ]
-      },
-      {
-        id: "del-huerto",
-        marca: "Del Huerto",
-        titulo: "Del Huerto · Línea Económica",
-        imagen: "./img/laminas/del-huerto.jpg",
-        referencias: [
+          { sku: "FRU-M380", label: "Mayonesa 380g" },
+          { sku: "FRU-M190", label: "Mayonesa 190g" }
+        ]},
+        { id: "del-huerto", marca: "Del Huerto", titulo: "Del Huerto · Línea Económica", imagen: FALLBACK_IMG, referencias: [
           { sku: "DHU-T1000", label: "Tomate 1kg" },
           { sku: "DHU-M1000", label: "Mayonesa 1000g" },
-          { sku: "DHU-T380",  label: "Tomate 380g" },
-          { sku: "DHU-M380",  label: "Mayonesa 380g" }
-        ]
-      },
-      {
-        id: "maizena",
-        marca: "Maizena",
-        titulo: "Maizena · Féculas, Coladas y Natillas",
-        imagen: "./img/laminas/maizena.jpg",
-        referencias: [
-          { sku: "MAI-90",   label: "Fécula 90g" },
-          { sku: "MAI-450",  label: "Fécula 450g" },
-          { sku: "MAI-720",  label: "Fécula 720g" },
-          { sku: "MAI-COL",  label: "Colada 18x28g" },
-          { sku: "MAI-NAT",  label: "Natillas 300g" },
-          { sku: "MAI-BUN",  label: "Buñuelos" }
-        ]
-      },
-      {
-        id: "rexona",
-        marca: "Rexona",
-        titulo: "Rexona · Aerosoles, Clinical, Rolón y Jabón",
-        imagen: "./img/laminas/rexona.jpg",
-        referencias: [
+          { sku: "DHU-T380", label: "Tomate 380g" },
+          { sku: "DHU-M380", label: "Mayonesa 380g" }
+        ]},
+        { id: "maizena", marca: "Maizena", titulo: "Maizena · Féculas, Coladas y Natillas", imagen: FALLBACK_IMG, referencias: [
+          { sku: "MAI-90", label: "Fécula 90g" },
+          { sku: "MAI-450", label: "Fécula 450g" },
+          { sku: "MAI-720", label: "Fécula 720g" },
+          { sku: "MAI-COL", label: "Colada 18x28g" },
+          { sku: "MAI-NAT", label: "Natillas 300g" }
+        ]},
+        { id: "rexona", marca: "Rexona", titulo: "Rexona · Aerosoles, Clinical, Rolón y Jabón", imagen: FALLBACK_IMG, referencias: [
           { sku: "REX-AERO", label: "Aerosol 72h" },
           { sku: "REX-CLIN", label: "Clinical 48g/60g" },
-          { sku: "REX-SAC",  label: "Clinical Sachet 8.5g" },
-          { sku: "REX-ROL",  label: "Rolón 30ml/50ml" },
-          { sku: "REX-GEL",  label: "Gel 113g" },
-          { sku: "REX-JAB",  label: "Jabón 3x110g" }
-        ]
-      },
-      {
-        id: "dove",
-        marca: "Dove",
-        titulo: "Dove · Antitranspirantes, Capilar y Jabones",
-        imagen: "./img/laminas/dove.jpg",
-        referencias: [
-          { sku: "DOV-ANT",  label: "Antitranspirante 72h" },
-          { sku: "DOV-SH370",label: "Shampoo 370ml" },
-          { sku: "DOV-AC370",label: "Acondicionador 370ml" },
-          { sku: "DOV-SOB",  label: "Sobres 15ml/18ml/22ml" },
-          { sku: "DOV-JAB",  label: "Jabón 3x90g" },
-          { sku: "DOV-BABY", label: "Baby Dove" }
-        ]
-      },
-      {
-        id: "axe",
-        marca: "Axe",
-        titulo: "Axe · Antitranspirantes y Fine Fragrance",
-        imagen: "./img/laminas/axe.jpg",
-        referencias: [
+          { sku: "REX-SAC", label: "Clinical Sachet 8.5g" },
+          { sku: "REX-ROL", label: "Rolón 30ml/50ml" },
+          { sku: "REX-JAB", label: "Jabón 3x110g" }
+        ]},
+        { id: "dove", marca: "Dove", titulo: "Dove · Antitranspirantes, Capilar y Jabones", imagen: FALLBACK_IMG, referencias: [
+          { sku: "DOV-ANT", label: "Antitranspirante 72h" },
+          { sku: "DOV-SH370", label: "Shampoo 370ml" },
+          { sku: "DOV-AC370", label: "Acondicionador 370ml" },
+          { sku: "DOV-SOB", label: "Sobres 15ml/18ml/22ml" },
+          { sku: "DOV-JAB", label: "Jabón 3x90g" }
+        ]},
+        { id: "axe", marca: "Axe", titulo: "Axe · Antitranspirantes y Fine Fragrance", imagen: FALLBACK_IMG, referencias: [
           { sku: "AXE-72H", label: "Antitranspirante 72h" },
           { sku: "AXE-FFC", label: "Fine Fragrance 150ml" }
-        ]
-      },
-      {
-        id: "savital",
-        marca: "Savital",
-        titulo: "Savital · Rutinas, Doypacks y Sobres",
-        imagen: "./img/laminas/savital.jpg",
-        referencias: [
+        ]},
+        { id: "savital", marca: "Savital", titulo: "Savital · Rutinas, Doypacks y Sobres", imagen: FALLBACK_IMG, referencias: [
           { sku: "SAV-ROM", label: "Elixir Romero" },
           { sku: "SAV-MUL", label: "Multivitaminas" },
           { sku: "SAV-DOY", label: "Doypack 350ml" },
           { sku: "SAV-SOB", label: "Sobres 20x25ml" }
-        ]
-      },
-      {
-        id: "sedal",
-        marca: "Sedal",
-        titulo: "Sedal · Amino-Silk, Ceramidas y Luminous UV",
-        imagen: "./img/laminas/sedal.jpg",
-        referencias: [
-          { sku: "SED-SH",  label: "Shampoo 12 und/caja" },
-          { sku: "SED-AC",  label: "Acondicionador" },
+        ]},
+        { id: "sedal", marca: "Sedal", titulo: "Sedal · Amino-Silk, Ceramidas y Luminous UV", imagen: FALLBACK_IMG, referencias: [
+          { sku: "SED-SH", label: "Shampoo 12 und/caja" },
+          { sku: "SED-AC", label: "Acondicionador" },
           { sku: "SED-CRM", label: "Crema para Peinar" },
           { sku: "SED-SOB", label: "Sobres Display 12 und" }
-        ]
-      },
-      {
-        id: "ego",
-        marca: "eGo",
-        titulo: "eGo · Geles, Ceras y Cremas Moldeadoras",
-        imagen: "./img/laminas/ego.jpg",
-        referencias: [
-          { sku: "EGO-GEL", label: "Gel Pote 110/240/500ml" },
+        ]},
+        { id: "ego", marca: "eGo", titulo: "eGo · Geles, Ceras y Cremas", imagen: FALLBACK_IMG, referencias: [
+          { sku: "EGO-GEL", label: "Gel 110/240/500ml" },
           { sku: "EGO-CER", label: "Cera 60/160ml" },
           { sku: "EGO-CRM", label: "Crema Moldeadora" }
-        ]
-      },
-      {
-        id: "ponds",
-        marca: "Pond's",
-        titulo: "Pond's · Clarant B3, Age Miracle y UV Miracle",
-        imagen: "./img/laminas/ponds.jpg",
-        referencias: [
-          { sku: "PON-B3",  label: "Clarant B3 50g/100g" },
+        ]},
+        { id: "ponds", marca: "Pond's", titulo: "Pond's · Clarant B3, Age Miracle y UV", imagen: FALLBACK_IMG, referencias: [
+          { sku: "PON-B3", label: "Clarant B3" },
           { sku: "PON-AGE", label: "Age Miracle" },
-          { sku: "PON-UV",  label: "UV Miracle FPS 50" },
-          { sku: "PON-JUI", label: "Juice 10X Vitamina C" }
-        ]
-      },
-      {
-        id: "vasenol",
-        marca: "Vasenol",
-        titulo: "Vasenol · Cuidado Corporal",
-        imagen: "./img/laminas/vasenol.jpg",
-        referencias: [
-          { sku: "VAS-1L",  label: "Crema 1L (6 und/caja)" },
-          { sku: "VAS-400", label: "Crema 400ml (12 und/caja)" }
-        ]
-      },
-      {
-        id: "fortident",
-        marca: "Fortident",
-        titulo: "Fortident · Cremas Dentales",
-        imagen: "./img/laminas/fortident.jpg",
-        referencias: [
-          { sku: "FOR-76",   label: "Tubo 76g (72 und/caja)" },
-          { sku: "FOR-ECO3", label: "Econopack x3" }
-        ]
-      },
-      {
-        id: "3d",
-        marca: "3D",
-        titulo: "3D · Detergente Polvo y Líquido",
-        imagen: "./img/laminas/3d.jpg",
-        referencias: [
-          { sku: "3D-POL", label: "Polvo 125g–5kg" },
-          { sku: "3D-LIQ", label: "Líquido 1L–4L" }
-        ]
-      },
-      {
-        id: "fab",
-        marca: "Fab",
-        titulo: "Fab Ultra Flash · Polvo, Líquido y Barra",
-        imagen: "./img/laminas/fab.jpg",
-        referencias: [
-          { sku: "FAB-POL", label: "Polvo 100g–5kg" },
-          { sku: "FAB-LIQ", label: "Líquido / Vibra Color" },
-          { sku: "FAB-BAR", label: "Barra 200g / 300g" }
-        ]
-      },
-      {
-        id: "aromatel",
-        marca: "Aromatel",
-        titulo: "Aromatel · Suavizantes",
-        imagen: "./img/laminas/aromatel.jpg",
-        referencias: [
-          { sku: "ARO-420",  label: "420ml" },
-          { sku: "ARO-900",  label: "900ml" },
-          { sku: "ARO-1800", label: "1.8L" },
-          { sku: "ARO-2500", label: "2.5L" },
-          { sku: "ARO-4000", label: "4L" }
-        ]
-      },
-      {
-        id: "lavomatic",
-        marca: "Lavomatic",
-        titulo: "Lavomatic · Detergente Líquido",
-        imagen: "./img/laminas/lavomatic.jpg",
-        referencias: [
-          { sku: "LAV-13", label: "Doypack 1.3L (12 und/caja)" },
-          { sku: "LAV-18", label: "Doypack 1.8L (8 und/caja)" }
-        ]
-      },
-      {
-        id: "vel-rosita",
-        marca: "Vel Rosita",
-        titulo: "Vel Rosita · Barra y Líquido",
-        imagen: "./img/laminas/vel-rosita.jpg",
-        referencias: [
-          { sku: "VEL-180",  label: "Barra 180g (25 und/paca)" },
-          { sku: "VEL-3X180",label: "Barra 3x180g (24 und/paca)" },
-          { sku: "VEL-LIQ",  label: "Líquido 300ml/900ml/1.8L/3L" }
-        ]
-      },
-      {
-        id: "coco-varela",
-        marca: "Coco Varela",
-        titulo: "Coco Varela · Prendas Delicadas",
-        imagen: "./img/laminas/coco-varela.jpg",
-        referencias: [
-          { sku: "COC-180",  label: "Barra 180g (25 und/paca)" },
-          { sku: "COC-3X300",label: "Barra 3x300g (10 und/paca)" },
-          { sku: "COC-LIQ",  label: "Líquido 300ml–3L" }
-        ]
-      },
-      {
-        id: "barrigon-puro",
-        marca: "Barrigón / Puro",
-        titulo: "Barrigón y Puro · Jabones en Barra",
-        imagen: "./img/laminas/barrigon-puro.jpg",
-        referencias: [
-          { sku: "BAR-2X400", label: "Barrigón 2x400g" },
-          { sku: "PUR-180",   label: "Puro 180g" },
-          { sku: "PUR-320",   label: "Puro 320g" },
-          { sku: "PUR-360",   label: "Puro 360g" }
-        ]
+          { sku: "PON-UV", label: "UV Miracle FPS 50" }
+        ]},
+        { id: "hogar", marca: "Hogar Unilever", titulo: "3D, Fab, Aromatel, Lavomatic, Vel Rosita, Coco Varela y Puro", imagen: FALLBACK_IMG, referencias: [
+          { sku: "3D-POL", label: "3D Polvo / Líquido" },
+          { sku: "FAB-UF", label: "Fab Ultra Flash" },
+          { sku: "ARO-SUAV", label: "Aromatel Suavizante" },
+          { sku: "LAV-LIQ", label: "Lavomatic 1.3L / 1.8L" },
+          { sku: "VEL-BAR", label: "Vel Rosita Barra/Líq" },
+          { sku: "COC-BAR", label: "Coco Varela Barra/Líq" },
+          { sku: "PUR-BAR", label: "Puro / Barrigón" }
+        ]}
+      ];
+
+      const pedido = new Map();
+      let activa = { laminaId: null, sku: null };
+      let marcaActiva = "Todas";
+      let textoFiltro = "";
+
+      const resumen = (q) => [q.cajas && `${q.cajas} cj`, q.pacas && `${q.pacas} pc`, q.unidades && `${q.unidades} und`].filter(Boolean).join(" · ");
+      const actualizarContador = () => { document.getElementById("order-count").textContent = `${pedido.size} / ${MAX_BATCH} referencias`; };
+
+      function enviarWhatsApp() {
+        if (!pedido.size) return alert("Selecciona al menos una referencia.");
+        const lines = [...pedido.entries()].map(([sku, q]) => `• [${sku}] ${q.label}: ${resumen(q)}`);
+        const text = encodeURIComponent(`Pedido UNIVENTAS DEL CAQUETA:\n${lines.join("\n")}`);
+        window.open(WHATSAPP_PHONE ? `https://wa.me/${WHATSAPP_PHONE}?text=${text}` : `https://wa.me/?text=${text}`, "_blank", "noopener");
       }
-    ];
 
-    const pedido = new Map();
-    let activa = { laminaId: null, sku: null };
-    let marcaActiva = "Todas";
-    let textoFiltro = "";
-
-    const resumen = (q) => [q.cajas && `${q.cajas} cj`, q.pacas && `${q.pacas} pc`, q.unidades && `${q.unidades} und`].filter(Boolean).join(" · ");
-
-    function actualizarContador() {
-      document.getElementById("order-count").textContent = `${pedido.size} / ${MAX_BATCH} referencias`;
-    }
-
-    function enviarWhatsApp() {
-      if (!pedido.size) return alert("Selecciona al menos una referencia.");
-      const lines = [...pedido.entries()].map(([sku, q]) => `• [${sku}] ${q.label}: ${resumen(q)}`);
-      const text = encodeURIComponent(`Pedido UNIVENTAS DEL CAQUETA:\n${lines.join("\n")}`);
-      window.open(WHATSAPP_PHONE ? `https://wa.me/${WHATSAPP_PHONE}?text=${text}` : `https://wa.me/?text=${text}`, "_blank", "noopener");
-    }
-
-    function renderMarcas() {
-      const marcas = ["Todas", ...new Set(LAMINAS.map((l) => l.marca))];
-      const el = document.getElementById("brands");
-      el.innerHTML = "";
-      marcas.forEach((m) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = `brand-chip ${marcaActiva === m ? "active" : ""}`;
-        b.textContent = m;
-        b.onclick = () => { marcaActiva = m; activa = { laminaId: null, sku: null }; renderMarcas(); render(); };
-        el.appendChild(b);
-      });
-    }
-
-    function renderModal() {
-      const list = document.getElementById("order-list");
-      if (!pedido.size) {
-        list.innerHTML = "<p style='color:#64748b;font-size:13px;'>Aún no has agregado referencias.</p>";
-        return;
+      function renderMarcas() {
+        const marcas = ["Todas", ...new Set(LAMINAS.map((l) => l.marca))];
+        const el = document.getElementById("brands");
+        el.innerHTML = "";
+        marcas.forEach((m) => {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = `brand-chip ${marcaActiva === m ? "active" : ""}`;
+          b.textContent = m;
+          b.onclick = () => { marcaActiva = m; activa = { laminaId: null, sku: null }; renderMarcas(); render(); };
+          el.appendChild(b);
+        });
       }
-      list.innerHTML = [...pedido.entries()].map(([sku, q]) => `
-        <div class="modal-item">
-          <div><strong>${q.label}</strong> <small>[${sku}]</small><br><span style="color:#0f766e;font-weight:600;">${resumen(q)}</span></div>
-          <button type="button" class="btn-del" data-del="${sku}">Quitar</button>
-        </div>
-      `).join("");
-      list.querySelectorAll("[data-del]").forEach((b) => {
-        b.onclick = () => { pedido.delete(b.dataset.del); actualizarContador(); render(); renderModal(); };
-      });
-    }
 
-    function render() {
-      const root = document.getElementById("sheets-container");
-      root.innerHTML = "";
-      const filtradas = LAMINAS.filter((l) => {
-        const okMarca = marcaActiva === "Todas" || l.marca === marcaActiva;
-        const okTexto = !textoFiltro || `${l.marca} ${l.titulo} ${l.referencias.map((r) => r.label).join(" ")}`.toLowerCase().includes(textoFiltro);
-        return okMarca && okTexto;
-      });
-
-      filtradas.forEach((lamina) => {
-        const refActiva = lamina.referencias.find((r) => r.sku === activa.sku && lamina.id === activa.laminaId);
-        const qtyActual = refActiva ? (pedido.get(refActiva.sku) || { cajas: 0, pacas: 0, unidades: 0 }) : null;
-
-        const card = document.createElement("section");
-        card.className = "sheet-card";
-        card.innerHTML = `
-          <div class="sheet-header"><span>${lamina.titulo}</span><small>${lamina.marca}</small></div>
-          <div class="sheet-media">
-            <img src="${lamina.imagen}" alt="${lamina.titulo}" loading="lazy" />
-            <div class="sheet-note">Ruta esperada en repo: <code>${lamina.esperada || lamina.imagen}</code></div>
+      function renderModal() {
+        const list = document.getElementById("order-list");
+        if (!pedido.size) {
+          list.innerHTML = "<p style='color:#64748b;font-size:13px;'>Aún no has agregado referencias.</p>";
+          return;
+        }
+        list.innerHTML = [...pedido.entries()].map(([sku, q]) => `
+          <div class="modal-item">
+            <div><strong>${q.label}</strong> <small>[${sku}]</small><br><span style="color:#0f766e;font-weight:600;">${resumen(q)}</span></div>
+            <button type="button" class="btn-del" data-del="${sku}">Quitar</button>
           </div>
-          <div class="ref-pills">
-            ${lamina.referencias.map((r) => {
-              const q = pedido.get(r.sku);
-              const isAct = refActiva && refActiva.sku === r.sku;
-              return `<button type="button" class="ref-pill ${isAct ? "active" : ""} ${q ? "has-qty" : ""}" data-sku="${r.sku}">
-                ${r.label}${q ? `<br><small>${resumen(q)}</small>` : ""}
-              </button>`;
-            }).join("")}
-          </div>
-          <div class="qty-drawer ${refActiva ? "open" : ""}">
-            ${refActiva ? `
-              <div class="qty-title"><span>${refActiva.label} [${refActiva.sku}]</span><small>Solo este producto</small></div>
-              ${["cajas", "pacas", "unidades"].map((campo) => `
-                <div class="unit-row">
-                  <span>${campo[0].toUpperCase() + campo.slice(1)}</span>
-                  <div class="stepper">
-                    <button type="button" data-op="-" data-c="${campo}">−</button>
-                    <input type="number" min="0" inputmode="numeric" value="${qtyActual[campo]}" data-c="${campo}" />
-                    <button type="button" data-op="+" data-c="${campo}">+</button>
-                  </div>
-                </div>
-              `).join("")}
-              <div class="drawer-actions">
-                <button type="button" class="btn-cancel">Cerrar</button>
-                <button type="button" class="btn-save">Agregar al pedido</button>
-              </div>
-            ` : ""}
-          </div>
-        `;
+        `).join("");
+        list.querySelectorAll("[data-del]").forEach((b) => {
+          b.onclick = () => { pedido.delete(b.dataset.del); actualizarContador(); render(); renderModal(); };
+        });
+      }
 
-        const img = card.querySelector(".sheet-media img");
-        img.addEventListener("error", () => {
-          if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = FALLBACK_IMG; }
+      function render() {
+        const root = document.getElementById("sheets-container");
+        root.innerHTML = "";
+        const filtradas = LAMINAS.filter((l) => {
+          const okMarca = marcaActiva === "Todas" || l.marca === marcaActiva;
+          const okTexto = !textoFiltro || `${l.marca} ${l.titulo} ${l.referencias.map((r) => r.label).join(" ")}`.toLowerCase().includes(textoFiltro);
+          return okMarca && okTexto;
         });
 
-        card.querySelectorAll(".ref-pill").forEach((btn) => {
-       
+        filtradas.forEach((lamina) => {
+          const refActiva = lamina.referencias.find((r) => r.sku === activa.sku && lamina.id === activa.laminaId);
+          const qtyActual = refActiva ? (pedido.get(refActiva.sku) || { cajas: 0, pacas: 0, unidades: 0 }) : null;
+
+          const card = document.createElement("section");
+          card.className = "sheet-card";
+          card.innerHTML = `
+            <div class="sheet-header"><span>${lamina.titulo}</span><small>${lamina.marca}</small></div>
+            <div class="sheet-media">
+              <img src="${lamina.imagen || FALLBACK_IMG}" alt="${lamina.titulo}" loading="lazy" />
+              <div class="sheet-note">Archivo en repo: <code>${lamina.imagen || FALLBACK_IMG}</code></div>
+            </div>
+            <div class="ref-pills">
+              ${lamina.referencias.map((r) => {
+                const q = pedido.get(r.sku);
+                const isAct = refActiva && refActiva.sku === r.sku;
+                return `<button type="button" class="ref-pill ${isAct ? "active" : ""} ${q ? "has-qty" : ""}" data-sku="${r.sku}">
+                  ${r.label}${q ? `<br><small>${resumen(q)}</small>` : ""}
+                </button>`;
+              }).join("")}
+            </div>
+            <div class="qty-drawer ${refActiva ? "open" : ""}">
+              ${refActiva ? `
+                <div class="qty-title"><span>${refActiva.label} [${refActiva.sku}]</span><small>Solo este producto</small></div>
+                ${["cajas", "pacas", "unidades"].map((campo) => `
+                  <div class="unit-row">
+                    <span>${campo[0].toUpperCase() + campo.slice(1)}</span>
+                    <div class="stepper">
+                      <button type="button" data-op="-" data-c="${campo}">−</button>
+                      <input type="number" min="0" inputmode="numeric" value="${qtyActual[campo]}" data-c="${campo}" />
+                      <button type="button" data-op="+" data-c="${campo}">+</button>
+                    </div>
+                  </div>
+                `).join("")}
+                <div class="drawer-actions">
+                  <button type="button" class="btn-cancel">Cerrar</button>
+                  <button type="button" class="btn-save">Agregar al pedido</button>
+                </div>
+              ` : ""}
+            </div>
+          `;
+
+          const img = card.querySelector(".sheet-media img");
+          img.addEventListener("error", () => {
+            if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = FALLBACK_IMG; }
+          });
+
+          card.querySelectorAll(".ref-pill").forEach((btn) => {
+            btn.onclick = () => {
+              const sku = btn.dataset.sku;
+              activa = (activa.laminaId === lamina.id && activa.sku === sku) ? { laminaId: null, sku: null } : { laminaId: lamina.id, sku };
+              render();
+            };
+          });
+
+          if (refActiva) {
+            card.querySelectorAll(".stepper button").forEach((b) => {
+              b.onclick = () => {
+                const inp = card.querySelector(`input[data-c="${b.dataset.c}"]`);
+                inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + (b.dataset.op === "+" ? 1 : -1));
+              };
+            });
+            card.querySelector(".btn-cancel").onclick = () => { activa = { laminaId: null, sku: null }; render(); };
+            card.querySelector(".btn-save").onclick = () => {
+              const val = (c) => Math.max(0, parseInt(card.querySelector(`input[data-c="${c}"]`).value, 10) || 0);
+              const cajas = val("cajas"), pacas = val("pacas"), unidades = val("unidades");
+              const total = cajas + pacas + unidades;
+              if (!pedido.has(refActiva.sku) && total > 0 && pedido.size >= MAX_BATCH) return alert(`Máximo ${MAX_BATCH} referencias por lote.`);
+              if (total > 0) pedido.set(refActiva.sku, { cajas, pacas, unidades, label: refActiva.label });
+              else pedido.delete(refActiva.sku);
+              activa = { laminaId: null, sku: null };
+              actualizarContador();
+              render();
+            };
+          }
+          root.appendChild(card);
+        });
+      }
+
+      document.getElementById("search").addEventListener("input", (e) => { textoFiltro = e.target.value.trim().toLowerCase(); render(); });
+      document.getElementById("btn-view-order").onclick = () => { renderModal(); document.getElementById("order-modal").classList.add("open"); };
+      document.getElementById("btn-close-modal").onclick = () => document.getElementById("order-modal").classList.remove("open");
+      document.getElementById("btn-clear-order").onclick = () => { pedido.clear(); actualizarContador(); render(); renderModal(); };
+      document.getElementById("btn-wa").onclick = enviarWhatsApp;
+      document.getElementById("btn-wa-modal").onclick = enviarWhatsApp;
+
+      window.addEventListener("error", (ev) => showError(ev.message || "Error de script"));
+
+      (async () => {
+        try {
+          const r = await fetch("./catalogo.json", { cache: "no-store" });
+          if (r.ok) {
+            const data = await r.json();
+            if (Array.isArray(data) && data.length) LAMINAS = data;
+          }
+        } catch (_) {}
+        actualizarContador();
+        renderMarcas();
+        render();
+      })();
+    })();
+  </script>
+</body>
+</html>
