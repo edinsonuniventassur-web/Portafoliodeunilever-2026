@@ -3,25 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UNIVENTAS DEL CAQUETA — Catálogo Unilever</title>
+  <title>UNIVENTAS DEL CAQUETA — Catálogo Unilever Dic 2026</title>
   <style>
     :root {
-      --bg: #f4f6f8;
+      --bg: #f3f5f7;
       --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
+      --text: #0f172a;
+      --muted: #64748b;
       --accent: #0f766e;
       --accent-soft: #f0fdfa;
-      --border: #d1d5db;
+      --border: #cbd5e1;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 12px 12px 84px;
+      padding: 12px 12px 88px;
       font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
     }
+    header.top {
+      background: #0f172a;
+      color: #fff;
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+    header.top h1 { margin: 0; font-size: 16px; }
+    header.top p { margin: 3px 0 0; font-size: 12px; color: #cbd5e1; }
+    .controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .controls input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+    }
+    .brands { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+    .brand-chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .brand-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
     .catalog-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -36,137 +67,152 @@
       flex-direction: column;
       gap: 6px;
     }
-    .card.has-items {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-    .card-hit {
-      all: unset;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .card.has-items { border-color: var(--accent); background: var(--accent-soft); }
+    .card-hit { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 4px; }
     .card-hit img {
       width: 100%;
-      height: 108px;
+      height: 104px;
       object-fit: contain;
       background: #fff;
       border-radius: 8px;
+      border: 1px solid #e2e8f0;
     }
-    .brand { font-size: 11px; color: var(--muted); text-transform: uppercase; }
-    .name { font-size: 14px; font-weight: 700; line-height: 1.2; }
-    .status { font-size: 12px; font-weight: 600; color: var(--accent); }
-
-    .card-actions {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed var(--border);
-    }
-    .card.is-open .card-actions { display: flex; }
-
-    .btn-open-qty,
-    .btn-save-qty {
+    .img-placeholder {
       width: 100%;
-      border: 0;
+      height: 104px;
+      display: grid;
+      place-items: center;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 11px;
       border-radius: 8px;
-      padding: 9px;
-      font-weight: 700;
-      cursor: pointer;
-      background: var(--accent);
-      color: #fff;
+      border: 1px dashed var(--border);
+      text-align: center;
+      padding: 4px;
     }
-    .qty-panel {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
+    .brand { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .name { font-size: 13px; font-weight: 700; line-height: 1.25; }
+    .status { font-size: 12px; font-weight: 600; color: var(--accent); }
+    .card-actions { display: none; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px dashed var(--border); }
+    .card.is-open .card-actions { display: flex; }
+    .btn-open-qty, .btn-save-qty {
+      width: 100%; border: 0; border-radius: 8px; padding: 8px;
+      font-weight: 700; cursor: pointer; background: var(--accent); color: #fff;
     }
+    .qty-panel { display: none; flex-direction: column; gap: 6px; }
     .card.is-editing .btn-open-qty { display: none; }
     .card.is-editing .qty-panel { display: flex; }
-
-    .unit-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
-    }
+    .unit-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
     .stepper { display: flex; align-items: center; gap: 4px; }
-    .stepper button {
-      width: 28px; height: 28px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .stepper input {
-      width: 44px;
-      text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 4px;
-      font-size: 14px;
-    }
+    .stepper button { width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-weight: 700; }
+    .stepper input { width: 42px; text-align: center; border: 1px solid var(--border); border-radius: 6px; padding: 3px; font-size: 13px; }
     .order-bar {
-      position: fixed;
-      left: 0; right: 0; bottom: 0;
-      background: #111827;
-      color: #fff;
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      z-index: 30;
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #0f172a; color: #fff; padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; z-index: 30;
     }
-    .order-bar button {
-      border: 0;
-      border-radius: 8px;
-      padding: 9px 14px;
-      background: #16a34a;
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-    }
+    .order-bar button { border: 0; border-radius: 8px; padding: 9px 14px; background: #16a34a; color: #fff; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
+  <header class="top">
+    <h1>UNIVENTAS DEL CAQUETA</h1>
+    <p>Portafolio Unilever Dic 2026 · Toca un producto para agregar cantidad</p>
+  </header>
+
+  <section class="controls">
+    <input id="search" type="search" placeholder="Buscar referencia, marca o gramaje..." />
+    <div id="brands" class="brands"></div>
+  </section>
+
   <main id="catalog-grid" class="catalog-grid"></main>
 
   <footer class="order-bar">
     <span id="order-summary">0 / 100 referencias</span>
-    <button type="button" id="btn-whatsapp">Enviar por WhatsApp</button>
+    <button type="button" id="btn-whatsapp">Enviar lote WhatsApp</button>
   </footer>
 
   <script>
     const MAX_BATCH = 100;
     const WHATSAPP_PHONE = ""; // Ej: "573001234567"
 
-    // Reemplaza este arreglo por tus 198 SKUs (sin precios fijos)
+    // Coloca tus imágenes exportadas en ./img/productos/ con estos nombres o actualiza la ruta
     const PRODUCTOS = [
-      { sku: "REX-01", marca: "Rexona", nombre: "Clinical Clean 8.5g", imagen: "" },
-      { sku: "REX-02", marca: "Rexona", nombre: "V8 Mini Rolón 30ml", imagen: "" }
+      { sku: "FRU-01", marca: "Fruco", nombre: "Mayonesa 1000g", imagen: "./img/productos/fru-01.jpg" },
+      { sku: "FRU-02", marca: "Fruco", nombre: "Salsa de Tomate 1000g", imagen: "./img/productos/fru-02.jpg" },
+      { sku: "FRU-03", marca: "Fruco", nombre: "Salsa Tomate Doypack 12x80g", imagen: "./img/productos/fru-03.jpg" },
+      { sku: "FRU-04", marca: "Fruco", nombre: "Salsa Mostaza 12x80g", imagen: "./img/productos/fru-04.jpg" },
+      { sku: "FRU-05", marca: "Fruco", nombre: "Salsa BBQ Ahumada 12x80g", imagen: "./img/productos/fru-05.jpg" },
+      { sku: "FRU-06", marca: "Fruco", nombre: "Salsa Rosada 12x80g", imagen: "./img/productos/fru-06.jpg" },
+      { sku: "DHU-01", marca: "Del Huerto", nombre: "Salsa Tomate 1kg", imagen: "./img/productos/dhu-01.jpg" },
+      { sku: "DHU-02", marca: "Del Huerto", nombre: "Mayonesa 1000g", imagen: "./img/productos/dhu-02.jpg" },
+      { sku: "DHU-03", marca: "Del Huerto", nombre: "Salsa Tomate 380g", imagen: "./img/productos/dhu-03.jpg" },
+      { sku: "MAI-01", marca: "Maizena", nombre: "Fécula 90g / 450g / 720g", imagen: "./img/productos/mai-01.jpg" },
+      { sku: "MAI-02", marca: "Maizena", nombre: "Colada Display 18x28g", imagen: "./img/productos/mai-02.jpg" },
+      { sku: "MAI-03", marca: "Maizena", nombre: "Natilla / Buñuelos 300g", imagen: "./img/productos/mai-03.jpg" },
+      { sku: "REX-01", marca: "Rexona", nombre: "Clinical Clean 8.5g Sachet", imagen: "./img/productos/rex-01.jpg" },
+      { sku: "REX-02", marca: "Rexona", nombre: "Clinical V8 8.5g Sachet", imagen: "./img/productos/rex-02.jpg" },
+      { sku: "REX-03", marca: "Rexona", nombre: "Mini Rolón V8 30ml", imagen: "./img/productos/rex-03.jpg" },
+      { sku: "REX-04", marca: "Rexona", nombre: "Mini Rolón Bamboo 30ml", imagen: "./img/productos/rex-04.jpg" },
+      { sku: "REX-05", marca: "Rexona", nombre: "Clinical Crema 30g / 48g / 60g", imagen: "./img/productos/rex-05.jpg" },
+      { sku: "REX-06", marca: "Rexona", nombre: "Jabón Antibacterial 110g", imagen: "./img/productos/rex-06.jpg" },
+      { sku: "DOV-01", marca: "Dove", nombre: "Shampoo Bio-Protein 190ml / 370ml", imagen: "./img/productos/dov-01.jpg" },
+      { sku: "DOV-02", marca: "Dove", nombre: "Acondicionador 250ml / 370ml / 400ml", imagen: "./img/productos/dov-02.jpg" },
+      { sku: "DOV-03", marca: "Dove", nombre: "Sobres Capilares 15ml / 18ml / 22ml", imagen: "./img/productos/dov-03.jpg" },
+      { sku: "DOV-04", marca: "Dove", nombre: "Jabón Humectante 90g / 3x90g", imagen: "./img/productos/dov-04.jpg" },
+      { sku: "DOV-05", marca: "Dove", nombre: "Baby Dove Barra / Líquido", imagen: "./img/productos/dov-05.jpg" },
+      { sku: "AXE-01", marca: "Axe", nombre: "Antitranspirante / Body Spray", imagen: "./img/productos/axe-01.jpg" },
+      { sku: "SAV-01", marca: "Savital", nombre: "Rutina Romero / Multivitaminas", imagen: "./img/productos/sav-01.jpg" },
+      { sku: "SAV-02", marca: "Savital", nombre: "Doypack 100ml / 350ml", imagen: "./img/productos/sav-02.jpg" },
+      { sku: "SED-01", marca: "Sedal", nombre: "Amino-Silk / Luminous UV / Ceramidas", imagen: "./img/productos/sed-01.jpg" },
+      { sku: "SED-02", marca: "Sedal", nombre: "Sobres Display 12 und", imagen: "./img/productos/sed-02.jpg" },
+      { sku: "EGO-01", marca: "eGo", nombre: "Gel / Cera / Crema Moldeadora", imagen: "./img/productos/ego-01.jpg" },
+      { sku: "PON-01", marca: "Pond's", nombre: "Clarant B3 / Rejuvenes / Age Miracle", imagen: "./img/productos/pon-01.jpg" },
+      { sku: "PON-02", marca: "Pond's", nombre: "UV Miracle FPS 50 / Juice 10X", imagen: "./img/productos/pon-02.jpg" },
+      { sku: "VAS-01", marca: "Vasenol", nombre: "Crema Corporal 400ml / 1L", imagen: "./img/productos/vas-01.jpg" },
+      { sku: "FOR-01", marca: "Fortident", nombre: "Crema Dental 76g / Econopack x3", imagen: "./img/productos/for-01.jpg" },
+      { sku: "3D-01", marca: "3D", nombre: "Detergente Polvo / Líquido", imagen: "./img/productos/3d-01.jpg" },
+      { sku: "FAB-01", marca: "Fab", nombre: "Ultra Flash Polvo / Líquido / Barra", imagen: "./img/productos/fab-01.jpg" },
+      { sku: "ARO-01", marca: "Aromatel", nombre: "Suavizante 900ml / 1.8L / 2.5L / 4L", imagen: "./img/productos/aro-01.jpg" },
+      { sku: "LAV-01", marca: "Lavomatic", nombre: "Detergente Líquido 1.3L / 1.8L", imagen: "./img/productos/lav-01.jpg" },
+      { sku: "VEL-01", marca: "Vel Rosita", nombre: "Barra / Líquido Delicado", imagen: "./img/productos/vel-01.jpg" },
+      { sku: "COC-01", marca: "Coco Varela", nombre: "Barra / Líquido Prendas Delicadas", imagen: "./img/productos/coc-01.jpg" },
+      { sku: "BAR-01", marca: "Barrigón", nombre: "Jabón Barra 2x400g", imagen: "./img/productos/bar-01.jpg" },
+      { sku: "PUR-01", marca: "Puro", nombre: "Fuerza Azul 180g / 320g / 360g", imagen: "./img/productos/pur-01.jpg" }
     ];
 
     const pedido = new Map();
+    let marcaActiva = "Todas";
+    let filtroTexto = "";
     let skuAbierto = null;
     let skuEditando = null;
 
-    function resumenItem(item) {
-      const p = [];
-      if (item.cajas) p.push(`${item.cajas} cj`);
-      if (item.pacas) p.push(`${item.pacas} pc`);
-      if (item.unidades) p.push(`${item.unidades} und`);
-      return p.join(" · ");
+    const resumenItem = (it) => [it.cajas && `${it.cajas} cj`, it.pacas && `${it.pacas} pc`, it.unidades && `${it.unidades} und`].filter(Boolean).join(" · ");
+
+    function renderMarcas() {
+      const marcas = ["Todas", ...new Set(PRODUCTOS.map((p) => p.marca))];
+      const cont = document.getElementById("brands");
+      cont.innerHTML = "";
+      marcas.forEach((m) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = `brand-chip ${marcaActiva === m ? "active" : ""}`;
+        b.textContent = m;
+        b.onclick = () => { marcaActiva = m; skuAbierto = null; skuEditando = null; renderMarcas(); renderCatalogo(); };
+        cont.appendChild(b);
+      });
     }
 
     function renderCatalogo() {
       const grid = document.getElementById("catalog-grid");
       grid.innerHTML = "";
+      const lista = PRODUCTOS.filter((p) => {
+        const okMarca = marcaActiva === "Todas" || p.marca === marcaActiva;
+        const okTexto = !filtroTexto || `${p.marca} ${p.nombre} ${p.sku}`.toLowerCase().includes(filtroTexto);
+        return okMarca && okTexto;
+      });
 
-      PRODUCTOS.forEach((p) => {
+      lista.forEach((p) => {
         const actual = pedido.get(p.sku) || { cajas: 0, pacas: 0, unidades: 0 };
         const tiene = actual.cajas + actual.pacas + actual.unidades > 0;
         const abierto = skuAbierto === p.sku;
@@ -174,15 +220,13 @@
 
         const card = document.createElement("article");
         card.className = `card ${tiene ? "has-items" : ""} ${abierto ? "is-open" : ""} ${editando ? "is-editing" : ""}`;
-
         card.innerHTML = `
           <button type="button" class="card-hit">
-            ${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />` : ""}
+            <img src="${p.imagen}" alt="${p.nombre}" loading="lazy" onerror="this.outerHTML='<div class=\\'img-placeholder\\'>Subir ${p.sku.toLowerCase()}.jpg</div>'" />
             <span class="brand">${p.marca}</span>
             <span class="name">${p.nombre}</span>
             <span class="status">${tiene ? `En pedido: ${resumenItem(actual)}` : "Tocar producto"}</span>
           </button>
-
           <div class="card-actions">
             <button type="button" class="btn-open-qty">Agregar cantidad</button>
             <div class="qty-panel">
@@ -201,72 +245,49 @@
           </div>
         `;
 
-        card.querySelector(".card-hit").addEventListener("click", () => {
-          if (skuAbierto === p.sku) {
-            skuAbierto = null;
-            skuEditando = null;
-          } else {
-            skuAbierto = p.sku;
-            skuEditando = null;
-          }
+        card.querySelector(".card-hit").onclick = () => {
+          skuAbierto = skuAbierto === p.sku ? null : p.sku;
+          skuEditando = null;
           renderCatalogo();
-        });
-
-        card.querySelector(".btn-open-qty").addEventListener("click", () => {
-          skuEditando = p.sku;
-          renderCatalogo();
-        });
-
+        };
+        card.querySelector(".btn-open-qty").onclick = () => { skuEditando = p.sku; renderCatalogo(); };
         card.querySelectorAll(".stepper button").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const input = card.querySelector(`input[data-campo="${btn.dataset.campo}"]`);
-            const next = Math.max(0, (parseInt(input.value, 10) || 0) + (btn.dataset.op === "+" ? 1 : -1));
-            input.value = next;
-          });
+          btn.onclick = () => {
+            const inp = card.querySelector(`input[data-campo="${btn.dataset.campo}"]`);
+            inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + (btn.dataset.op === "+" ? 1 : -1));
+          };
         });
-
-        card.querySelector(".btn-save-qty").addEventListener("click", () => {
-          const getVal = (campo) => Math.max(0, parseInt(card.querySelector(`input[data-campo="${campo}"]`).value, 10) || 0);
-          const cajas = getVal("cajas");
-          const pacas = getVal("pacas");
-          const unidades = getVal("unidades");
+        card.querySelector(".btn-save-qty").onclick = () => {
+          const val = (c) => Math.max(0, parseInt(card.querySelector(`input[data-campo="${c}"]`).value, 10) || 0);
+          const cajas = val("cajas"), pacas = val("pacas"), unidades = val("unidades");
           const total = cajas + pacas + unidades;
-
           if (!pedido.has(p.sku) && total > 0 && pedido.size >= MAX_BATCH) {
-            alert(`Máximo ${MAX_BATCH} referencias por lote de WhatsApp.`);
+            alert(`Máximo ${MAX_BATCH} referencias por lote.`);
             return;
           }
-
-          if (total > 0) {
-            pedido.set(p.sku, { cajas, pacas, unidades, marca: p.marca, nombre: p.nombre });
-          } else {
-            pedido.delete(p.sku);
-          }
-
-          skuEditando = null;
-          skuAbierto = null;
-          actualizarBarra();
+          if (total > 0) pedido.set(p.sku, { cajas, pacas, unidades, marca: p.marca, nombre: p.nombre });
+          else pedido.delete(p.sku);
+          skuAbierto = null; skuEditando = null;
+          document.getElementById("order-summary").textContent = `${pedido.size} / ${MAX_BATCH} referencias`;
           renderCatalogo();
-        });
-
+        };
         grid.appendChild(card);
       });
     }
 
-    function actualizarBarra() {
-      document.getElementById("order-summary").textContent = `${pedido.size} / ${MAX_BATCH} referencias`;
-    }
-
-    document.getElementById("btn-whatsapp").addEventListener("click", () => {
-      if (!pedido.size) return alert("Agrega al menos un producto.");
-      const lineas = [...pedido.entries()].map(
-        ([sku, it]) => `• [${sku}] ${it.marca} ${it.nombre}: ${resumenItem(it)}`
-      );
-      const texto = encodeURIComponent(`Pedido UNIVENTAS DEL CAQUETA:\n${lineas.join("\n")}`);
-      const url = WHATSAPP_PHONE ? `https://wa.me/${WHATSAPP_PHONE}?text=${texto}` : `https://wa.me/?text=${texto}`;
-      window.open(url, "_blank", "noopener");
+    document.getElementById("search").addEventListener("input", (e) => {
+      filtroTexto = e.target.value.trim().toLowerCase();
+      renderCatalogo();
     });
 
+    document.getElementById("btn-whatsapp").onclick = () => {
+      if (!pedido.size) return alert("Agrega al menos un producto.");
+      const lineas = [...pedido.entries()].map(([sku, it]) => `• [${sku}] ${it.marca} ${it.nombre}: ${resumenItem(it)}`);
+      const texto = encodeURIComponent(`Pedido UNIVENTAS DEL CAQUETA:\n${lineas.join("\n")}`);
+      window.open(WHATSAPP_PHONE ? `https://wa.me/${WHATSAPP_PHONE}?text=${texto}` : `https://wa.me/?text=${texto}`, "_blank", "noopener");
+    };
+
+    renderMarcas();
     renderCatalogo();
   </script>
 </body>
