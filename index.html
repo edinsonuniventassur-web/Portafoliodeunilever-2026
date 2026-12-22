@@ -1,58 +1,273 @@
-<!-- Dentro de tu contenedor principal del catálogo -->
-<div id="catalog-grid" class="catalog-grid"></div>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UNIVENTAS DEL CAQUETA — Catálogo Unilever</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --text: #111827;
+      --muted: #6b7280;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --border: #d1d5db;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 12px 12px 84px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card.has-items {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .card-hit {
+      all: unset;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .card-hit img {
+      width: 100%;
+      height: 108px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 8px;
+    }
+    .brand { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .name { font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .status { font-size: 12px; font-weight: 600; color: var(--accent); }
 
-<!-- Modal / Bottom Sheet al tocar un producto -->
-<div id="product-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-  <div class="modal-backdrop" data-close="true"></div>
-  <div class="modal-sheet">
-    <div class="modal-header">
-      <div>
-        <span id="modal-brand" class="modal-brand"></span>
-        <h3 id="modal-title" class="modal-title"></h3>
-      </div>
-      <button type="button" id="modal-close" class="icon-btn" aria-label="Cerrar">✕</button>
-    </div>
+    .card-actions {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+    }
+    .card.is-open .card-actions { display: flex; }
 
-    <div class="modal-body">
-      <img id="modal-img" class="modal-img" alt="" />
-      <details class="desc-box">
-        <summary>Ver descripción del producto</summary>
-        <p id="modal-desc"></p>
-      </details>
+    .btn-open-qty,
+    .btn-save-qty {
+      width: 100%;
+      border: 0;
+      border-radius: 8px;
+      padding: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--accent);
+      color: #fff;
+    }
+    .qty-panel {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .card.is-editing .btn-open-qty { display: none; }
+    .card.is-editing .qty-panel { display: flex; }
 
-      <div class="qty-grid">
-        <div class="qty-row">
-          <span>Cajas</span>
-          <div class="stepper">
-            <button type="button" data-unit="cajas" data-delta="-1">−</button>
-            <input type="number" min="0" inputmode="numeric" id="qty-cajas" value="0" />
-            <button type="button" data-unit="cajas" data-delta="1">+</button>
+    .unit-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+    }
+    .stepper { display: flex; align-items: center; gap: 4px; }
+    .stepper button {
+      width: 28px; height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .stepper input {
+      width: 44px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px;
+      font-size: 14px;
+    }
+    .order-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      background: #111827;
+      color: #fff;
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 30;
+    }
+    .order-bar button {
+      border: 0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main id="catalog-grid" class="catalog-grid"></main>
+
+  <footer class="order-bar">
+    <span id="order-summary">0 / 100 referencias</span>
+    <button type="button" id="btn-whatsapp">Enviar por WhatsApp</button>
+  </footer>
+
+  <script>
+    const MAX_BATCH = 100;
+    const WHATSAPP_PHONE = ""; // Ej: "573001234567"
+
+    // Reemplaza este arreglo por tus 198 SKUs (sin precios fijos)
+    const PRODUCTOS = [
+      { sku: "REX-01", marca: "Rexona", nombre: "Clinical Clean 8.5g", imagen: "" },
+      { sku: "REX-02", marca: "Rexona", nombre: "V8 Mini Rolón 30ml", imagen: "" }
+    ];
+
+    const pedido = new Map();
+    let skuAbierto = null;
+    let skuEditando = null;
+
+    function resumenItem(item) {
+      const p = [];
+      if (item.cajas) p.push(`${item.cajas} cj`);
+      if (item.pacas) p.push(`${item.pacas} pc`);
+      if (item.unidades) p.push(`${item.unidades} und`);
+      return p.join(" · ");
+    }
+
+    function renderCatalogo() {
+      const grid = document.getElementById("catalog-grid");
+      grid.innerHTML = "";
+
+      PRODUCTOS.forEach((p) => {
+        const actual = pedido.get(p.sku) || { cajas: 0, pacas: 0, unidades: 0 };
+        const tiene = actual.cajas + actual.pacas + actual.unidades > 0;
+        const abierto = skuAbierto === p.sku;
+        const editando = skuEditando === p.sku;
+
+        const card = document.createElement("article");
+        card.className = `card ${tiene ? "has-items" : ""} ${abierto ? "is-open" : ""} ${editando ? "is-editing" : ""}`;
+
+        card.innerHTML = `
+          <button type="button" class="card-hit">
+            ${p.imagen ? `<img src="${p.imagen}" alt="${p.nombre}" loading="lazy" />` : ""}
+            <span class="brand">${p.marca}</span>
+            <span class="name">${p.nombre}</span>
+            <span class="status">${tiene ? `En pedido: ${resumenItem(actual)}` : "Tocar producto"}</span>
+          </button>
+
+          <div class="card-actions">
+            <button type="button" class="btn-open-qty">Agregar cantidad</button>
+            <div class="qty-panel">
+              ${["cajas", "pacas", "unidades"].map((campo) => `
+                <div class="unit-row">
+                  <span>${campo[0].toUpperCase() + campo.slice(1)}</span>
+                  <div class="stepper">
+                    <button type="button" data-op="-" data-campo="${campo}">−</button>
+                    <input type="number" min="0" inputmode="numeric" value="${actual[campo]}" data-campo="${campo}" />
+                    <button type="button" data-op="+" data-campo="${campo}">+</button>
+                  </div>
+                </div>
+              `).join("")}
+              <button type="button" class="btn-save-qty">Guardar en pedido</button>
+            </div>
           </div>
-        </div>
-        <div class="qty-row">
-          <span>Pacas</span>
-          <div class="stepper">
-            <button type="button" data-unit="pacas" data-delta="-1">−</button>
-            <input type="number" min="0" inputmode="numeric" id="qty-pacas" value="0" />
-            <button type="button" data-unit="pacas" data-delta="1">+</button>
-          </div>
-        </div>
-        <div class="qty-row">
-          <span>Unidades</span>
-          <div class="stepper">
-            <button type="button" data-unit="unidades" data-delta="-1">−</button>
-            <input type="number" min="0" inputmode="numeric" id="qty-unidades" value="0" />
-            <button type="button" data-unit="unidades" data-delta="1">+</button>
-          </div>
-        </div>
-      </div>
+        `;
 
-      <p id="modal-summary" class="modal-summary">Sin cantidades seleccionadas</p>
-    </div>
+        card.querySelector(".card-hit").addEventListener("click", () => {
+          if (skuAbierto === p.sku) {
+            skuAbierto = null;
+            skuEditando = null;
+          } else {
+            skuAbierto = p.sku;
+            skuEditando = null;
+          }
+          renderCatalogo();
+        });
 
-    <div class="modal-footer">
-      <button type="button" id="modal-clear" class="btn-secondary">Limpiar</button>
-      <button type="button" id="modal-save" class="btn-primary">Agregar al pedido</button>
-    </div>
-  </div>
-</div>
+        card.querySelector(".btn-open-qty").addEventListener("click", () => {
+          skuEditando = p.sku;
+          renderCatalogo();
+        });
+
+        card.querySelectorAll(".stepper button").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const input = card.querySelector(`input[data-campo="${btn.dataset.campo}"]`);
+            const next = Math.max(0, (parseInt(input.value, 10) || 0) + (btn.dataset.op === "+" ? 1 : -1));
+            input.value = next;
+          });
+        });
+
+        card.querySelector(".btn-save-qty").addEventListener("click", () => {
+          const getVal = (campo) => Math.max(0, parseInt(card.querySelector(`input[data-campo="${campo}"]`).value, 10) || 0);
+          const cajas = getVal("cajas");
+          const pacas = getVal("pacas");
+          const unidades = getVal("unidades");
+          const total = cajas + pacas + unidades;
+
+          if (!pedido.has(p.sku) && total > 0 && pedido.size >= MAX_BATCH) {
+            alert(`Máximo ${MAX_BATCH} referencias por lote de WhatsApp.`);
+            return;
+          }
+
+          if (total > 0) {
+            pedido.set(p.sku, { cajas, pacas, unidades, marca: p.marca, nombre: p.nombre });
+          } else {
+            pedido.delete(p.sku);
+          }
+
+          skuEditando = null;
+          skuAbierto = null;
+          actualizarBarra();
+          renderCatalogo();
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function actualizarBarra() {
+      document.getElementById("order-summary").textContent = `${pedido.size} / ${MAX_BATCH} referencias`;
+    }
+
+    document.getElementById("btn-whatsapp").addEventListener("click", () => {
+      if (!pedido.size) return alert("Agrega al menos un producto.");
+      const lineas = [...pedido.entries()].map(
+        ([sku, it]) => `• [${sku}] ${it.marca} ${it.nombre}: ${resumenItem(it)}`
+      );
+      const texto = encodeURIComponent(`Pedido UNIVENTAS DEL CAQUETA:\n${lineas.join("\n")}`);
+      const url = WHATSAPP_PHONE ? `https://wa.me/${WHATSAPP_PHONE}?text=${texto}` : `https://wa.me/?text=${texto}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    renderCatalogo();
+  </script>
+</body>
+</html>
