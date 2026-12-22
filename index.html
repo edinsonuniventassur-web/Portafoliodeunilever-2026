@@ -3,336 +3,744 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UNIVENTAS DEL CAQUETA — Catálogo Unilever Dic 2026</title>
+  <title>Portafolio de ventas Unilever · Univentas del Caquetá Zona Sur</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0f766e;
-      --accent-soft: #f0fdfa;
-      --border: #cbd5e1;
+      --azul: #0033a0;
+      --azul-oscuro: #001f66;
+      --azul-claro: #eef4ff;
+      --borde: #dce5f2;
+      --texto: #142033;
+      --suave: #56657a;
+      --verde: #15803d;
+      --amarillo: #eab308;
+      --amarillo-oscuro: #854d0e;
+      --fondo: #f5f7fb;
+      --blanco: #ffffff;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; padding: 12px 12px 92px; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-    header.top { background: #0f172a; color: #fff; padding: 12px 14px; border-radius: 12px; margin-bottom: 10px; }
-    header.top h1 { margin: 0; font-size: 16px; }
-    header.top p { margin: 3px 0 0; font-size: 12px; color: #cbd5e1; }
-    .controls { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
-    .controls input { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px; background: #fff; }
-    .brands { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
-    .brand-chip { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; }
-    .brand-chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .error-box { display: none; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; padding: 10px 12px; border-radius: 10px; font-size: 12px; margin-bottom: 12px; }
-    .sheet-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 14px; }
-    .sheet-header { padding: 10px 12px; background: #0f172a; color: #fff; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
-    .sheet-media { min-height: 160px; background: #f8fafc; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; gap: 6px; }
-    .sheet-media img { display: block; max-width: 100%; max-height: 280px; object-fit: contain; border-radius: 8px; }
-    .sheet-note { font-size: 11px; color: var(--muted); text-align: center; }
-    .ref-pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 10px 12px; border-top: 1px solid #e2e8f0; }
-    .ref-pill { border: 1px solid var(--border); background: #fff; color: var(--text); border-radius: 8px; padding: 8px 10px; font-size: 12px; font-weight: 600; text-align: left; cursor: pointer; }
-    .ref-pill.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
-    .ref-pill.has-qty { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .qty-drawer { display: none; margin: 0 12px 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent-soft); }
-    .qty-drawer.open { display: block; }
-    .qty-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; }
-    .unit-row { display: flex; justify-content: space-between; align-items: center; margin: 6px 0; font-size: 13px; }
-    .stepper { display: flex; align-items: center; gap: 6px; }
-    .stepper button { width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 6px; background: #fff; font-weight: 700; cursor: pointer; }
-    .stepper input { width: 52px; text-align: center; border: 1px solid var(--border); border-radius: 6px; padding: 5px; font-size: 14px; }
-    .drawer-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .btn-save { flex: 1; border: 0; border-radius: 8px; padding: 9px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
-    .btn-cancel { border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; background: #fff; font-weight: 600; cursor: pointer; }
-    .order-bar { position: fixed; left: 0; right: 0; bottom: 0; background: #0f172a; color: #fff; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; z-index: 40; }
-    .bar-actions { display: flex; gap: 8px; }
-    .btn-view { border: 1px solid #94a3b8; border-radius: 8px; padding: 9px 11px; background: #1e293b; color: #fff; font-weight: 700; cursor: pointer; }
-    .btn-wa { border: 0; border-radius: 8px; padding: 9px 12px; background: #16a34a; color: #fff; font-weight: 700; cursor: pointer; }
-    .modal { position: fixed; inset: 0; background: rgba(15,23,42,.55); display: none; align-items: flex-end; z-index: 60; }
-    .modal.open { display: flex; }
-    .modal-box { background: #fff; width: 100%; max-height: 82vh; overflow: auto; border-radius: 16px 16px 0 0; padding: 14px; }
-    .modal-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 1px solid #e2e8f0; font-size: 13px; }
-    .btn-del { border: 0; background: #fee2e2; color: #991b1b; border-radius: 6px; padding: 5px 8px; font-weight: 700; cursor: pointer; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--fondo); color: var(--texto); padding-bottom: 98px; }
+
+    .encabezado {
+      background: linear-gradient(135deg, var(--azul-oscuro), var(--azul));
+      color: var(--blanco);
+      padding: 22px 16px 24px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+    }
+    .logo-u {
+      width: 54px; height: 54px; background: var(--blanco); color: var(--azul);
+      border-radius: 14px; display: grid; place-items: center;
+      margin: 0 auto 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .encabezado h1 { text-align: center; font-size: 20px; letter-spacing: 0.4px; }
+    .encabezado p.sub { text-align: center; font-size: 13px; opacity: 0.92; margin-top: 6px; line-height: 1.4; }
+
+    .ficha-asesor {
+      margin-top: 14px;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 13px;
+    }
+    .ficha-fila { display: flex; justify-content: space-between; padding: 4px 0; gap: 10px; }
+    .ficha-fila span:first-child { opacity: 0.8; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .ficha-fila span:last-child { font-weight: 700; text-align: right; }
+
+    .controles { padding: 14px 14px 6px; position: sticky; top: 0; background: var(--fondo); z-index: 20; border-bottom: 1px solid #e6ecf5; }
+    .buscador {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--borde); background: var(--blanco); font-size: 14px; color: var(--texto);
+      outline: none;
+    }
+    .buscador:focus { border-color: var(--azul); }
+
+    .marcas {
+      display: flex; gap: 8px; overflow-x: auto; padding: 10px 0 6px; scrollbar-width: none;
+    }
+    .marcas::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1px solid transparent; background: var(--blanco); color: var(--texto);
+      padding: 7px 13px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      white-space: nowrap; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.15s ease;
+    }
+    .chip:active { transform: scale(0.97); }
+    .chip.activa {
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+      outline: 2px solid var(--azul-oscuro);
+    }
+
+    .contador-info { font-size: 12px; color: var(--suave); padding: 4px 2px 6px; display: flex; justify-content: space-between; }
+
+    .lista { padding: 10px 14px; display: grid; gap: 16px; }
+    .tarjeta-pagina {
+      background: var(--blanco); border: 1px solid var(--borde); border-radius: 16px;
+      padding: 13px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .pagina-cabecera { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .marca-badge {
+      background: var(--azul-claro); color: var(--azul); font-size: 11px; font-weight: 800;
+      padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
+    }
+    .pag-badge { font-size: 11px; color: var(--suave); font-weight: 700; }
+
+    .foto-pagina-completa {
+      width: 100%; border-radius: 12px; border: 1px solid var(--borde);
+      background: #ffffff; overflow: hidden; display: grid; place-items: center;
+      cursor: pointer; min-height: 160px;
+    }
+    .foto-pagina-completa img {
+      width: 100%; height: auto; max-height: none; object-fit: contain; display: block;
+    }
+    .foto-estado {
+      font-size: 12px; font-weight: 700; color: var(--suave); text-align: center; padding: 24px 12px; line-height: 1.4;
+    }
+
+    .subtitulo-refs {
+      font-size: 11px; font-weight: 800; color: var(--suave); text-transform: uppercase;
+      letter-spacing: 0.4px; padding-top: 2px;
+    }
+
+    .refs-lista { display: flex; flex-direction: column; gap: 8px; }
+    .ref-fila {
+      border: 1px solid #e6edf7; background: #fafcff; border-radius: 12px;
+      padding: 10px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .ref-nombre { font-size: 13.5px; font-weight: 700; color: var(--texto); line-height: 1.3; }
+    .ref-det { font-size: 12px; color: var(--suave); line-height: 1.3; }
+
+    .ref-controles { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    select.embalaje {
+      flex: 1; min-width: 92px; padding: 8px 9px; border-radius: 9px; border: 1px solid var(--borde);
+      background: var(--blanco); font-size: 12.5px; font-weight: 600; color: var(--texto);
+    }
+    .cant-box { display: flex; align-items: center; border: 1px solid var(--borde); border-radius: 9px; overflow: hidden; background: var(--blanco); }
+    .cant-box button {
+      width: 30px; height: 34px; border: none; background: #eef2f8; font-size: 15px; font-weight: 700; cursor: pointer;
+    }
+    .cant-box input {
+      width: 38px; height: 34px; border: none; text-align: center; font-weight: 700; font-size: 13.5px;
+    }
+    .btn-agregar {
+      background: var(--azul); color: var(--blanco); border: none; border-radius: 9px;
+      padding: 0 14px; height: 34px; font-weight: 700; font-size: 12.5px; cursor: pointer; white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .btn-agregar.seleccionado { background: var(--amarillo); color: var(--amarillo-oscuro); }
+    .btn-agregar.agregado { background: var(--verde); color: var(--blanco); }
+
+    .barra-pedido {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--azul-oscuro); color: var(--blanco);
+      padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+      z-index: 30; box-shadow: 0 -4px 16px rgba(0,0,0,0.18);
+    }
+    .barra-pedido .resumen-cant { font-size: 14px; font-weight: 800; }
+    .barra-pedido .resumen-sub { font-size: 11px; opacity: 0.85; }
+    .btn-revisar {
+      background: #25d366; color: #082112; border: none; border-radius: 11px;
+      padding: 10px 14px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+
+    .modal-fondo {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 50; align-items: flex-end; justify-content: center;
+    }
+    .modal-fondo.abierto { display: flex; }
+    .modal-fondo.centrado { align-items: center; padding: 16px; z-index: 70; }
+    .modal {
+      background: var(--blanco); width: 100%; max-width: 640px; max-height: 88vh;
+      border-top-left-radius: 20px; border-top-right-radius: 20px;
+      padding: 18px 16px 24px; overflow-y: auto; display: flex; flex-direction: column; gap: 12px;
+    }
+    .modal-fondo.centrado .modal {
+      border-radius: 20px; max-width: 420px; padding: 20px 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+    .modal h2 { font-size: 17px; }
+    .campo-cliente {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; font-size: 14px;
+    }
+    .aviso-lote {
+      background: #fffbeb; border: 1px solid #fcd34d; color: #78350f;
+      padding: 10px 12px; border-radius: 10px; font-size: 12px; line-height: 1.4;
+    }
+    .item-pedido {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 0; border-bottom: 1px solid #eef2f7; font-size: 13px;
+    }
+    .btn-quitar {
+      background: #fee2e2; color: #991b1b; border: none; border-radius: 8px;
+      padding: 5px 9px; font-weight: 700; cursor: pointer; font-size: 12px;
+    }
+    .btn-wa {
+      background: #16a34a; color: var(--blanco); border: none; border-radius: 10px;
+      padding: 11px 14px; font-weight: 800; font-size: 13px; cursor: pointer; width: 100%;
+    }
+    .btn-cerrar {
+      background: #e5e7eb; color: #111827; border: none; border-radius: 10px;
+      padding: 10px; font-weight: 700; cursor: pointer; width: 100%;
+    }
+    .btn-quedar {
+      background: var(--azul); color: var(--blanco); border: none; border-radius: 10px;
+      padding: 12px 14px; font-weight: 800; font-size: 13.5px; cursor: pointer; width: 100%;
+    }
+    .btn-salir-confirmado {
+      background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; border-radius: 10px;
+      padding: 11px 14px; font-weight: 700; font-size: 13px; cursor: pointer; width: 100%;
+    }
+    .zoom-img {
+      width: 100%; max-height: 65vh; object-fit: contain; border-radius: 12px; background: #f1f5f9;
+    }
   </style>
 </head>
 <body>
-  <header class="top">
-    <h1>UNIVENTAS DEL CAQUETA</h1>
-    <p>Portafolio Unilever Dic 2026 · Toca una referencia para pedir (sin precios fijos)</p>
+
+  <header class="encabezado">
+    <div class="logo-u" title="Unilever">
+      <svg viewBox="0 0 64 64" width="38" height="38" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="U Unilever">
+        <path d="M16 10h7v21c0 9 4 14 9 14s9-5 9-14V10h7v22c0 13-7 21-16 21S16 45 16 32V10z" fill="#0033a0"/>
+        <circle cx="26" cy="18" r="2.2" fill="#0033a0"/>
+        <circle cx="38" cy="19" r="2" fill="#0033a0"/>
+        <circle cx="32" cy="28" r="2.4" fill="#0033a0"/>
+        <circle cx="25" cy="35" r="1.9" fill="#0033a0"/>
+        <circle cx="39" cy="36" r="2.1" fill="#0033a0"/>
+      </svg>
+    </div>
+    <h1>Portafolio de ventas Unilever</h1>
+    <p class="sub">Mira la página completa, elige cada producto con su formato y cantidad, y envía tu pedido</p>
+    <div class="ficha-asesor">
+      <div class="ficha-fila"><span>Empresa</span><span>UNIVENTAS DEL CAQUETÁ</span></div>
+      <div class="ficha-fila"><span>Asesor Comercial</span><span>EDINSON ANDRÉS POLO</span></div>
+      <div class="ficha-fila"><span>Cobertura</span><span>ZONA SUR</span></div>
+    </div>
   </header>
 
-  <div id="error-box" class="error-box"></div>
-
-  <section class="controls">
-    <input id="search" type="search" placeholder="Buscar marca, línea o presentación..." />
-    <div id="brands" class="brands"></div>
+  <section class="controles">
+    <input id="buscador" class="buscador" type="search" placeholder="Buscar producto, gramaje o marca (ej. Fruco, Fab, Savital, Rexona, 3D)..." />
+    <div id="marcas" class="marcas"></div>
+    <div class="contador-info">
+      <span id="total-referencias">Cargando páginas...</span>
+      <span>Máx. 100 ítems por envío</span>
+    </div>
   </section>
 
-  <main id="sheets-container"></main>
+  <main id="lista-paginas" class="lista"></main>
 
-  <footer class="order-bar">
-    <span id="order-count">0 / 100 referencias</span>
-    <div class="bar-actions">
-      <button type="button" class="btn-view" id="btn-view-order">Ver pedido</button>
-      <button type="button" class="btn-wa" id="btn-wa">WhatsApp</button>
+  <div class="barra-pedido">
+    <div>
+      <div id="barra-resumen" class="resumen-cant">0 ítems · 0 cant.</div>
+      <div class="resumen-sub">Se divide automáticamente cada 100 ítems</div>
     </div>
-  </footer>
+    <button id="btn-abrir-pedido" class="btn-revisar">Revisar Pedido →</button>
+  </div>
 
-  <div class="modal" id="order-modal" role="dialog" aria-modal="true">
-    <div class="modal-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-        <strong>Resumen del pedido</strong>
-        <button type="button" class="btn-cancel" id="btn-close-modal">Cerrar</button>
+  <!-- Modal Pedido -->
+  <div id="modal-fondo" class="modal-fondo">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>Resumen del Pedido</h2>
+        <button id="btn-limpiar" class="btn-quitar">Vaciar todo</button>
       </div>
-      <div id="order-list"></div>
-      <div class="drawer-actions">
-        <button type="button" class="btn-cancel" id="btn-clear-order">Vaciar</button>
-        <button type="button" class="btn-wa" style="flex:1" id="btn-wa-modal">Enviar por WhatsApp</button>
+      <input id="nombre-cliente" class="campo-cliente" type="text" placeholder="Nombre de la tienda o cliente (opcional)" />
+      <div id="aviso-lote" class="aviso-lote" style="display:none;"></div>
+      <div id="items-pedido"></div>
+      <div id="acciones-envio" style="display:flex;flex-direction:column;gap:8px;"></div>
+      <button id="btn-cerrar-modal" class="btn-cerrar">Seguir agregando productos</button>
+    </div>
+  </div>
+
+  <!-- Modal Confirmación al Dar Atrás -->
+  <div id="modal-salida" class="modal-fondo centrado">
+    <div class="modal">
+      <h2>¿Estás seguro de salir de tu pedido?</h2>
+      <p id="detalle-salida" class="ref-det">Tu avance queda guardado en este dispositivo mientras completas tu pedido.</p>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">
+        <button id="btn-quedar-pedido" type="button" class="btn-quedar">Quedarme cargando el pedido</button>
+        <button id="btn-confirmar-salida" type="button" class="btn-salir-confirmado">Salir de todas formas</button>
       </div>
     </div>
   </div>
 
+  <!-- Modal Ampliar Imagen -->
+  <div id="modal-imagen" class="modal-fondo">
+    <div class="modal">
+      <h2 id="titulo-zoom">Página del catálogo</h2>
+      <p id="subtitulo-zoom" class="ref-det"></p>
+      <img id="img-zoom" class="zoom-img" alt="Vista ampliada de la página" />
+      <button id="btn-cerrar-zoom" class="btn-cerrar">Cerrar vista</button>
+    </div>
+  </div>
+
   <script>
-    (function () {
-      const MAX_BATCH = 100;
-      const WHATSAPP_PHONE = "";
-      const FALLBACK_IMG = "./unilever.png";
+    const WHATSAPP_NUMERO = "573228103836";
+    const LIMITE_POR_ENVIO = 100;
+    const CLAVE_GUARDADO = "univentas_pedido_unilever_2026";
+    const CANDIDATOS_PDF = [
+      encodeURI("./CATALOGO UNILEVER DIC 2026_2.pdf"),
+      encodeURI("./CATALOGO UNILEVER DIC 2026.pdf"),
+      "./catalogo.pdf",
+      "./CATALOGO.pdf"
+    ];
+    const EMBALAJES_GENERALES = ["Unid.", "Caja", "Display", "Paca"];
 
-      const showError = (msg) => {
-        const box = document.getElementById("error-box");
-        box.textContent = "Aviso técnico: " + msg;
-        box.style.display = "block";
-      };
+    const COLORES_MARCA = {
+      "Todas": { bg: "#0033a0", fg: "#ffffff" },
+      "Fruco": { bg: "#dc2626", fg: "#ffffff" },
+      "Maizena": { bg: "#eab308", fg: "#1f2937" },
+      "Rexona": { bg: "#0284c7", fg: "#ffffff" },
+      "Dove": { bg: "#e0f2fe", fg: "#0c4a6e" },
+      "Axe": { bg: "#111827", fg: "#ffffff" },
+      "Savital": { bg: "#16a34a", fg: "#ffffff" },
+      "Sedal": { bg: "#db2777", fg: "#ffffff" },
+      "Fab": { bg: "#2563eb", fg: "#ffffff" },
+      "3D": { bg: "#4f46e5", fg: "#ffffff" }
+    };
 
-      let LAMINAS = [
-        { id: "fruco", marca: "Fruco", titulo: "Fruco · Tomate, Mayonesa y Salsas", imagen: "./images%20(76).jpeg", referencias: [
-          { sku: "FRU-T1000", label: "Tomate 1000g" },
-          { sku: "FRU-T400", label: "Tomate 400g" },
-          { sku: "FRU-T190", label: "Tomate 190g" },
-          { sku: "FRU-M1000", label: "Mayonesa 1000g" },
-          { sku: "FRU-M380", label: "Mayonesa 380g" },
-          { sku: "FRU-M190", label: "Mayonesa 190g" }
-        ]},
-        { id: "del-huerto", marca: "Del Huerto", titulo: "Del Huerto · Línea Económica", imagen: FALLBACK_IMG, referencias: [
-          { sku: "DHU-T1000", label: "Tomate 1kg" },
-          { sku: "DHU-M1000", label: "Mayonesa 1000g" },
-          { sku: "DHU-T380", label: "Tomate 380g" },
-          { sku: "DHU-M380", label: "Mayonesa 380g" }
-        ]},
-        { id: "maizena", marca: "Maizena", titulo: "Maizena · Féculas, Coladas y Natillas", imagen: FALLBACK_IMG, referencias: [
-          { sku: "MAI-90", label: "Fécula 90g" },
-          { sku: "MAI-450", label: "Fécula 450g" },
-          { sku: "MAI-720", label: "Fécula 720g" },
-          { sku: "MAI-COL", label: "Colada 18x28g" },
-          { sku: "MAI-NAT", label: "Natillas 300g" }
-        ]},
-        { id: "rexona", marca: "Rexona", titulo: "Rexona · Aerosoles, Clinical, Rolón y Jabón", imagen: FALLBACK_IMG, referencias: [
-          { sku: "REX-AERO", label: "Aerosol 72h" },
-          { sku: "REX-CLIN", label: "Clinical 48g/60g" },
-          { sku: "REX-SAC", label: "Clinical Sachet 8.5g" },
-          { sku: "REX-ROL", label: "Rolón 30ml/50ml" },
-          { sku: "REX-JAB", label: "Jabón 3x110g" }
-        ]},
-        { id: "dove", marca: "Dove", titulo: "Dove · Antitranspirantes, Capilar y Jabones", imagen: FALLBACK_IMG, referencias: [
-          { sku: "DOV-ANT", label: "Antitranspirante 72h" },
-          { sku: "DOV-SH370", label: "Shampoo 370ml" },
-          { sku: "DOV-AC370", label: "Acondicionador 370ml" },
-          { sku: "DOV-SOB", label: "Sobres 15ml/18ml/22ml" },
-          { sku: "DOV-JAB", label: "Jabón 3x90g" }
-        ]},
-        { id: "axe", marca: "Axe", titulo: "Axe · Antitranspirantes y Fine Fragrance", imagen: FALLBACK_IMG, referencias: [
-          { sku: "AXE-72H", label: "Antitranspirante 72h" },
-          { sku: "AXE-FFC", label: "Fine Fragrance 150ml" }
-        ]},
-        { id: "savital", marca: "Savital", titulo: "Savital · Rutinas, Doypacks y Sobres", imagen: FALLBACK_IMG, referencias: [
-          { sku: "SAV-ROM", label: "Elixir Romero" },
-          { sku: "SAV-MUL", label: "Multivitaminas" },
-          { sku: "SAV-DOY", label: "Doypack 350ml" },
-          { sku: "SAV-SOB", label: "Sobres 20x25ml" }
-        ]},
-        { id: "sedal", marca: "Sedal", titulo: "Sedal · Amino-Silk, Ceramidas y Luminous UV", imagen: FALLBACK_IMG, referencias: [
-          { sku: "SED-SH", label: "Shampoo 12 und/caja" },
-          { sku: "SED-AC", label: "Acondicionador" },
-          { sku: "SED-CRM", label: "Crema para Peinar" },
-          { sku: "SED-SOB", label: "Sobres Display 12 und" }
-        ]},
-        { id: "ego", marca: "eGo", titulo: "eGo · Geles, Ceras y Cremas", imagen: FALLBACK_IMG, referencias: [
-          { sku: "EGO-GEL", label: "Gel 110/240/500ml" },
-          { sku: "EGO-CER", label: "Cera 60/160ml" },
-          { sku: "EGO-CRM", label: "Crema Moldeadora" }
-        ]},
-        { id: "ponds", marca: "Pond's", titulo: "Pond's · Clarant B3, Age Miracle y UV", imagen: FALLBACK_IMG, referencias: [
-          { sku: "PON-B3", label: "Clarant B3" },
-          { sku: "PON-AGE", label: "Age Miracle" },
-          { sku: "PON-UV", label: "UV Miracle FPS 50" }
-        ]},
-        { id: "hogar", marca: "Hogar Unilever", titulo: "3D, Fab, Aromatel, Lavomatic, Vel Rosita, Coco Varela y Puro", imagen: FALLBACK_IMG, referencias: [
-          { sku: "3D-POL", label: "3D Polvo / Líquido" },
-          { sku: "FAB-UF", label: "Fab Ultra Flash" },
-          { sku: "ARO-SUAV", label: "Aromatel Suavizante" },
-          { sku: "LAV-LIQ", label: "Lavomatic 1.3L / 1.8L" },
-          { sku: "VEL-BAR", label: "Vel Rosita Barra/Líq" },
-          { sku: "COC-BAR", label: "Coco Varela Barra/Líq" },
-          { sku: "PUR-BAR", label: "Puro / Barrigón" }
-        ]}
-      ];
-
-      const pedido = new Map();
-      let activa = { laminaId: null, sku: null };
-      let marcaActiva = "Todas";
-      let textoFiltro = "";
-
-      const resumen = (q) => [q.cajas && `${q.cajas} cj`, q.pacas && `${q.pacas} pc`, q.unidades && `${q.unidades} und`].filter(Boolean).join(" · ");
-      const actualizarContador = () => { document.getElementById("order-count").textContent = `${pedido.size} / ${MAX_BATCH} referencias`; };
-
-      function enviarWhatsApp() {
-        if (!pedido.size) return alert("Selecciona al menos una referencia.");
-        const lines = [...pedido.entries()].map(([sku, q]) => `• [${sku}] ${q.label}: ${resumen(q)}`);
-        const text = encodeURIComponent(`Pedido UNIVENTAS DEL CAQUETA:\n${lines.join("\n")}`);
-        window.open(WHATSAPP_PHONE ? `https://wa.me/${WHATSAPP_PHONE}?text=${text}` : `https://wa.me/?text=${text}`, "_blank", "noopener");
+    const PAGINAS_CATALOGO = [
+      { pag: 1, marca: "Portafolio", tituloPagina: "Portada Portafolio Unilever · Univentas del Caquetá", productos: [] },
+      {
+        pag: 2, marca: "Fruco", tituloPagina: "Salsa de Tomate y Mayonesa Fruco",
+        productos: [
+          { id: "p2-1", nombre: "Salsa de Tomate Fruco 1000g", detalle: "Pague 800g Lleve 1000g", embalajes: EMBALAJES_GENERALES },
+          { id: "p2-2", nombre: "Salsa de Tomate Fruco 400g", detalle: "Presentación 400g", embalajes: EMBALAJES_GENERALES },
+          { id: "p2-3", nombre: "Salsa de Tomate Fruco 190g", detalle: "Presentación 190g", embalajes: EMBALAJES_GENERALES },
+          { id: "p2-4", nombre: "Salsa de Mayonesa Fruco 1000g", detalle: "Pague 800g Lleve 1000g", embalajes: EMBALAJES_GENERALES },
+          { id: "p2-5", nombre: "Salsa de Mayonesa Fruco 380g", detalle: "Presentación 380g", embalajes: EMBALAJES_GENERALES },
+          { id: "p2-6", nombre: "Salsa de Mayonesa Fruco 190g", detalle: "Presentación 190g", embalajes: EMBALAJES_GENERALES }
+        ]
+      },
+      {
+        pag: 3, marca: "Fruco", tituloPagina: "Salsas Fruco 120g y BBQ",
+        productos: [
+          { id: "p3-1", nombre: "Salsa de Tomate Fruco 120g", detalle: "Doypack 120g", embalajes: EMBALAJES_GENERALES },
+          { id: "p3-2", nombre: "Salsa de Mayonesa Fruco 120g", detalle: "Doypack 120g", embalajes: EMBALAJES_GENERALES },
+          { id: "p3-3", nombre: "Salsa BBQ Ahumada Fruco 120g", detalle: "Doypack 120g", embalajes: EMBALAJES_GENERALES },
+          { id: "p3-4", nombre: "Salsa BBQ Picante Fruco 120g", detalle: "Doypack 120g", embalajes: EMBALAJES_GENERALES }
+        ]
+      },
+      {
+        pag: 4, marca: "Fruco", tituloPagina: "Fruco Cajas Sachets 12x80g (960g)",
+        productos: [
+          { id: "p4-1", nombre: "Salsa de Tomate Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p4-2", nombre: "Salsa con Mostaza Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p4-3", nombre: "Salsa BBQ Ahumada Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unid.", "Paca"] },
+          { id: "p4-4", nombre: "Salsa Rosada Fruco Sachets 12x80g", detalle: "Caja 960g", embalajes: ["Caja", "Display", "Unid.", "Paca"] }
+        ]
+      },
+      {
+        pag: 5, marca: "Fruco", tituloPagina: "Fruco Línea Vidrio y Plástico Innovador",
+        productos: [
+          { id: "p5-1", nombre: "Mayonesa Suprema Fruco 440g", detalle: "Presentación 440g", embalajes: EMBALAJES_GENERALES },
+          { id: "p5-2", nombre: "Salsa de Tomate Fruco 400g", detalle: "Presentación 400g", embalajes: EMBALAJES_GENERALES },
+          { id: "p5-3", nombre: "Mayoajo Fruco 340g", detalle: "Presentación 340g", embalajes: EMBALAJES_GENERALES },
+          { id: "p5-4", nombre: "Mayo Parrilla Fruco 330g", detalle: "Presentación 330g", embalajes: EMBALAJES_GENERALES },
+          { id: "p5-5", nombre: "Mayonesa Fruco 330g", detalle: "Presentación 330g", embalajes: EMBALAJES_GENERALES },
+          { id: "p5-6", nombre: "Salsa con Mostaza Fruco 330g", detalle: "Presentación 330g", embalajes: EMBALAJES_GENERALES }
+        ]
+      },
+      {
+        pag: 6, marca: "Fruco", tituloPagina: "Fruco Especialidades y Lyte",
+        productos: [
+          { id: "p6-1", nombre: "Mayonesa Suprema Artesanal Fruco 140g", detalle: "Presentación 140g", embalajes: EMBALAJES_GENERALES },
+          { id: "p6-2", nombre: "Mayonesa Lyte Fruco 380g", detalle: "Presentación 380g", embalajes: EMBALAJES_GENERALES },
+          { id: "p6-3", nombre: "Pasta de Tomate Lyte Fruco 180g", detalle: "Presentación 180g", embalajes: EMBALAJES_GENERALES },
+          { id: "p6-4", nombre: "Salsa BBQ Artesanal Fruco 180g", detalle: "Presentación 180g", embalajes: EMBALAJES_GENERALES },
+          { id: "p6-5", nombre: "Salsa con Mostaza Fruco 200g", detalle: "Presentación 200g", embalajes: EMBALAJES_GENERALES },
+          { id: "p6-6", nombre: "Mayoajo Fruco 190g", detalle: "Presentación 190g", embalajes: EMBALAJES_GENERALES },
+          { id: "p6-7", nombre: "Salsa Rosada Fruco 180g", detalle: "Presentación 180g", embalajes: EMBALAJES_GENERALES },
+          { id: "p6-8", nombre: "Mayo Parrilla Fruco 200g", detalle: "Presentación 200g", embalajes: EMBALAJES_GENERALES }
+        ]
+      },
+      {
+        pag: 7, marca: "Fruco", tituloPagina: "Del Huerto Línea Económica",
+        productos: [
+          { id: "p7-1", nombre: "Del Huerto Mayonesa Pack del Ahorro 1000g", detalle: "Presentación 1000g", embalajes: EMBALAJES_GENERALES },
+          { id: "p7-2", nombre: "Del Huerto Salsa de Tomate Súper Precio 380g", detalle: "Presentación 380g", embalajes: EMBALAJES_GENERALES },
+          { id: "p7-3", nombre: "Del Huerto Salsa de Tomate Súper Precio 1kg", detalle: "Presentación 1kg", embalajes: EMBALAJES_GENERALES }
+        ]
+      },
+      {
+        pag: 8, marca: "Fruco", tituloPagina: "Fruco Salsas Sazonadoras",
+        productos: [
+          { id: "p8-1", nombre: "Salsa China Fruco 165ml", detalle: "Botella 165ml", embalajes: EMBALAJES_GENERALES },
+          { id: "p8-2", nombre: "Salsa Carnes Fruco 165ml / 265ml", detalle: "Presentaciones 165ml y 265ml", embalajes: EMBALAJES_GENERALES },
+          { id: "p8-3", nombre: "Salsa Ají Fruco 165ml", detalle: "Botella 165ml", embalajes: EMBALAJES_GENERALES },
+          { id: "p8-4", nombre: "Salsa Soya Fruco 165ml", detalle: "Botella 165ml", embalajes: EMBALAJES_GENERALES },
+          { id: "p8-5", nombre: "Salsa Negra Fruco 165ml", detalle: "Botella 165ml", embalajes: EMBALAJES_GENERALES }
+        ]
+      },
+      {
+        pag: 9, marca: "Maizena", tituloPagina: "Colada y Fécula de Maíz Maizena",
+        productos: [
+          { id: "p9-1", nombre: "Colada Maizena Vainilla 180g", detalle: "Presentación 180g", embalajes: EMBALAJES_GENERALES },
+          { id: "p9-2", nombre: "Fécula de Maíz Maizena 720g", detalle: "Presentación 720g", embalajes: EMBALAJES_GENERALES },
+          { id: "p9-3", nombre: "Fécula de Maíz Maizena 450g", detalle: "Pague 380g Lleve 450g", embalajes: EMBALAJES_GENERALES },
+          { id: "p9-4", nombre: "Fécula de Maíz Maizena 90g", detalle: "Presentación 90g", embalajes: EMBALAJES_GENERALES }
+        ]
+      },
+      {
+        pag: 10, marca: "Maizena", tituloPagina: "Colada Maizena 28g y Ristra Surtida",
+        productos: [
+          { id: "p10-1", nombre: "Colada Maizena Fresa Display 18x28g", detalle: "Display 18 sobres x 28g", embalajes: ["Display", "Caja", "Unid.", "Paca"] },
+          { id: "p10-2", nombre: "Colada Maizena Vainilla Display 18x28g", detalle: "Display 18 sobres x 28g", embalajes: ["Display", "Caja", "Unid.", "Paca"] },
+          { id: "p10-3", nombre: "Colada Maizena Arequipe Display 18x28g", detalle: "Display 18 sobres x 28g", embalajes: ["Display", "Caja", "Unid.", "Paca"] }
+        ]
       }
+    ];
 
-      function renderMarcas() {
-        const marcas = ["Todas", ...new Set(LAMINAS.map((l) => l.marca))];
-        const el = document.getElementById("brands");
-        el.innerHTML = "";
-        marcas.forEach((m) => {
-          const b = document.createElement("button");
-          b.type = "button";
-          b.className = `brand-chip ${marcaActiva === m ? "active" : ""}`;
-          b.textContent = m;
-          b.onclick = () => { marcaActiva = m; activa = { laminaId: null, sku: null }; renderMarcas(); render(); };
-          el.appendChild(b);
-        });
-      }
+    const estado = {
+      marca: "Todas",
+      busqueda: "",
+      pedido: [],
+      cliente: "",
+      pdfDoc: null,
+      pdfError: false,
+      imagenesPaginas: new Map(),
+      cantidadesTmp: new Map(),
+      embalajesTmp: new Map(),
+      seleccionadosTmp: new Set()
+    };
 
-      function renderModal() {
-        const list = document.getElementById("order-list");
-        if (!pedido.size) {
-          list.innerHTML = "<p style='color:#64748b;font-size:13px;'>Aún no has agregado referencias.</p>";
-          return;
+    const $ = (id) => document.getElementById(id);
+
+    function cargarGuardado() {
+      try {
+        const raw = localStorage.getItem(CLAVE_GUARDADO);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.pedido)) estado.pedido = parsed.pedido;
+        if (typeof parsed.cliente === "string") estado.cliente = parsed.cliente;
+      } catch (_) {}
+    }
+
+    function guardarEstado() {
+      try {
+        localStorage.setItem(CLAVE_GUARDADO, JSON.stringify({
+          pedido: estado.pedido,
+          cliente: estado.cliente
+        }));
+      } catch (_) {}
+    }
+
+    function renderMarcas() {
+      const marcas = ["Todas", ...new Set(PAGINAS_CATALOGO.map((p) => p.marca))];
+      const cont = $("marcas");
+      cont.innerHTML = "";
+      marcas.forEach((m) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (estado.marca === m ? " activa" : "");
+        const col = COLORES_MARCA[m] || { bg: "#ffffff", fg: "#142033" };
+        btn.style.background = col.bg;
+        btn.style.color = col.fg;
+        btn.textContent = m;
+        btn.onclick = () => {
+          estado.marca = m;
+          renderMarcas();
+          renderLista();
+        };
+        cont.appendChild(btn);
+      });
+    }
+
+    function getCantTmp(id) { return estado.cantidadesTmp.get(id) ?? 1; }
+    function getEmbTmp(id, embalajes) { return estado.embalajesTmp.get(id) || embalajes[0] || "Unid."; }
+
+    function enPedido(id, embalaje) {
+      return estado.pedido.some((item) => item.id === id && item.embalaje === embalaje);
+    }
+
+    function renderLista() {
+      const q = estado.busqueda.trim().toLowerCase();
+      const filtradas = PAGINAS_CATALOGO.filter((p) => {
+        const okMarca = estado.marca === "Todas" || p.marca === estado.marca;
+        if (!okMarca) return false;
+        if (!q) return true;
+        return (
+          p.marca.toLowerCase().includes(q) ||
+          p.tituloPagina.toLowerCase().includes(q) ||
+          p.productos.some((pr) => pr.nombre.toLowerCase().includes(q) || pr.detalle.toLowerCase().includes(q))
+        );
+      });
+
+      const totalRefs = filtradas.reduce((acc, p) => acc + p.productos.length, 0);
+      $("total-referencias").textContent = `${filtradas.length} páginas · ${totalRefs} referencias`;
+
+      const lista = $("lista-paginas");
+      lista.innerHTML = "";
+
+      filtradas.forEach((pagina) => {
+        const card = document.createElement("article");
+        card.className = "tarjeta-pagina";
+
+        const cab = document.createElement("div");
+        cab.className = "pagina-cabecera";
+        cab.innerHTML = `<span class="marca-badge">${pagina.marca}</span><span class="pag-badge">Pág. ${pagina.pag}</span>`;
+        card.appendChild(cab);
+
+        const fotoBox = document.createElement("div");
+        fotoBox.className = "foto-pagina-completa";
+        const imgUrl = estado.imagenesPaginas.get(pagina.pag);
+        if (imgUrl) {
+          const img = document.createElement("img");
+          img.src = imgUrl;
+          img.alt = pagina.tituloPagina;
+          fotoBox.appendChild(img);
+        } else {
+          fotoBox.innerHTML = `<div class="foto-estado">${estado.pdfError ? "No se pudo cargar el PDF en este enlace." : `Cargando imagen de la pág. ${pagina.pag}...`}</div>`;
         }
-        list.innerHTML = [...pedido.entries()].map(([sku, q]) => `
-          <div class="modal-item">
-            <div><strong>${q.label}</strong> <small>[${sku}]</small><br><span style="color:#0f766e;font-weight:600;">${resumen(q)}</span></div>
-            <button type="button" class="btn-del" data-del="${sku}">Quitar</button>
-          </div>
-        `).join("");
-        list.querySelectorAll("[data-del]").forEach((b) => {
-          b.onclick = () => { pedido.delete(b.dataset.del); actualizarContador(); render(); renderModal(); };
-        });
-      }
+        fotoBox.onclick = () => abrirZoom(pagina);
+        card.appendChild(fotoBox);
 
-      function render() {
-        const root = document.getElementById("sheets-container");
-        root.innerHTML = "";
-        const filtradas = LAMINAS.filter((l) => {
-          const okMarca = marcaActiva === "Todas" || l.marca === marcaActiva;
-          const okTexto = !textoFiltro || `${l.marca} ${l.titulo} ${l.referencias.map((r) => r.label).join(" ")}`.toLowerCase().includes(textoFiltro);
-          return okMarca && okTexto;
-        });
+        if (pagina.productos.length) {
+          const sub = document.createElement("div");
+          sub.className = "subtitulo-refs";
+          sub.textContent = pagina.tituloPagina;
+          card.appendChild(sub);
 
-        filtradas.forEach((lamina) => {
-          const refActiva = lamina.referencias.find((r) => r.sku === activa.sku && lamina.id === activa.laminaId);
-          const qtyActual = refActiva ? (pedido.get(refActiva.sku) || { cajas: 0, pacas: 0, unidades: 0 }) : null;
+          const refsWrap = document.createElement("div");
+          refsWrap.className = "refs-lista";
 
-          const card = document.createElement("section");
-          card.className = "sheet-card";
-          card.innerHTML = `
-            <div class="sheet-header"><span>${lamina.titulo}</span><small>${lamina.marca}</small></div>
-            <div class="sheet-media">
-              <img src="${lamina.imagen || FALLBACK_IMG}" alt="${lamina.titulo}" loading="lazy" />
-              <div class="sheet-note">Archivo en repo: <code>${lamina.imagen || FALLBACK_IMG}</code></div>
-            </div>
-            <div class="ref-pills">
-              ${lamina.referencias.map((r) => {
-                const q = pedido.get(r.sku);
-                const isAct = refActiva && refActiva.sku === r.sku;
-                return `<button type="button" class="ref-pill ${isAct ? "active" : ""} ${q ? "has-qty" : ""}" data-sku="${r.sku}">
-                  ${r.label}${q ? `<br><small>${resumen(q)}</small>` : ""}
-                </button>`;
-              }).join("")}
-            </div>
-            <div class="qty-drawer ${refActiva ? "open" : ""}">
-              ${refActiva ? `
-                <div class="qty-title"><span>${refActiva.label} [${refActiva.sku}]</span><small>Solo este producto</small></div>
-                ${["cajas", "pacas", "unidades"].map((campo) => `
-                  <div class="unit-row">
-                    <span>${campo[0].toUpperCase() + campo.slice(1)}</span>
-                    <div class="stepper">
-                      <button type="button" data-op="-" data-c="${campo}">−</button>
-                      <input type="number" min="0" inputmode="numeric" value="${qtyActual[campo]}" data-c="${campo}" />
-                      <button type="button" data-op="+" data-c="${campo}">+</button>
-                    </div>
-                  </div>
-                `).join("")}
-                <div class="drawer-actions">
-                  <button type="button" class="btn-cancel">Cerrar</button>
-                  <button type="button" class="btn-save">Agregar al pedido</button>
+          pagina.productos.forEach((prod) => {
+            const fila = document.createElement("div");
+            fila.className = "ref-fila";
+
+            const embActual = getEmbTmp(prod.id, prod.embalajes);
+            const cantActual = getCantTmp(prod.id);
+            const yaAgregado = enPedido(prod.id, embActual);
+            const selTmp = estado.seleccionadosTmp.has(prod.id);
+
+            fila.innerHTML = `
+              <div class="ref-nombre">${prod.nombre}</div>
+              <div class="ref-det">${prod.detalle}</div>
+              <div class="ref-controles">
+                <select class="embalaje" aria-label="Formato">
+                  ${prod.embalajes.map((e) => `<option value="${e}" ${e === embActual ? "selected" : ""}>${e}</option>`).join("")}
+                </select>
+                <div class="cant-box">
+                  <button type="button" class="btn-menos">−</button>
+                  <input type="number" min="1" value="${cantActual}" />
+                  <button type="button" class="btn-mas">+</button>
                 </div>
-              ` : ""}
-            </div>
-          `;
+                <button type="button" class="btn-agregar ${yaAgregado ? "agregado" : selTmp ? "seleccionado" : ""}">
+                  ${yaAgregado ? "En pedido ✓" : "Agregar"}
+                </button>
+              </div>
+            `;
 
-          const img = card.querySelector(".sheet-media img");
-          img.addEventListener("error", () => {
-            if (!img.dataset.fb) { img.dataset.fb = "1"; img.src = FALLBACK_IMG; }
+            const sel = fila.querySelector("select.embalaje");
+            const inp = fila.querySelector("input");
+            const btnMenos = fila.querySelector(".btn-menos");
+            const btnMas = fila.querySelector(".btn-mas");
+            const btnAdd = fila.querySelector(".btn-agregar");
+
+            sel.onchange = () => {
+              estado.embalajesTmp.set(prod.id, sel.value);
+              renderLista();
+            };
+            btnMenos.onclick = () => {
+              const v = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
+              inp.value = v;
+              estado.cantidadesTmp.set(prod.id, v);
+            };
+            btnMas.onclick = () => {
+              const v = (parseInt(inp.value, 10) || 1) + 1;
+              inp.value = v;
+              estado.cantidadesTmp.set(prod.id, v);
+            };
+            inp.onchange = () => {
+              const v = Math.max(1, parseInt(inp.value, 10) || 1);
+              inp.value = v;
+              estado.cantidadesTmp.set(prod.id, v);
+            };
+            btnAdd.onclick = () => {
+              const cantidad = Math.max(1, parseInt(inp.value, 10) || 1);
+              const embalaje = sel.value;
+              const idx = estado.pedido.findIndex((x) => x.id === prod.id && x.embalaje === embalaje);
+              if (idx >= 0) {
+                estado.pedido[idx].cantidad += cantidad;
+              } else {
+                estado.pedido.push({ id: prod.id, nombre: prod.nombre, detalle: prod.detalle, embalaje, cantidad });
+              }
+              estado.seleccionadosTmp.add(prod.id);
+              guardarEstado();
+              actualizarBarra();
+              renderLista();
+            };
+
+            refsWrap.appendChild(fila);
           });
 
-          card.querySelectorAll(".ref-pill").forEach((btn) => {
-            btn.onclick = () => {
-              const sku = btn.dataset.sku;
-              activa = (activa.laminaId === lamina.id && activa.sku === sku) ? { laminaId: null, sku: null } : { laminaId: lamina.id, sku };
-              render();
-            };
-          });
+          card.appendChild(refsWrap);
+        }
 
-          if (refActiva) {
-            card.querySelectorAll(".stepper button").forEach((b) => {
-              b.onclick = () => {
-                const inp = card.querySelector(`input[data-c="${b.dataset.c}"]`);
-                inp.value = Math.max(0, (parseInt(inp.value, 10) || 0) + (b.dataset.op === "+" ? 1 : -1));
-              };
-            });
-            card.querySelector(".btn-cancel").onclick = () => { activa = { laminaId: null, sku: null }; render(); };
-            card.querySelector(".btn-save").onclick = () => {
-              const val = (c) => Math.max(0, parseInt(card.querySelector(`input[data-c="${c}"]`).value, 10) || 0);
-              const cajas = val("cajas"), pacas = val("pacas"), unidades = val("unidades");
-              const total = cajas + pacas + unidades;
-              if (!pedido.has(refActiva.sku) && total > 0 && pedido.size >= MAX_BATCH) return alert(`Máximo ${MAX_BATCH} referencias por lote.`);
-              if (total > 0) pedido.set(refActiva.sku, { cajas, pacas, unidades, label: refActiva.label });
-              else pedido.delete(refActiva.sku);
-              activa = { laminaId: null, sku: null };
-              actualizarContador();
-              render();
-            };
-          }
-          root.appendChild(card);
-        });
+        lista.appendChild(card);
+      });
+    }
+
+    function actualizarBarra() {
+      const items = estado.pedido.length;
+      const cantTotal = estado.pedido.reduce((s, x) => s + x.cantidad, 0);
+      $("barra-resumen").textContent = `${items} ítems · ${cantTotal} cant.`;
+    }
+
+    function abrirZoom(pagina) {
+      const imgUrl = estado.imagenesPaginas.get(pagina.pag);
+      $("titulo-zoom").textContent = `${pagina.tituloPagina} (Pág. ${pagina.pag})`;
+      $("subtitulo-zoom").textContent = imgUrl ? "Toca Cerrar vista para volver." : "Imagen no disponible aún.";
+      $("img-zoom").src = imgUrl || "";
+      $("modal-imagen").classList.add("abierto");
+    }
+
+    function dividirEnLotes(arr, tam) {
+      const lotes = [];
+      for (let i = 0; i < arr.length; i += tam) lotes.push(arr.slice(i, i + tam));
+      return lotes;
+    }
+
+    function construirTextoLote(lote, numLote, totalLotes) {
+      const cab = [
+        `*PEDIDO UNIVENTAS DEL CAQUETÁ (ZONA SUR)*`,
+        `Asesor: EDINSON ANDRÉS POLO`,
+        estado.cliente ? `Cliente/Tienda: ${estado.cliente}` : null,
+        totalLotes > 1 ? `Envío ${numLote} de ${totalLotes}` : null
+      ].filter(Boolean).join("\n");
+
+      const lineas = lote.map((x, i) => `${i + 1}. ${x.nombre} — ${x.cantidad} ${x.embalaje}`);
+      return `${cab}\n\n${lineas.join("\n")}`;
+    }
+
+    function renderModalPedido() {
+      $("nombre-cliente").value = estado.cliente;
+      const cont = $("items-pedido");
+      const acc = $("acciones-envio");
+      const aviso = $("aviso-lote");
+      acc.innerHTML = "";
+
+      if (!estado.pedido.length) {
+        aviso.style.display = "none";
+        cont.innerHTML = `<p class="ref-det">Aún no has agregado productos al pedido.</p>`;
+        return;
       }
 
-      document.getElementById("search").addEventListener("input", (e) => { textoFiltro = e.target.value.trim().toLowerCase(); render(); });
-      document.getElementById("btn-view-order").onclick = () => { renderModal(); document.getElementById("order-modal").classList.add("open"); };
-      document.getElementById("btn-close-modal").onclick = () => document.getElementById("order-modal").classList.remove("open");
-      document.getElementById("btn-clear-order").onclick = () => { pedido.clear(); actualizarContador(); render(); renderModal(); };
-      document.getElementById("btn-wa").onclick = enviarWhatsApp;
-      document.getElementById("btn-wa-modal").onclick = enviarWhatsApp;
+      const lotes = dividirEnLotes(estado.pedido, LIMITE_POR_ENVIO);
+      if (lotes.length > 1) {
+        aviso.style.display = "block";
+        aviso.textContent = `Tu pedido tiene ${estado.pedido.length} ítems. Se enviará en ${lotes.length} mensajes de WhatsApp de máximo ${LIMITE_POR_ENVIO} ítems.`;
+      } else {
+        aviso.style.display = "none";
+      }
 
-      window.addEventListener("error", (ev) => showError(ev.message || "Error de script"));
+      cont.innerHTML = estado.pedido.map((x, idx) => `
+        <div class="item-pedido">
+          <div>
+            <strong>${x.nombre}</strong><br>
+            <span class="ref-det">${x.cantidad} ${x.embalaje}</span>
+          </div>
+          <button type="button" class="btn-quitar" data-idx="${idx}">Quitar</button>
+        </div>
+      `).join("");
 
-      (async () => {
+      cont.querySelectorAll(".btn-quitar").forEach((b) => {
+        b.onclick = () => {
+          estado.pedido.splice(Number(b.dataset.idx), 1);
+          guardarEstado();
+          actualizarBarra();
+          renderModalPedido();
+          renderLista();
+        };
+      });
+
+      lotes.forEach((lote, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-wa";
+        btn.textContent = lotes.length > 1
+          ? `Enviar por WhatsApp (Parte ${i + 1} de ${lotes.length})`
+          : "Enviar pedido por WhatsApp";
+        btn.onclick = () => {
+          const msg = encodeURIComponent(construirTextoLote(lote, i + 1, lotes.length));
+          window.open(`https://wa.me/${WHATSAPP_NUMERO}?text=${msg}`, "_blank", "noopener");
+        };
+        acc.appendChild(btn);
+      });
+    }
+
+    async function cargarPDF() {
+      if (!window.pdfjsLib) {
+        estado.pdfError = true;
+        renderLista();
+        return;
+      }
+      pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+      let doc = null;
+      for (const url of CANDIDATOS_PDF) {
         try {
-          const r = await fetch("./catalogo.json", { cache: "no-store" });
-          if (r.ok) {
-            const data = await r.json();
-            if (Array.isArray(data) && data.length) LAMINAS = data;
-          }
+          doc = await pdfjsLib.getDocument(url).promise;
+          break;
         } catch (_) {}
-        actualizarContador();
-        renderMarcas();
-        render();
-      })();
-    })();
+      }
+
+      if (!doc) {
+        estado.pdfError = true;
+        renderLista();
+        return;
+      }
+
+      estado.pdfDoc = doc;
+      for (const pagina of PAGINAS_CATALOGO) {
+        if (pagina.pag > doc.numPages) continue;
+        try {
+          const page = await doc.getPage(pagina.pag);
+          const viewport = page.getViewport({ scale: 1.15 });
+          const canvas = document.createElement("canvas");
+          canvas.width = viewport.width;
+          canvas.height = viewport.height;
+          await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+          estado.imagenesPaginas.set(pagina.pag, canvas.toDataURL("image/jpeg", 0.82));
+          renderLista();
+        } catch (_) {}
+      }
+    }
+
+    $("buscador").addEventListener("input", (e) => { estado.busqueda = e.target.value; renderLista(); });
+    $("nombre-cliente").addEventListener("input", (e) => { estado.cliente = e.target.value; guardarEstado(); });
+    $("btn-abrir-pedido").onclick = () => { renderModalPedido(); $("modal-fondo").classList.add("abierto"); };
+    $("btn-cerrar-modal").onclick = () => $("modal-fondo").classList.remove("abierto");
+    $("btn-cerrar-zoom").onclick = () => $("modal-imagen").classList.remove("abierto");
+    $("btn-limpiar").onclick = () => {
+      estado.pedido = [];
+      estado.seleccionadosTmp.clear();
+      guardarEstado();
+      actualizarBarra();
+      renderModalPedido();
+      renderLista();
+    };
+
+    history.pushState({ app: true }, "");
+    window.addEventListener("popstate", () => {
+      if (estado.pedido.length) {
+        $("detalle-salida").textContent = `Tienes ${estado.pedido.length} ítems guardados en este dispositivo.`;
+        $("modal-salida").classList.add("abierto");
+        history.pushState({ app: true }, "");
+      }
+    });
+    $("btn-quedar-pedido").onclick = () => $("modal-salida").classList.remove("abierto");
+    $("btn-confirmar-salida").onclick = () => {
+      $("modal-salida").classList.remove("abierto");
+      history.go(-2);
+    };
+
+    cargarGuardado();
+    renderMarcas();
+    actualizarBarra();
+    renderLista();
+    cargarPDF();
   </script>
 </body>
 </html>
